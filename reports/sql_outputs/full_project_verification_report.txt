@@ -1,0 +1,277 @@
+FULL PROJECT VERIFICATION REPORT
+====================================================================================================
+Project: FinTech Fraud Risk Operations Intelligence Platform
+Dataset note: synthetic PaySim mobile-money fraud dataset.
+Purpose: Verify Steps 1 through 10 before proceeding to Step 11.
+
+1. Project structure
+- api: FOUND
+- app: FOUND
+- data: FOUND
+- data/raw: FOUND
+- data/interim: FOUND
+- data/processed: FOUND
+- models: FOUND
+- notebooks: FOUND
+- reports: FOUND
+- reports/sql_outputs: FOUND
+- reports/figures: FOUND
+- reports/screenshots: FOUND
+- sql: FOUND
+- src: FOUND
+- tests: FOUND
+- .gitignore: FOUND
+- README.md: FOUND
+- environment.yml: FOUND
+- requirements.txt: FOUND
+
+2. Git status and safety
+- Git status short: clean
+- Recent commits:
+b90d8ef chore: add Step 10 verification report
+0f428fc feat: add threshold tuning and fraud cost simulation
+97f2f6b feat: add MLflow tracking for conservative fraud models
+6bbcd83 chore: audit ML leakage and feature robustness
+a7aea01 feat: train baseline fraud ML models
+530e052 feat: add class imbalance and rule baseline analysis
+c192d13 chore: add Step 6 verification report
+b5a6828 feat: add leakage-safe feature engineering pipeline (Step 6)
+4c76a80 feat: add Python data quality audit and modeling base preparation
+eae7d75 chore: add project scaffolding and safeguards
+cf9fad8 feat: add BigQuery fraud monitoring views
+- Unsafe tracked files: None
+
+3. Security and attribution scans
+- Token/credential scan: CLEAN
+- Assistant attribution scan: CLEAN
+
+4. Source scripts
+- src/02_raw_dataset_profile.py: FOUND
+- src/03_bigquery_load_raw.py: FOUND
+- src/04_bigquery_sql_views.py: FOUND
+- src/05_python_data_quality_audit.py: FOUND
+- src/06_feature_engineering.py: FOUND
+- src/07_class_imbalance_and_rule_baselines.py: FOUND
+- src/08_baseline_ml_training.py: FOUND
+- src/08b_ml_leakage_robustness_audit.py: FOUND
+- src/09_mlflow_experiment_tracking.py: FOUND
+- src/10_threshold_cost_simulation.py: FOUND
+
+5. SQL files
+- sql/00_bigquery_validation.sql: FOUND
+- sql/01_executive_fraud_kpis.sql: FOUND
+- sql/02_transaction_type_fraud_summary.sql: FOUND
+- sql/03_rule_performance_isflagged.sql: FOUND
+- sql/04_fraud_loss_by_step.sql: FOUND
+- sql/05_high_value_transaction_risk.sql: FOUND
+- sql/06_balance_drain_patterns.sql: FOUND
+- sql/07_origin_account_risk_summary.sql: FOUND
+- sql/08_destination_account_risk_summary.sql: FOUND
+- sql/09_fraud_monitoring_step_view.sql: FOUND
+- sql/10_investigation_seed_queue.sql: FOUND
+
+6. Report/output files
+- reports/sql_outputs/raw_dataset_profile.txt: FOUND (5992 bytes)
+- reports/sql_outputs/bigquery_raw_validation.txt: FOUND (1911 bytes)
+- reports/sql_outputs/bigquery_sql_views_summary.txt: FOUND (3129 bytes)
+- reports/sql_outputs/python_data_quality_audit.txt: FOUND (9615 bytes)
+- reports/sql_outputs/modeling_base_profile.csv: FOUND (2470 bytes)
+- reports/sql_outputs/feature_engineering_report.txt: FOUND (5218 bytes)
+- reports/sql_outputs/feature_metadata.csv: FOUND (3462 bytes)
+- reports/sql_outputs/feature_list_model_baseline.txt: FOUND (967 bytes)
+- reports/sql_outputs/feature_list_excluded.txt: FOUND (456 bytes)
+- reports/sql_outputs/train_test_split_summary.csv: FOUND (238 bytes)
+- reports/sql_outputs/step6_verification_report.txt: FOUND (2577 bytes)
+- reports/sql_outputs/class_imbalance_summary.csv: FOUND (560 bytes)
+- reports/sql_outputs/rule_baseline_metrics.csv: FOUND (3912 bytes)
+- reports/sql_outputs/rule_threshold_sensitivity.csv: FOUND (3664 bytes)
+- reports/sql_outputs/rule_review_volume_tradeoff.csv: FOUND (2623 bytes)
+- reports/sql_outputs/rule_baseline_report.txt: FOUND (7505 bytes)
+- reports/sql_outputs/baseline_ml_metrics.csv: FOUND (1202 bytes)
+- reports/sql_outputs/baseline_ml_threshold_sensitivity.csv: FOUND (7682 bytes)
+- reports/sql_outputs/baseline_ml_review_volume_tradeoff.csv: FOUND (4781 bytes)
+- reports/sql_outputs/baseline_ml_feature_importance.csv: FOUND (6582 bytes)
+- reports/sql_outputs/baseline_ml_report.txt: FOUND (7279 bytes)
+- reports/sql_outputs/ml_leakage_audit_feature_sets.csv: FOUND (4511 bytes)
+- reports/sql_outputs/ml_leakage_audit_metrics.csv: FOUND (1489 bytes)
+- reports/sql_outputs/ml_leakage_audit_threshold_metrics.csv: FOUND (4630 bytes)
+- reports/sql_outputs/ml_leakage_audit_report.txt: FOUND (6421 bytes)
+- reports/sql_outputs/mlflow_experiment_summary.csv: FOUND (732 bytes)
+- reports/sql_outputs/mlflow_model_metrics.csv: FOUND (1223 bytes)
+- reports/sql_outputs/mlflow_threshold_sensitivity.csv: FOUND (7841 bytes)
+- reports/sql_outputs/mlflow_review_volume_tradeoff.csv: FOUND (4945 bytes)
+- reports/sql_outputs/mlflow_registered_candidate_summary.txt: FOUND (1680 bytes)
+- reports/sql_outputs/conservative_feature_list.txt: FOUND (506 bytes)
+- reports/sql_outputs/mlflow_experiment_report.txt: FOUND (6950 bytes)
+- reports/sql_outputs/threshold_cost_simulation.csv: FOUND (22827 bytes)
+- reports/sql_outputs/threshold_operating_points.csv: FOUND (2008 bytes)
+- reports/sql_outputs/cost_sensitivity_analysis.csv: FOUND (1970 bytes)
+- reports/sql_outputs/selected_threshold_summary.txt: FOUND (2461 bytes)
+- reports/sql_outputs/threshold_cost_report.txt: FOUND (7096 bytes)
+
+7. Local generated artifacts existence
+- data/raw/paysim1.zip: FOUND
+- data/raw/PS_20174392719_1491204439457_log.csv: FOUND
+- data/interim/paysim_modeling_base.parquet: FOUND
+- data/processed/fraud_model_features.parquet: FOUND
+- models/sgd_logistic_baseline.joblib: FOUND
+- models/lightgbm_baseline.txt: FOUND
+- models/sgd_logistic_conservative.joblib: FOUND
+- models/lightgbm_conservative.txt: FOUND
+- mlruns: FOUND
+
+8. Processed feature dataset validation
+- Rows: 6362620
+- Columns: 75
+- Fraud count: 8213
+- Existing rule flagged count: 16
+- Train rows: 5113884
+- Test rows: 1248736
+- Train fraud: 3963
+- Test fraud: 4250
+
+9. Feature list leakage checks
+- Baseline feature count: 47
+- Baseline forbidden exact: []
+- Baseline forbidden prefix: []
+- Conservative feature count: 30
+- Conservative forbidden exact: []
+- Conservative forbidden prefix: []
+
+10. Rule baseline validation
+- Existing rule TP: 16
+- Existing rule FP: 0
+- Existing rule FN: 8197
+- Existing rule recall pct: 0.194813
+
+11. Step 8B leakage audit validation
+- SGD AP current 47 features: 0.9553508
+- SGD AP conservative features: 0.34508971
+- SGD AP amount/type/time only: 0.10898956
+
+12. Step 9 MLflow metrics validation
+- SGD conservative test AP: 0.34508971
+- LightGBM conservative test AP: 0.19525551
+
+13. Step 10 threshold/cost validation
+- Threshold rows: 103
+- Max net savings threshold: 0.13
+- Under 5pct threshold: 0.61
+- Under 5pct review rate: 4.915611
+- Under 5pct recall pct: 87.247059
+
+14. Verification checks
+- dir_exists_api: PASS
+- dir_exists_app: PASS
+- dir_exists_data: PASS
+- dir_exists_data/raw: PASS
+- dir_exists_data/interim: PASS
+- dir_exists_data/processed: PASS
+- dir_exists_models: PASS
+- dir_exists_notebooks: PASS
+- dir_exists_reports: PASS
+- dir_exists_reports/sql_outputs: PASS
+- dir_exists_reports/figures: PASS
+- dir_exists_reports/screenshots: PASS
+- dir_exists_sql: PASS
+- dir_exists_src: PASS
+- dir_exists_tests: PASS
+- root_file_exists_.gitignore: PASS
+- root_file_exists_README.md: PASS
+- root_file_exists_environment.yml: PASS
+- root_file_exists_requirements.txt: PASS
+- git_status_clean_or_only_verification_untracked: PASS
+- no_unsafe_tracked_files: PASS
+- token_scan_clean: PASS
+- assistant_attribution_scan_clean: PASS
+- script_exists_src/02_raw_dataset_profile.py: PASS
+- script_exists_src/03_bigquery_load_raw.py: PASS
+- script_exists_src/04_bigquery_sql_views.py: PASS
+- script_exists_src/05_python_data_quality_audit.py: PASS
+- script_exists_src/06_feature_engineering.py: PASS
+- script_exists_src/07_class_imbalance_and_rule_baselines.py: PASS
+- script_exists_src/08_baseline_ml_training.py: PASS
+- script_exists_src/08b_ml_leakage_robustness_audit.py: PASS
+- script_exists_src/09_mlflow_experiment_tracking.py: PASS
+- script_exists_src/10_threshold_cost_simulation.py: PASS
+- sql_exists_sql/00_bigquery_validation.sql: PASS
+- sql_exists_sql/01_executive_fraud_kpis.sql: PASS
+- sql_exists_sql/02_transaction_type_fraud_summary.sql: PASS
+- sql_exists_sql/03_rule_performance_isflagged.sql: PASS
+- sql_exists_sql/04_fraud_loss_by_step.sql: PASS
+- sql_exists_sql/05_high_value_transaction_risk.sql: PASS
+- sql_exists_sql/06_balance_drain_patterns.sql: PASS
+- sql_exists_sql/07_origin_account_risk_summary.sql: PASS
+- sql_exists_sql/08_destination_account_risk_summary.sql: PASS
+- sql_exists_sql/09_fraud_monitoring_step_view.sql: PASS
+- sql_exists_sql/10_investigation_seed_queue.sql: PASS
+- report_exists_reports/sql_outputs/raw_dataset_profile.txt: PASS
+- report_exists_reports/sql_outputs/bigquery_raw_validation.txt: PASS
+- report_exists_reports/sql_outputs/bigquery_sql_views_summary.txt: PASS
+- report_exists_reports/sql_outputs/python_data_quality_audit.txt: PASS
+- report_exists_reports/sql_outputs/modeling_base_profile.csv: PASS
+- report_exists_reports/sql_outputs/feature_engineering_report.txt: PASS
+- report_exists_reports/sql_outputs/feature_metadata.csv: PASS
+- report_exists_reports/sql_outputs/feature_list_model_baseline.txt: PASS
+- report_exists_reports/sql_outputs/feature_list_excluded.txt: PASS
+- report_exists_reports/sql_outputs/train_test_split_summary.csv: PASS
+- report_exists_reports/sql_outputs/step6_verification_report.txt: PASS
+- report_exists_reports/sql_outputs/class_imbalance_summary.csv: PASS
+- report_exists_reports/sql_outputs/rule_baseline_metrics.csv: PASS
+- report_exists_reports/sql_outputs/rule_threshold_sensitivity.csv: PASS
+- report_exists_reports/sql_outputs/rule_review_volume_tradeoff.csv: PASS
+- report_exists_reports/sql_outputs/rule_baseline_report.txt: PASS
+- report_exists_reports/sql_outputs/baseline_ml_metrics.csv: PASS
+- report_exists_reports/sql_outputs/baseline_ml_threshold_sensitivity.csv: PASS
+- report_exists_reports/sql_outputs/baseline_ml_review_volume_tradeoff.csv: PASS
+- report_exists_reports/sql_outputs/baseline_ml_feature_importance.csv: PASS
+- report_exists_reports/sql_outputs/baseline_ml_report.txt: PASS
+- report_exists_reports/sql_outputs/ml_leakage_audit_feature_sets.csv: PASS
+- report_exists_reports/sql_outputs/ml_leakage_audit_metrics.csv: PASS
+- report_exists_reports/sql_outputs/ml_leakage_audit_threshold_metrics.csv: PASS
+- report_exists_reports/sql_outputs/ml_leakage_audit_report.txt: PASS
+- report_exists_reports/sql_outputs/mlflow_experiment_summary.csv: PASS
+- report_exists_reports/sql_outputs/mlflow_model_metrics.csv: PASS
+- report_exists_reports/sql_outputs/mlflow_threshold_sensitivity.csv: PASS
+- report_exists_reports/sql_outputs/mlflow_review_volume_tradeoff.csv: PASS
+- report_exists_reports/sql_outputs/mlflow_registered_candidate_summary.txt: PASS
+- report_exists_reports/sql_outputs/conservative_feature_list.txt: PASS
+- report_exists_reports/sql_outputs/mlflow_experiment_report.txt: PASS
+- report_exists_reports/sql_outputs/threshold_cost_simulation.csv: PASS
+- report_exists_reports/sql_outputs/threshold_operating_points.csv: PASS
+- report_exists_reports/sql_outputs/cost_sensitivity_analysis.csv: PASS
+- report_exists_reports/sql_outputs/selected_threshold_summary.txt: PASS
+- report_exists_reports/sql_outputs/threshold_cost_report.txt: PASS
+- local_artifact_exists_data/raw/paysim1.zip: PASS
+- local_artifact_exists_data/raw/PS_20174392719_1491204439457_log.csv: PASS
+- local_artifact_exists_data/interim/paysim_modeling_base.parquet: PASS
+- local_artifact_exists_data/processed/fraud_model_features.parquet: PASS
+- local_artifact_exists_models/sgd_logistic_baseline.joblib: PASS
+- local_artifact_exists_models/lightgbm_baseline.txt: PASS
+- local_artifact_exists_models/sgd_logistic_conservative.joblib: PASS
+- local_artifact_exists_models/lightgbm_conservative.txt: PASS
+- local_artifact_exists_mlruns: PASS
+- feature_dataset_exists: PASS
+- feature_rows_match: PASS
+- feature_cols_match: PASS
+- fraud_count_match: PASS
+- existing_rule_count_match: PASS
+- train_rows_match: PASS
+- test_rows_match: PASS
+- train_fraud_match: PASS
+- test_fraud_match: PASS
+- baseline_feature_count_47: PASS
+- baseline_no_forbidden_features: PASS
+- conservative_feature_count_30: PASS
+- conservative_no_forbidden_features: PASS
+- existing_rule_metrics_match: PASS
+- step8b_post_transaction_dependence_confirmed: PASS
+- mlflow_metrics_models_present: PASS
+- sgd_conservative_ap_matches_step8b: PASS
+- step10_threshold_grid_ok: PASS
+- step10_max_net_threshold_verified: PASS
+- step10_under5_threshold_valid: PASS
+- step10_cost_sensitivity_ok: PASS
+
+OVERALL STATUS: PASS
+Safe to proceed to Step 11: yes
