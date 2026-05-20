@@ -1,0 +1,38 @@
+MLFLOW CONSERVATIVE FRAUD MODEL — CANDIDATE SUMMARY
+========================================================================
+Project: FinTech Fraud Risk Operations Intelligence Platform
+Experiment: fintech_fraud_conservative_models
+Feature set: pre_transaction_conservative (30 features)
+
+TEST METRICS AT THRESHOLD 0.50
+------------------------------------------------------------
+  sgd_logistic_conservative:
+    AP=0.345090  ROC=0.982749
+    Recall=91.106%  Prec=5.058%  F1=0.095844
+    Review%=6.130%  FraudCaught=$6,634,921,435
+  lightgbm_conservative:
+    AP=0.195256  ROC=0.926608
+    Recall=85.788%  Prec=22.454%  F1=0.355916
+    Review%=1.300%  FraudCaught=$6,603,163,064
+
+BEST THRESHOLD BY F1 (TEST SPLIT)
+------------------------------------------------------------
+  sgd_logistic_conservative: thr=0.99  F1=0.370157  R=37.882%  P=36.188%  Rev=0.356%
+  lightgbm_conservative: thr=0.99  F1=0.356211  R=85.788%  P=22.477%  Rev=1.299%
+
+BEST THRESHOLD AT <=5% REVIEW RATE (TEST SPLIT)
+------------------------------------------------------------
+  sgd_logistic_conservative: thr=0.70  R=83.576%  P=7.159%  Rev=3.973%
+  lightgbm_conservative: thr=0.01  R=85.788%  P=22.449%  Rev=1.301%
+
+AT 157,984 REVIEWS (= Step 7 SQL >=90 volume, TEST SPLIT)
+------------------------------------------------------------
+  SQL seed >=90 baseline: recall = 45.245%
+  sgd_logistic_conservative: recall=99.835%  prec=2.686%
+  lightgbm_conservative: recall=86.612%  prec=2.330%
+
+SELECTED CANDIDATE MODEL
+------------------------------------------------------------
+  sgd_logistic_conservative
+  Basis: highest test average precision
+  Recommended for Step 10 SHAP and threshold optimization.

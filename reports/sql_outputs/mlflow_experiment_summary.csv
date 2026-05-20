@@ -1,0 +1,3 @@
+experiment_name,run_id,model_name,feature_set,feature_count,train_ap,test_ap,train_roc,test_roc,test_precision_050,test_recall_050,test_f1_050,test_review_rate_050,test_best_f1,test_best_f1_threshold,artifact_path
+fintech_fraud_conservative_models,1a53ab0bd4d84115be4b83ebe0ed1b92,sgd_logistic_conservative,pre_transaction_conservative,30,0.11827735,0.34508971,0.98357544,0.98274873,5.058264,91.105882,0.09584396,6.130039,0.37015749,0.99,models/sgd_logistic_conservative.joblib
+fintech_fraud_conservative_models,65bfdb0658764ba6bc208c2fc89e2d88,lightgbm_conservative,pre_transaction_conservative,30,0.04419874,0.19525551,0.99019349,0.92660848,22.453504,85.788235,0.35591566,1.300355,0.35621123,0.99,models/lightgbm_conservative.txt

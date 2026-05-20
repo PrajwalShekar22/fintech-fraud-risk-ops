@@ -48,6 +48,10 @@ reports/figures/*
 !reports/figures/baseline_ml_review_volume_tradeoff.png
 !reports/figures/lightgbm_top_features.png
 !reports/figures/ml_leakage_audit_feature_set_comparison.png
+!reports/figures/mlflow_conservative_pr_curve.png
+!reports/figures/mlflow_conservative_roc_curve.png
+!reports/figures/mlflow_conservative_review_tradeoff.png
+!reports/figures/mlflow_conservative_model_comparison.png
 reports/screenshots/*
 !reports/screenshots/.gitkeep
 reports/sql_outputs/*
@@ -67,6 +71,13 @@ reports/sql_outputs/*
 !reports/sql_outputs/ml_leakage_audit_metrics.csv
 !reports/sql_outputs/ml_leakage_audit_threshold_metrics.csv
 !reports/sql_outputs/ml_leakage_audit_report.txt
+!reports/sql_outputs/conservative_feature_list.txt
+!reports/sql_outputs/mlflow_experiment_summary.csv
+!reports/sql_outputs/mlflow_model_metrics.csv
+!reports/sql_outputs/mlflow_threshold_sensitivity.csv
+!reports/sql_outputs/mlflow_review_volume_tradeoff.csv
+!reports/sql_outputs/mlflow_registered_candidate_summary.txt
+!reports/sql_outputs/mlflow_experiment_report.txt
 
 # macOS
 .DS_Store

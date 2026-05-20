@@ -1,0 +1,162 @@
+MLFLOW EXPERIMENT TRACKING REPORT — Step 9
+================================================================================
+Project : FinTech Fraud Risk Operations Intelligence Platform
+Step    : MLflow Experiment Tracking — Conservative Fraud Models
+Dataset : Synthetic PaySim mobile-money fraud dataset (simulation only, not real data)
+
+WHY CONSERVATIVE FEATURES
+------------------------------------------------------------
+  Step 8B audit confirmed that the original 47-feature model relied heavily
+  on post-transaction balance fields (newbalanceOrig, origin_balance_delta,
+  origin_balance_drained, etc.) that are not available before transaction
+  authorization. SGD AP dropped from 0.955 to 0.345 without those features.
+  Step 9 uses the pre_transaction_conservative 30-feature set as the main
+  model to produce operationally honest fraud risk scores.
+
+FEATURE SET
+------------------------------------------------------------
+  Name            : pre_transaction_conservative
+  Feature count   : 30
+  Full feature list:
+    01. step
+    02. step_normalized
+    03. step_day
+    04. step_hour
+    05. is_late_night_step
+    06. is_weekend_proxy
+    07. type_CASH_IN
+    08. type_CASH_OUT
+    09. type_DEBIT
+    10. type_PAYMENT
+    11. type_TRANSFER
+    12. is_transfer_or_cashout
+    13. amount
+    14. amount_log1p
+    15. amount_squared_log
+    16. high_value_100k_flag
+    17. high_value_500k_flag
+    18. high_value_1m_flag
+    19. amount_band_0_10k
+    20. amount_band_10k_50k
+    21. amount_band_50k_100k
+    22. amount_band_100k_500k
+    23. amount_band_500k_1m
+    24. amount_band_1m_plus
+    25. oldbalanceOrg
+    26. oldbalanceDest
+    27. zero_oldbalance_org_flag
+    28. zero_oldbalance_dest_flag
+    29. oldbalanceOrg_log1p
+    30. oldbalanceDest_log1p
+
+  Excluded post-transaction fields (17):
+    - amount_to_oldbalance_dest_ratio
+    - amount_to_oldbalance_dest_ratio_capped
+    - amount_to_oldbalance_org_ratio
+    - amount_to_oldbalance_org_ratio_capped
+    - destination_balance_delta
+    - destination_balance_delta_abs_log1p
+    - destination_balance_error_abs
+    - destination_balance_error_flag
+    - newbalanceDest
+    - newbalanceDest_log1p
+    - newbalanceOrig
+    - newbalanceOrig_log1p
+    - origin_balance_delta
+    - origin_balance_delta_abs_log1p
+    - origin_balance_drained
+    - origin_balance_error_abs
+    - origin_balance_error_flag
+
+TRAIN/TEST SPLIT SUMMARY
+------------------------------------------------------------
+  Train rows  : 5,113,884  fraud=3,963  (0.0775%)
+  Test rows   : 1,248,736  fraud=4,250  (0.3403%)
+  scale_pos_weight (LightGBM): 1289.41
+
+MODEL CONFIGURATION SUMMARY
+------------------------------------------------------------
+  1. sgd_logistic_conservative
+     Pipeline: StandardScaler + SGDClassifier(loss=log_loss, class_weight=balanced)
+     alpha=0.0001, max_iter=1000, random_state=42
+
+  2. lightgbm_conservative
+     LGBMClassifier: n_estimators=300, learning_rate=0.05, num_leaves=63
+     scale_pos_weight=1289.41, subsample=0.8, colsample_bytree=0.8
+
+TEST METRICS AT THRESHOLD 0.50
+------------------------------------------------------------
+  Model                                     AP      ROC    Recall   Precision       F1    Rev%
+  ----------------------------------- -------- -------- --------- ----------- -------- -------
+  sgd_logistic_conservative             0.3451   0.9827   91.106%      5.058%   0.0958  6.130%
+  lightgbm_conservative                 0.1953   0.9266   85.788%     22.454%   0.3559  1.300%
+
+FRAUD AMOUNT CAUGHT/MISSED AT THRESHOLD 0.50 (TEST SPLIT)
+------------------------------------------------------------
+  Model                                             Caught $               Missed $   Amt Recall
+  ----------------------------------- ---------------------- ---------------------- ------------
+  sgd_logistic_conservative           $    6,634,921,434.84 $       47,960,109.66      99.282%
+  lightgbm_conservative               $    6,603,163,064.18 $       79,718,480.32      98.807%
+
+BEST THRESHOLD BY F1 (TEST SPLIT)
+------------------------------------------------------------
+  sgd_logistic_conservative            thr=0.99  F1=0.370157  R=37.882%  Rev=0.356%
+  lightgbm_conservative                thr=0.99  F1=0.356211  R=85.788%  Rev=1.299%
+
+BEST THRESHOLD AT <=5% REVIEW RATE (TEST SPLIT)
+------------------------------------------------------------
+  sgd_logistic_conservative            thr=0.70  R=83.576%  Rev=3.973%
+  lightgbm_conservative                thr=0.01  R=85.788%  Rev=1.301%
+
+REVIEW VOLUME AT 157,984 (= Step 7 SQL >=90 volume, TEST SPLIT)
+------------------------------------------------------------
+  SQL seed >=90 baseline             : recall=45.245%
+  sgd_logistic_conservative          : recall=99.835%  prec=2.686%  fraud$recall=99.998%
+  lightgbm_conservative              : recall=86.612%  prec=2.330%  fraud$recall=98.936%
+
+COMPARISON TO STEP 7 RULE BASELINES AND STEP 8B AUDIT
+------------------------------------------------------------
+  Existing rule recall             : 0.1948%
+  SQL seed >=90 recall             : 45.245%
+  Step 8B SGD conservative test AP : 0.3451
+  Step 8B LGB conservative test AP : 0.1953
+  Step 9 SGD conservative test AP  : 0.3451  (consistent)
+  Step 9 LGB conservative test AP  : 0.1953  (consistent)
+
+CANDIDATE MODEL RECOMMENDATION
+------------------------------------------------------------
+  Selected: sgd_logistic_conservative
+  Basis: highest test average precision
+  Recommended for Step 10: SHAP explainability and threshold cost optimization.
+
+MLFLOW TRACKING
+------------------------------------------------------------
+  Tracking URI     : /Users/prajwalshekar/Downloads/fintech-fraud-risk-ops/mlruns
+  Experiment name  : fintech_fraud_conservative_models
+  Runs logged      : 2
+    sgd_logistic_conservative            run_id=1a53ab0bd4d84115...
+    lightgbm_conservative                run_id=65bfdb0658764ba6...
+
+MODEL ARTIFACTS (gitignored, local only)
+------------------------------------------------------------
+  models/sgd_logistic_conservative.joblib
+  models/lightgbm_conservative.txt
+
+FIGURES
+------------------------------------------------------------
+  reports/figures/mlflow_conservative_pr_curve.png
+  reports/figures/mlflow_conservative_roc_curve.png
+  reports/figures/mlflow_conservative_review_tradeoff.png
+  reports/figures/mlflow_conservative_model_comparison.png
+
+HONEST MODELING CAVEAT
+------------------------------------------------------------
+  This model uses pre-transaction observable features only.
+  oldbalanceOrg and oldbalanceDest are available at transaction initiation.
+  All other balance deltas, drains, and errors are excluded.
+  The model approximates pre-authorization risk scoring.
+  Production deployment requires real historical data and strict
+  feature window controls validated against live transaction timelines.
+  All metrics are from the synthetic PaySim dataset.
+
+Safe to proceed to Step 10 : yes
