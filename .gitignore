@@ -1,0 +1,63 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env/
+
+# Environment variables / secrets
+.env
+*.key
+kaggle.json
+*.json
+
+# Data files (keep .gitkeep)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Model artifacts (keep .gitkeep)
+models/*
+!models/.gitkeep
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# Report outputs (keep .gitkeep)
+reports/figures/*
+!reports/figures/.gitkeep
+reports/screenshots/*
+!reports/screenshots/.gitkeep
+reports/sql_outputs/*
+!reports/sql_outputs/.gitkeep
+
+# macOS
+.DS_Store
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ruff / Black cache
+.ruff_cache/

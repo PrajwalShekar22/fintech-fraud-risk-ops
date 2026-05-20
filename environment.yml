@@ -1,0 +1,28 @@
+name: fintech-fraud-risk-ops
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pandas
+  - numpy
+  - scikit-learn
+  - matplotlib
+  - jupyter
+  - ipykernel
+  - pyarrow
+  - pip:
+      - google-cloud-bigquery
+      - google-cloud-bigquery-storage
+      - db-dtypes
+      - kaggle
+      - lightgbm
+      - mlflow
+      - shap
+      - plotly
+      - dash
+      - dash-bootstrap-components
+      - python-dotenv
+      - pytest
+      - black
+      - ruff
