@@ -1,0 +1,89 @@
+STEP 10 VERIFICATION REPORT
+================================================================================
+Project: FinTech Fraud Risk Operations Intelligence Platform
+Step: Threshold Tuning and Cost-Sensitive Fraud Loss Simulation
+Dataset note: synthetic PaySim mobile-money fraud dataset.
+
+Required file check:
+- step10_script: src/10_threshold_cost_simulation.py -- FOUND
+- simulation: reports/sql_outputs/threshold_cost_simulation.csv -- FOUND
+- operating_points: reports/sql_outputs/threshold_operating_points.csv -- FOUND
+- cost_sensitivity: reports/sql_outputs/cost_sensitivity_analysis.csv -- FOUND
+- selected_summary: reports/sql_outputs/selected_threshold_summary.txt -- FOUND
+- threshold_report: reports/sql_outputs/threshold_cost_report.txt -- FOUND
+- conservative_features: reports/sql_outputs/conservative_feature_list.txt -- FOUND
+- candidate_model: models/sgd_logistic_conservative.joblib -- FOUND
+- feature_dataset: data/processed/fraud_model_features.parquet -- FOUND
+
+Dataset and model validation:
+- Candidate model loaded: yes
+- Conservative feature count: 30
+- Forbidden exact features: []
+- Forbidden prefix features: []
+- Missing conservative features: []
+- Non-numeric conservative features: []
+- Test rows: 1,248,736
+- Test fraud count: 4,250
+- Test fraud amount: $6,682,881,544.50
+
+Threshold simulation validation:
+- Threshold rows: 103
+- Missing simulation columns: []
+- Missing operating point rows: []
+- Max net savings threshold from sim: 0.130000
+- Max net savings threshold from ops: 0.130000
+- Under 5pct review threshold from ops: 0.610000
+- Under 5pct review rate: 4.9156%
+- Best under 5pct threshold recomputed: 0.610000
+
+Cost and fraud accounting validation:
+- Cost formula failures: []
+- Fraud accounting failures: []
+- Cost sensitivity rows: 20
+- Cost sensitivity min net savings: $1,666,882,555.28
+
+Git/security validation:
+- Unsafe tracked files: None
+- Token scan results: None
+- Assistant attribution scan results: None
+- Git status short: clean
+
+Validation checks:
+- all_required_files_found: PASS
+- candidate_model_loads: PASS
+- conservative_feature_count_is_30: PASS
+- no_forbidden_exact_features: PASS
+- no_forbidden_prefix_features: PASS
+- all_features_exist: PASS
+- all_features_numeric: PASS
+- test_rows_match_expected: PASS
+- test_fraud_count_match_expected: PASS
+- threshold_simulation_has_required_columns: PASS
+- threshold_grid_large_enough: PASS
+- thresholds_between_0_and_1: PASS
+- required_operating_points_exist: PASS
+- max_net_savings_operating_point_correct: PASS
+- under_5pct_operating_point_valid: PASS
+- under_5pct_operating_point_matches_best_recall: PASS
+- cost_formulas_consistent: PASS
+- fraud_accounting_consistent: PASS
+- cost_sensitivity_has_20_rows: PASS
+- cost_sensitivity_net_savings_positive: PASS
+- no_unsafe_tracked_files: PASS
+- token_scan_clean: PASS
+- assistant_attribution_scan_clean: PASS
+
+Recent commits:
+0f428fc feat: add threshold tuning and fraud cost simulation
+97f2f6b feat: add MLflow tracking for conservative fraud models
+6bbcd83 chore: audit ML leakage and feature robustness
+a7aea01 feat: train baseline fraud ML models
+530e052 feat: add class imbalance and rule baseline analysis
+c192d13 chore: add Step 6 verification report
+b5a6828 feat: add leakage-safe feature engineering pipeline (Step 6)
+4c76a80 feat: add Python data quality audit and modeling base preparation
+eae7d75 chore: add project scaffolding and safeguards
+cf9fad8 feat: add BigQuery fraud monitoring views
+
+OVERALL STATUS: PASS
+Safe to proceed to Step 11: yes

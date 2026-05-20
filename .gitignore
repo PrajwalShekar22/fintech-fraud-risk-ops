@@ -87,6 +87,7 @@ reports/sql_outputs/*
 !reports/sql_outputs/cost_sensitivity_analysis.csv
 !reports/sql_outputs/selected_threshold_summary.txt
 !reports/sql_outputs/threshold_cost_report.txt
+!reports/sql_outputs/step10_verification_report.txt
 
 # macOS
 .DS_Store
