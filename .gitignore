@@ -61,6 +61,10 @@ reports/figures/*
 !reports/figures/model_threshold_segment_recall_precision.png
 !reports/figures/model_high_risk_case_examples.png
 !reports/figures/shap_summary_bar.png
+!reports/figures/probability_score_distribution.png
+!reports/figures/calibration_curve_uncalibrated.png
+!reports/figures/calibration_curve_comparison.png
+!reports/figures/calibrated_vs_uncalibrated_scores.png
 reports/screenshots/*
 !reports/screenshots/.gitkeep
 reports/sql_outputs/*
@@ -100,6 +104,11 @@ reports/sql_outputs/*
 !reports/sql_outputs/model_explainability_threshold_segments.csv
 !reports/sql_outputs/model_explainability_report.txt
 !reports/sql_outputs/model_explainability_shap_summary.csv
+!reports/sql_outputs/probability_score_distribution.csv
+!reports/sql_outputs/calibration_curve_summary.csv
+!reports/sql_outputs/calibration_model_comparison.csv
+!reports/sql_outputs/calibrated_threshold_comparison.csv
+!reports/sql_outputs/probability_calibration_report.txt
 
 # macOS
 .DS_Store

@@ -1,0 +1,137 @@
+PROBABILITY CALIBRATION AND SCORE RELIABILITY AUDIT — Step 12
+================================================================================
+Project  : FinTech Fraud Risk Operations Intelligence Platform
+Step     : Probability Calibration Audit
+Dataset  : Synthetic PaySim mobile-money fraud dataset (simulation only, not real data)
+
+CANDIDATE MODEL
+------------------------------------------------------------
+  Model name      : sgd_logistic_conservative
+  Model type      : SGD Logistic Regression with StandardScaler (sklearn Pipeline)
+  Feature set     : pre_transaction_conservative
+  Feature count   : 30
+  Operating threshold : 0.610
+  Test AP (uncalibrated) : 0.345090
+
+WHY CALIBRATION AUDIT WAS NEEDED
+------------------------------------------------------------
+  Step 11 sample cases showed many predicted probabilities displayed as exactly
+  1.0 or 0.0, indicating potential probability saturation. SGD logistic regression
+  trained with high class_weight='balanced' and imbalanced data (1289:1 train ratio)
+  is known to produce extreme log-odds leading to saturated sigmoid outputs.
+  This step audits whether the model outputs should be interpreted as calibrated
+  fraud probabilities or as uncalibrated risk ranking scores.
+
+SCORE SATURATION SUMMARY
+------------------------------------------------------------
+  Score >0.999 pct  : 0.1029%
+  Score <0.001 pct  : 59.2042%
+  Median score      : 0.00000000
+  P99 score         : 0.95529569
+  Max score         : 1.00000000
+  Count scores >0.999: 1,285
+  Fraud in >0.999 zone: 873 (fraud rate: 67.94%)
+  Saturation detected: moderate — some saturation present
+
+UNCALIBRATED MODEL CALIBRATION METRICS
+------------------------------------------------------------
+  Average Precision   : 0.345090
+  ROC-AUC             : 0.982749
+  Brier Score         : 0.042702
+  Log Loss            : 0.142588
+  ECE (10 bins)       : 0.071681
+  ECE (20 bins)       : 0.071681
+  MCE (10 bins)       : 0.833786
+  Score >0.999 pct    : 0.1029%
+  Score <0.001 pct    : 59.2042%
+
+CALIBRATION APPROACH
+------------------------------------------------------------
+  Method: SGD pipeline was refitted on a time-based internal calibration
+  training split (train rows with step <= 80th pct of train step = step<=301), then CalibratedClassifierCV(cv='prefit') was applied
+  using the calibration validation split (remaining train rows).
+  Test data was NOT used for fitting calibrators.
+  Cal train rows : 4,104,531
+  Cal valid rows : 1,009,353
+
+SIGMOID CALIBRATED MODEL RESULTS
+------------------------------------------------------------
+  Average Precision   : 0.282783  (delta vs uncal: -0.062306)
+  ROC-AUC             : 0.979066
+  Brier Score         : 0.003069  (improvement: +0.039633)
+  Log Loss            : 0.016287
+  ECE (10 bins)       : 0.002727  (improvement: +0.068953)
+  ECE (20 bins)       : 0.002727
+  Score >0.999 pct    : 0.0045%
+  Score <0.001 pct    : 90.4509%
+
+ISOTONIC CALIBRATED MODEL RESULTS
+------------------------------------------------------------
+  Average Precision   : 0.260611  (delta vs uncal: -0.084478)
+  ROC-AUC             : 0.949915
+  Brier Score         : 0.003072  (improvement: +0.039630)
+  Log Loss            : 0.022177
+  ECE (10 bins)       : 0.002775  (improvement: +0.068905)
+  ECE (20 bins)       : 0.002775
+  Score >0.999 pct    : 0.0000%
+  Score <0.001 pct    : 94.7673%
+
+RANKING METRIC COMPARISON
+------------------------------------------------------------
+  Version                               AP   ROC-AUC   Recall@5%
+  ------------------------------  --------  --------  ----------
+  uncalibrated_sgd                  0.3451    0.9827      87.62%
+  sigmoid_calibrated_sgd            0.2828    0.9791      54.45%
+  isotonic_calibrated_sgd           0.2606    0.9499      86.40%
+
+CALIBRATION METRIC COMPARISON
+------------------------------------------------------------
+  Version                            Brier    LogLoss    ECE-10   Sat>999%
+  ------------------------------  --------  ---------  --------  ---------
+  uncalibrated_sgd                0.042702   0.142588  0.071681      0.10%
+  sigmoid_calibrated_sgd          0.003069   0.016287  0.002727      0.00%
+  isotonic_calibrated_sgd         0.003072   0.022177  0.002775      0.00%
+
+THRESHOLD BEHAVIOR SUMMARY (THRESHOLD = 0.610 equivalent)
+------------------------------------------------------------
+  uncalibrated_sgd                thr=0.610  rev=4.92%  recall=87.25%  prec=6.04%
+  sigmoid_calibrated_sgd          thr=0.610  rev=0.02%  recall=5.36%  prec=97.85%
+  isotonic_calibrated_sgd         thr=0.610  rev=0.00%  recall=0.00%  prec=0.00%
+
+FINAL DECISION
+------------------------------------------------------------
+  Score saturation detected     : moderate
+  Ranking AP strong (>0.25)     : YES
+  Calibration poor (ECE>0.05)   : YES
+  Sigmoid improves Brier        : YES  (+0.039633)
+  Sigmoid hurts AP badly (>0.05): YES  (+0.062306)
+  Isotonic improves Brier       : YES  (+0.039630)
+
+  Recommended display mode : raw_risk_score
+  Dashboard label          : risk score (not a calibrated probability)
+
+  Decision note: Uncalibrated scores are saturated or poorly calibrated, but calibration wrappers either hurt AP or don't improve Brier enough. Use raw score for ranking/thresholding only. Label as 'risk score', not 'fraud probability'.
+
+RECOMMENDED WORDING
+------------------------------------------------------------
+  Model scores are used for fraud risk ranking and analyst review prioritization.
+  Calibrated probabilities should be used if probability interpretation is required.
+
+CALIBRATED MODEL ARTIFACT
+------------------------------------------------------------
+  Saved locally : sgd_logistic_calibrated.joblib (sigmoid calibration)
+  Status        : Local only — NOT committed to Git.
+  Use case      : For probability display in Step 13+ dashboard if needed.
+
+CAVEATS
+------------------------------------------------------------
+  1. All calibration results are from the synthetic PaySim dataset.
+     Calibration curves may look different on real payment transaction data.
+  2. Calibration was performed on a time-based internal train split,
+     which is the most operationally conservative approach.
+  3. The refitted SGD pipeline used for calibration wrappers may differ
+     slightly from the original trained model due to reduced training data.
+  4. In production, calibration must be redone on real historical fraud
+     outcomes after deployment and monitoring.
+
+Safe to proceed to Step 13 : yes

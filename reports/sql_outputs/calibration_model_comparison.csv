@@ -1,0 +1,4 @@
+model_score_version,average_precision,roc_auc,brier_score_loss,log_loss,expected_calibration_error_10,expected_calibration_error_20,max_calibration_error_10,max_calibration_error_20,score_gt_999_pct,score_lt_001_pct,threshold_for_5pct_review,recall_at_5pct_review,precision_at_5pct_review,fraud_amount_recall_at_5pct_review
+uncalibrated_sgd,0.34508971,0.98274873,0.04270233,0.14258779,0.07168068,0.07168068,0.83378637,0.86801862,0.102904,59.204187,0.6,87.6235,5.9373,98.8581
+sigmoid_calibrated_sgd,0.28278325,0.97906571,0.00306945,0.01628711,0.00272725,0.00272725,0.46070912,0.50401263,0.004485,90.450904,0.005,54.4471,11.8351,92.5103
+isotonic_calibrated_sgd,0.26061142,0.94991463,0.00307222,0.02217731,0.00277529,0.00277529,0.82322204,0.82322204,0.0,94.767269,0.001,86.4,5.6196,98.6225
