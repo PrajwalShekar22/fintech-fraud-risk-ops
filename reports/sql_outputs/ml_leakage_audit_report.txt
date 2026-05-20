@@ -1,0 +1,128 @@
+ML LEAKAGE AND ROBUSTNESS AUDIT REPORT — Step 8B
+================================================================================
+Project : FinTech Fraud Risk Operations Intelligence Platform
+Step    : ML Leakage and Feature Robustness Audit
+Dataset : Synthetic PaySim mobile-money fraud dataset (simulation only, not real data)
+
+AUDIT MOTIVATION
+------------------------------------------------------------
+  Step 8 produced unusually high SGD logistic test performance:
+    Average Precision : 0.955351
+    ROC-AUC           : 0.997696
+  This audit investigates whether performance is driven by:
+    1. Post-transaction balance features that would not be available
+       at pre-authorization time in production.
+    2. Genuine separability of the synthetic PaySim dataset.
+    3. A metric calculation bug.
+
+FEATURE SETS COMPARED
+------------------------------------------------------------
+  A. current_baseline_47          : 47 features (all Step 6 baseline features)
+  B. pre_transaction_conservative : 30 features (removed 17 post-txn fields)
+  C. amount_type_time_only        : 24 features (time + type + amount only)
+
+  Post-transaction features removed in set B:
+    - amount_to_oldbalance_dest_ratio
+    - amount_to_oldbalance_dest_ratio_capped
+    - amount_to_oldbalance_org_ratio
+    - amount_to_oldbalance_org_ratio_capped
+    - destination_balance_delta
+    - destination_balance_delta_abs_log1p
+    - destination_balance_error_abs
+    - destination_balance_error_flag
+    - newbalanceDest
+    - newbalanceDest_log1p
+    - newbalanceOrig
+    - newbalanceOrig_log1p
+    - origin_balance_delta
+    - origin_balance_delta_abs_log1p
+    - origin_balance_drained
+    - origin_balance_error_abs
+    - origin_balance_error_flag
+
+LEAKAGE VALIDATION
+------------------------------------------------------------
+  All three feature sets passed leakage validation.
+  No fraud_label, isFraud, rule flags, account IDs, or aggregate features present.
+
+RE-CALCULATED vs STEP 8 SAVED METRICS (test split, threshold=0.50)
+------------------------------------------------------------
+  Metric consistency check:
+    SGD  AP  — saved=0.955351  recalc=0.955351  diff=0.000000  OK
+    LGB  AP  — saved=0.048237  recalc=0.048237  diff=0.000000  OK
+    Overall: CONSISTENT
+
+TEST METRICS TABLE (threshold=0.50) — ALL FEATURE SETS × MODELS
+------------------------------------------------------------
+  Feature Set                    Model                           AP      ROC   Recall     Prec       F1    Rev%
+  ------------------------------ ------------------------- -------- -------- -------- -------- -------- -------
+  current_baseline_47            sgd_logistic_balanced       0.9554   0.9977   61.84%   99.66%   0.7632   0.21%
+  current_baseline_47            lightgbm_baseline           0.0482   0.9637   94.02%    5.64%   0.1065   5.67%
+
+  pre_transaction_conservative   sgd_logistic_balanced       0.3451   0.9827   91.11%    5.06%   0.0958   6.13%
+  pre_transaction_conservative   lightgbm_baseline           0.1953   0.9266   85.79%   22.45%   0.3559   1.30%
+
+  amount_type_time_only          sgd_logistic_balanced       0.1090   0.9191   82.92%    1.66%   0.0326  16.98%
+  amount_type_time_only          lightgbm_baseline           0.0170   0.8136   73.34%    2.13%   0.0414  11.73%
+
+AVERAGE PRECISION DROP ACROSS FEATURE SETS (SGD logistic, test split)
+------------------------------------------------------------
+  A (baseline 47)         AP = 0.955351
+  B (pre-transaction)     AP = 0.345090  drop vs A = +0.610261
+  C (amount/type/time)    AP = 0.108990  drop vs A = +0.846361
+
+AVERAGE PRECISION DROP ACROSS FEATURE SETS (LightGBM, test split)
+------------------------------------------------------------
+  A (baseline 47)         AP = 0.048237
+  B (pre-transaction)     AP = 0.195256  drop vs A = -0.147018
+  C (amount/type/time)    AP = 0.017031  drop vs A = +0.031206
+
+REVIEW VOLUME TRADEOFF AT 157,984 REVIEWS (test split)
+------------------------------------------------------------
+  Step 7 SQL seed >=90 baseline: recall=45.2% at 157,984 reviews
+
+  Feature Set                    Model                        Recall  Precision  Fraud$Recall
+  ------------------------------ ------------------------- --------- ---------- -------------
+  current_baseline_47            sgd_logistic_balanced        99.65%      2.68%        98.93%
+  current_baseline_47            lightgbm_baseline            99.36%      2.67%        97.20%
+
+  pre_transaction_conservative   sgd_logistic_balanced        99.84%      2.69%       100.00%
+  pre_transaction_conservative   lightgbm_baseline            86.61%      2.33%        98.94%
+
+  amount_type_time_only          sgd_logistic_balanced        78.59%      2.11%        96.93%
+  amount_type_time_only          lightgbm_baseline            73.69%      1.98%        92.12%
+
+DIAGNOSIS
+------------------------------------------------------------
+  Classification: POST TRANSACTION LEAKAGE
+
+  Step 8 performance is heavily dependent on post-transaction balance/result fields.
+    For a real-time pre-authorization model, the conservative feature set (B) should be used.
+    The original feature set (A) can be positioned as post-transaction fraud review scoring.
+
+RECOMMENDATION FOR STEP 9
+------------------------------------------------------------
+  Recommended feature set: pre_transaction_conservative
+
+  Use feature set B (pre_transaction_conservative) for the Step 9 MLflow experiment.
+    If full post-transaction features are desired, frame the model as
+    'post-transaction fraud review scoring' rather than 'pre-authorization scoring'.
+
+HONEST MODELING DISCLOSURE
+------------------------------------------------------------
+  Features such as newbalanceOrig, newbalanceDest, origin_balance_delta,
+  destination_balance_delta, and related derived fields reflect transaction
+  outcomes that are not available before transaction authorization.
+
+  If these features are included in a production model, that model must be
+  framed as post-transaction fraud review scoring (reviewing completed
+  transactions) rather than pre-authorization fraud prevention.
+
+  All results in this project are from the synthetic PaySim dataset.
+  Production validation on real historical fraud outcomes is required.
+
+FIGURES
+------------------------------------------------------------
+  reports/figures/ml_leakage_audit_feature_set_comparison.png
+
+Safe to proceed to Step 9 : yes

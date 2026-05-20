@@ -47,6 +47,7 @@ reports/figures/*
 !reports/figures/baseline_ml_roc_curve.png
 !reports/figures/baseline_ml_review_volume_tradeoff.png
 !reports/figures/lightgbm_top_features.png
+!reports/figures/ml_leakage_audit_feature_set_comparison.png
 reports/screenshots/*
 !reports/screenshots/.gitkeep
 reports/sql_outputs/*
@@ -62,6 +63,10 @@ reports/sql_outputs/*
 !reports/sql_outputs/baseline_ml_review_volume_tradeoff.csv
 !reports/sql_outputs/baseline_ml_feature_importance.csv
 !reports/sql_outputs/baseline_ml_report.txt
+!reports/sql_outputs/ml_leakage_audit_feature_sets.csv
+!reports/sql_outputs/ml_leakage_audit_metrics.csv
+!reports/sql_outputs/ml_leakage_audit_threshold_metrics.csv
+!reports/sql_outputs/ml_leakage_audit_report.txt
 
 # macOS
 .DS_Store
