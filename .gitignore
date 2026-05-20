@@ -44,6 +44,7 @@ reports/screenshots/*
 !reports/screenshots/.gitkeep
 reports/sql_outputs/*
 !reports/sql_outputs/.gitkeep
+!reports/sql_outputs/step6_verification_report.txt
 
 # macOS
 .DS_Store

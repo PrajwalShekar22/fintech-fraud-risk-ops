@@ -1,0 +1,79 @@
+STEP 6 VERIFICATION REPORT
+================================================================================
+Project: FinTech Fraud Risk Operations Intelligence Platform
+Step: Feature Engineering for Fraud Modeling
+
+Required output files:
+- data/processed/fraud_model_features.parquet: FOUND
+- reports/sql_outputs/feature_list_model_baseline.txt: FOUND
+- reports/sql_outputs/feature_list_excluded.txt: FOUND
+- reports/sql_outputs/feature_metadata.csv: FOUND
+- reports/sql_outputs/train_test_split_summary.csv: FOUND
+- reports/sql_outputs/feature_engineering_report.txt: FOUND
+
+Dataset validation:
+- Output rows: 6,362,620
+- Expected rows: 6,362,620
+- Output columns: 75
+- Expected columns: 75
+- Fraud count: 8,213
+- Existing rule flagged count: 16
+
+Feature list validation:
+- Baseline feature count: 47
+- Expected baseline feature count: 47
+- Excluded feature count: 28
+- Expected excluded feature count: 28
+- Forbidden exact baseline features: []
+- Forbidden aggregate baseline features: []
+- Missing baseline columns: []
+- Baseline non-numeric columns: []
+- Baseline null columns: {}
+
+Train/test split validation:
+- Train rows: 5,113,884
+- Expected train rows: 5,113,884
+- Test rows: 1,248,736
+- Expected test rows: 1,248,736
+- Train fraud count: 3,963
+- Expected train fraud count: 3,963
+- Test fraud count: 4,250
+- Expected test fraud count: 4,250
+
+Git and security validation:
+- Problem tracked files: None
+- Token scan results: None
+- Assistant attribution scan results: None
+
+Validation checks:
+- output_file_exists: PASS
+- row_count_matches: PASS
+- column_count_matches: PASS
+- fraud_count_matches: PASS
+- existing_rule_flagged_count_matches: PASS
+- baseline_feature_count_matches: PASS
+- excluded_feature_count_matches: PASS
+- metadata_row_count_matches_columns: PASS
+- train_row_count_matches: PASS
+- test_row_count_matches: PASS
+- train_fraud_count_matches: PASS
+- test_fraud_count_matches: PASS
+- no_forbidden_exact_baseline_features: PASS
+- no_forbidden_aggregate_baseline_features: PASS
+- all_baseline_features_exist: PASS
+- baseline_features_have_no_nulls: PASS
+- baseline_features_are_numeric: PASS
+- no_raw_or_generated_data_or_credentials_tracked: PASS
+- token_scan_clean: PASS
+- assistant_attribution_scan_clean: PASS
+
+Git status short: clean
+
+Recent commits:
+b5a6828 feat: add leakage-safe feature engineering pipeline (Step 6)
+4c76a80 feat: add Python data quality audit and modeling base preparation
+eae7d75 chore: add project scaffolding and safeguards
+cf9fad8 feat: add BigQuery fraud monitoring views
+
+OVERALL STATUS: PASS
+Safe to proceed to Step 7: yes
