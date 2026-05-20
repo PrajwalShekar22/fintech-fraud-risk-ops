@@ -1,0 +1,60 @@
+STEP 10 SELECTED THRESHOLD SUMMARY
+========================================================================
+Candidate model     : sgd_logistic_conservative
+Feature set         : pre_transaction_conservative (30 features)
+Cost assumptions    : review=$5.0/txn, capture=100%, fp_friction=$1.0/fp
+
+RECOMMENDED BUSINESS THRESHOLD (max_net_savings)
+------------------------------------------------------------
+  threshold              : 0.130
+  review_count           : 169,132
+  review_rate_pct        : 13.5443%
+  precision_pct          : 2.5116%
+  recall_pct             : 99.9529%
+  f1_raw                 : 0.049002
+  fraud_caught_amount    : $6,682,873,348.31
+  fraud_missed_amount    : $8,196.19
+  fraud_amount_recall_pct: 99.9999%
+  total_operational_cost : $1,010,544.00
+  fraud_loss_prevented   : $6,682,873,348.31
+  net_savings            : $6,681,862,804.31
+
+CONSTRAINED THRESHOLD (max_recall_under_5pct_review)
+------------------------------------------------------------
+  threshold              : 0.610
+  review_count           : 61,383
+  review_rate_pct        : 4.9156%
+  precision_pct          : 6.0408%
+  recall_pct             : 87.2471%
+  f1_raw                 : 0.112992
+  fraud_caught_amount    : $6,603,411,386.72
+  fraud_missed_amount    : $79,470,157.78
+  fraud_amount_recall_pct: 98.8108%
+  total_operational_cost : $364,590.00
+  fraud_loss_prevented   : $6,603,411,386.72
+  net_savings            : $6,603,046,796.72
+
+OPERATIONAL NOTE
+------------------------------------------------------------
+  max_net_savings threshold (0.130) generates 13.54% review rate — exceeds 5% operational budget. Constrained threshold at <= 5% review rate: 0.610
+
+MAX F1 OPERATING POINT
+------------------------------------------------------------
+  threshold   : 0.990
+  f1_raw      : 0.370157
+  recall_pct  : 37.8824%
+  precision_pct: 36.1879%
+  review_rate : 0.3563%
+
+COMPARISON TO BASELINES
+------------------------------------------------------------
+  Existing rule (isFlaggedFraud)  : recall=0.1948%  prec=100.0%  FN=8,197
+  SQL seed >=90                  : recall≈45.25%  volume≈157,984
+  SGD conservative (this model)  : recall=99.95%  @ thr=0.130
+
+CAVEAT
+------------------------------------------------------------
+  Cost assumptions are simplified and should be calibrated with real
+  analyst cost, chargeback recovery, fraud loss recovery, and customer
+  friction data in production.
+  All metrics are from the synthetic PaySim dataset.

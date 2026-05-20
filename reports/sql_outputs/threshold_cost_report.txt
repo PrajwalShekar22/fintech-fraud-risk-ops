@@ -1,0 +1,148 @@
+THRESHOLD TUNING AND COST-SENSITIVE FRAUD LOSS SIMULATION — Step 10
+================================================================================
+Project  : FinTech Fraud Risk Operations Intelligence Platform
+Step     : Threshold Tuning and Cost-Sensitive Fraud Loss Simulation
+Dataset  : Synthetic PaySim mobile-money fraud dataset (simulation only, not real data)
+
+CANDIDATE MODEL
+------------------------------------------------------------
+  Model name      : sgd_logistic_conservative
+  Feature set     : pre_transaction_conservative
+  Feature count   : 30
+  Test AP (Step 9): 0.3451
+  Test AP (now)   : 0.345090
+
+COST ASSUMPTIONS
+------------------------------------------------------------
+  analyst_review_cost_per_transaction      : $5.00
+  fraud_loss_capture_rate                  : 100%
+  false_positive_customer_friction_cost    : $1.00
+
+  Formulae:
+    fraud_loss_prevented = fraud_caught_amount × capture_rate
+    review_cost          = review_count × analyst_review_cost
+    false_positive_cost  = false_positives × fp_friction_cost
+    total_ops_cost       = review_cost + false_positive_cost
+    net_savings          = fraud_loss_prevented − total_ops_cost
+    missed_fraud_loss    = fraud_missed_amount
+
+TEST SET SUMMARY
+------------------------------------------------------------
+  Test rows          : 1,248,736
+  Test fraud count   : 4,250
+  Test fraud amount  : $6,682,881,544.50
+  Fraud rate         : 0.3403%
+
+THRESHOLD GRID
+------------------------------------------------------------
+  Thresholds evaluated : 103
+  Range               : 0.001 — 0.999
+  Step                : 0.01 (plus 0.001, 0.005, 0.995, 0.999 endpoints)
+
+OPERATING POINTS
+------------------------------------------------------------
+  Operating Point                              Thr  Recall   Prec  Rev%    Net_savings
+  ------------------------------------------ ----- ------- ------ ----- --------------
+  max_net_savings                            0.130  99.95%  2.51% 13.54% $6,681,862,804
+  max_f1                                     0.990  37.88% 36.19% 0.36% $5,648,705,737
+  max_recall_under_5pct_review               0.610  87.25%  6.04% 4.92% $6,603,046,797
+  max_recall_under_2pct_review               0.890  67.36% 12.10% 1.89% $6,413,596,844
+  max_recall_under_1pct_review               0.960  51.65% 19.06% 0.92% $6,123,704,944
+  max_precision_with_recall_at_least_50pct   0.960  51.65% 19.06% 0.92% $6,123,704,944
+  max_precision_with_recall_at_least_80pct   0.780  80.07%  8.69% 3.14% $6,547,557,105
+  default_threshold_0_50                     0.500  91.11%  5.06% 6.13% $6,634,466,019
+
+RECOMMENDED OPERATING THRESHOLD
+------------------------------------------------------------
+  recommended_business_threshold    : 0.130  (max net savings)
+  recommended_constrained_threshold : 0.610  (max recall under 5% review rate)
+
+  Operational note: max_net_savings threshold (0.130) generates 13.54% review rate — exceeds 5% operational budget. Constrained threshold at <= 5% review rate: 0.610
+
+METRICS AT RECOMMENDED THRESHOLD
+------------------------------------------------------------
+  Threshold              : 0.130
+  Review count           : 169,132
+  Review rate            : 13.5443%
+  Precision              : 2.5116%
+  Recall                 : 99.9529%
+  F1                     : 0.049002
+  Fraud caught           : 4,248 of 4,250 (99.95%)
+  Fraud missed           : 2
+  Fraud caught amount    : $6,682,873,348.31
+  Fraud missed amount    : $8,196.19
+  Fraud amount recall    : 99.9999%
+  Total operational cost : $1,010,544.00
+  Fraud loss prevented   : $6,682,873,348.31
+  Net savings            : $6,681,862,804.31
+
+METRICS AT CONSTRAINED THRESHOLD (<= 5% REVIEW RATE)
+------------------------------------------------------------
+  Threshold              : 0.610
+  Review count           : 61,383
+  Review rate            : 4.9156%
+  Precision              : 6.0408%
+  Recall                 : 87.2471%
+  F1                     : 0.112992
+  Fraud caught amount    : $6,603,411,386.72
+  Fraud missed amount    : $79,470,157.78
+  Fraud amount recall    : 98.8108%
+  Total operational cost : $364,590.00
+  Fraud loss prevented   : $6,603,411,386.72
+  Net savings            : $6,603,046,796.72
+
+BEST THRESHOLD BY F1
+------------------------------------------------------------
+  Threshold   : 0.990
+  F1          : 0.370157  (37.0157%)
+  Recall      : 37.8824%
+  Precision   : 36.1879%
+  Review rate : 0.3563%
+  Net savings : $5,648,705,736.68
+
+COMPARISON TO BASELINES
+------------------------------------------------------------
+  Baseline                          Recall       Prec    Net Savings Note
+  ────────────────────────────── ──────────── ────── ────────────────────
+  Existing rule (isFlaggedFraud)       0.1948%  100.0%   [no ML cost model]
+  SQL seed >=90                  ~    45.25%    n/a    [no ML cost model]
+  SGD @ max_net_savings thr           99.9529%  2.512%   $6,681,862,804
+  SGD @ max_f1 thr                    37.8824%  36.188%   $5,648,705,737
+  SGD @ <=5% review thr               87.2471%  6.041%   $6,603,046,797
+
+COST SENSITIVITY SUMMARY (optimal threshold per scenario)
+------------------------------------------------------------
+  Review$/txn   Capture%    Thr   Recall      NetSavings
+  -----------  ---------  -----  -------  --------------
+  $     1.00        25%  0.130   99.95%  $1,670,384,321
+  $     1.00        50%  0.130   99.95%  $3,341,102,658
+  $     1.00        75%  0.130   99.95%  $5,011,820,995
+  $     1.00       100%  0.130   99.95%  $6,682,539,332
+  $     2.50        25%  0.150   99.84%  $1,670,131,932
+  $     2.50        50%  0.130   99.95%  $3,340,848,960
+  $     2.50        75%  0.130   99.95%  $5,011,567,297
+  $     2.50       100%  0.130   99.95%  $6,682,285,634
+  $     5.00        25%  0.150   99.84%  $1,669,734,712
+  $     5.00        50%  0.130   99.95%  $3,340,426,130
+  $     5.00        75%  0.130   99.95%  $5,011,144,467
+  $     5.00       100%  0.130   99.95%  $6,681,862,804
+  $    10.00        25%  0.160   99.72%  $1,668,954,697
+  $    10.00        50%  0.150   99.84%  $3,339,624,070
+  $    10.00        75%  0.150   99.84%  $5,010,307,867
+  $    10.00       100%  0.130   99.95%  $6,681,017,144
+  $    25.00        25%  0.250   98.80%  $1,666,882,555
+  $    25.00        50%  0.160   99.72%  $3,337,287,651
+  $    25.00        75%  0.160   99.72%  $5,007,936,246
+  $    25.00       100%  0.150   99.84%  $6,678,608,345
+
+BUSINESS CAVEAT
+------------------------------------------------------------
+  Cost assumptions are simplified and should be calibrated with real
+  analyst cost, chargeback recovery, fraud loss recovery, and customer
+  friction data in production.
+  All metrics are from the synthetic PaySim dataset.
+  The PaySim dataset is a synthetic simulation of mobile money transactions.
+  Production deployment requires real historical data, live feature window
+  controls, and validated cost models.
+
+Safe to proceed to Step 11 : yes
