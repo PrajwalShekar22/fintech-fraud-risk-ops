@@ -40,11 +40,19 @@ mlartifacts/
 # Report outputs (keep .gitkeep)
 reports/figures/*
 !reports/figures/.gitkeep
+!reports/figures/class_imbalance_overall.png
+!reports/figures/rule_precision_recall_tradeoff.png
+!reports/figures/rule_review_volume_vs_fraud_caught.png
 reports/screenshots/*
 !reports/screenshots/.gitkeep
 reports/sql_outputs/*
 !reports/sql_outputs/.gitkeep
 !reports/sql_outputs/step6_verification_report.txt
+!reports/sql_outputs/class_imbalance_summary.csv
+!reports/sql_outputs/rule_baseline_metrics.csv
+!reports/sql_outputs/rule_threshold_sensitivity.csv
+!reports/sql_outputs/rule_review_volume_tradeoff.csv
+!reports/sql_outputs/rule_baseline_report.txt
 
 # macOS
 .DS_Store

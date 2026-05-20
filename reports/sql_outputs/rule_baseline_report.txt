@@ -1,0 +1,140 @@
+RULE BASELINE BENCHMARKING REPORT — Step 7
+================================================================================
+Project : FinTech Fraud Risk Operations Intelligence Platform
+Step    : Class Imbalance Analysis and Rule Baseline Benchmarking
+Dataset : Synthetic PaySim mobile-money fraud dataset (simulation only, not real data)
+Input   : data/processed/fraud_model_features.parquet
+
+OVERALL DATASET SUMMARY
+------------------------------------------------------------
+  Total rows          : 6,362,620
+  Fraud transactions  : 8,213
+  Non-fraud           : 6,354,407
+  Fraud rate          : 0.1291%
+  Imbalance ratio     : 774 : 1
+  Total amount        : $1,144,392,944,759.77
+  Fraud amount        : $12,056,415,427.84  (1.0535% of total)
+  Avg transaction     : $179,861.90
+  Avg fraud amount    : $1,467,967.30
+
+TRAIN / TEST SPLIT IMBALANCE
+------------------------------------------------------------
+  Split              Rows    Fraud       Rate        Ratio            Fraud $
+  ---------- ------------ -------- ---------- ------------ ------------------
+  train         5,113,884    3,963    0.0775%      1,289:1 $5,373,533,883.34
+  test          1,248,736    4,250    0.3403%        293:1 $6,682,881,544.50
+
+NOTE: The test fraud rate (0.3403%) is higher than train (0.0775%).
+      This reflects temporal concentration of fraud in later time steps.
+      ML models trained on train split will be evaluated on this harder test set.
+
+EXISTING PAYIM RULE PERFORMANCE (isFlaggedFraud / existing_rule_flag)
+------------------------------------------------------------
+  Split          TP     FP       FN     Recall   Precision           Missed $
+  ---------- ------ ------ -------- ---------- ----------- ------------------
+  overall        16      0    8,197    0.1948%   100.0000% $11,978,629,864.15
+  train           3      0    3,960    0.0757%   100.0000% $5,366,700,363.77
+  test           13      0    4,237    0.3059%   100.0000% $6,611,929,500.38
+
+  Existing rule catches only 0.1948% of fraud.
+  Fraud amount missed by existing rule: $11,978,629,864.15
+  This rule is insufficient for operational fraud detection.
+
+SQL SEED SCORE THRESHOLD SENSITIVITY (Overall Split)
+------------------------------------------------------------
+    Thr    Reviews     Rev%      TP        FP       FN    Recall      Prec       F1   Fraud$Recall
+  ----- ---------- -------- ------- --------- -------- --------- --------- -------- --------------
+      0  6,362,620 100.000%   8,213 6,354,407        0  100.000%    0.129%   0.2578       100.000%
+     10  3,128,899  49.176%   8,213 3,120,686        0  100.000%    0.262%   0.5236       100.000%
+     20  3,128,899  49.176%   8,213 3,120,686        0  100.000%    0.262%   0.5236       100.000%
+     30  2,796,392  43.950%   8,213 2,788,179        0  100.000%    0.294%   0.5857       100.000%
+     40  2,770,409  43.542%   8,213 2,762,196        0  100.000%    0.296%   0.5912       100.000%
+     50  2,186,551  34.366%   8,191 2,178,360       22   99.732%    0.375%   0.7464        99.997%
+     60  1,344,407  21.130%   8,176 1,336,231       37   99.549%    0.608%   1.2089        99.966%
+     70  1,092,153  17.165%   6,491 1,085,662    1,722   79.033%    0.594%   1.1798        99.363%
+     80    314,301   4.940%   3,864   310,437    4,349   47.047%    1.229%   2.3962        93.743%
+     90    157,984   2.483%   3,716   154,268    4,497   45.245%    2.352%   4.4718        81.911%
+    100    157,984   2.483%   3,716   154,268    4,497   45.245%    2.352%   4.4718        81.911%
+
+  Best threshold by F1     : >= 90
+  Best threshold by recall : >= 0
+
+RULE TIER PERFORMANCE SUMMARY (Overall Split)
+------------------------------------------------------------
+  Rule                         Reviews     Rev%    Recall   Precision       F1   Fraud$Recall
+  ------------------------- ---------- -------- --------- ----------- -------- --------------
+  existing_rule_flag                16   0.000%    0.195%    100.000%   0.3889         0.645%
+  sql_score_ge_40            2,770,409  43.542%  100.000%      0.296%   0.5912       100.000%
+  sql_score_ge_60            1,344,407  21.130%   99.549%      0.608%   1.2089        99.966%
+  sql_score_ge_80              314,301   4.940%   47.047%      1.229%   2.3962        93.743%
+  sql_tier_medium_plus       2,770,409  43.542%  100.000%      0.296%   0.5912       100.000%
+  sql_tier_high_plus         1,344,407  21.130%   99.549%      0.608%   1.2089        99.966%
+  sql_tier_critical            314,301   4.940%   47.047%      1.229%   2.3962        93.743%
+
+REVIEW VOLUME TRADEOFF SUMMARY — sql_rule_seed_score ranking (Overall)
+------------------------------------------------------------
+        Vol   Reviewed     Rev%  FraudCaught    Recall   Precision   F/1000
+  --------- ---------- -------- ------------ --------- ----------- --------
+      1,000      1,000   0.016%           39    0.475%      3.900%    39.00
+      5,000      5,000   0.079%          609    7.415%     12.180%   121.80
+     10,000     10,000   0.157%        1,003   12.212%     10.030%   100.30
+     25,000     25,000   0.393%        1,626   19.798%      6.504%    65.04
+     50,000     50,000   0.786%        2,261   27.530%      4.522%    45.22
+    100,000    100,000   1.572%        3,163   38.512%      3.163%    31.63
+
+AVERAGE PRECISION SCORE — sql_rule_seed_score vs fraud_label
+------------------------------------------------------------
+  (PR-AUC style metric. Score ranking evaluation only — no model training.)
+  overall : 0.014027
+  train   : 0.008166
+  test    : 0.038143
+
+BEST RULE BASELINES
+------------------------------------------------------------
+  Best rule by recall  : sql_score_ge_40
+    Recall     : 100.0000%
+    Precision  : 0.2965%
+    F1         : 0.591156
+    Review vol : 2,770,409
+
+  Best rule by F1      : sql_score_ge_80
+    Recall     : 47.0474%
+    Precision  : 1.2294%
+    F1         : 2.396175
+    Review vol : 314,301
+
+RECOMMENDED PRE-ML RULE OPERATING POINT
+------------------------------------------------------------
+  Threshold   : sql_rule_seed_score >= 90
+  Review vol  : 157,984  (2.483% of transactions)
+  Recall      : 45.2453%
+  Precision   : 2.3521%
+  F1          : 4.471802
+  Fraud caught: $9,875,537,048.63
+  Fraud missed: $2,180,878,379.21
+
+  IMPORTANT: This is a pre-ML operational baseline only.
+  It is not a trained model. It is a simple threshold rule on a hand-crafted score.
+  The Step 8 ML model must significantly outperform this baseline on recall and F1.
+
+FIGURES CREATED
+------------------------------------------------------------
+  reports/figures/class_imbalance_overall.png
+  reports/figures/rule_precision_recall_tradeoff.png
+  reports/figures/rule_review_volume_vs_fraud_caught.png
+
+LEAKAGE CONTROLS CONFIRMED
+------------------------------------------------------------
+  - fraud_label was used only as y_true evaluation label, not as a feature.
+  - existing_rule_flag was evaluated as a rule output, not used as an ML feature.
+  - sql_rule_seed_score evaluated as a ranking score, not as an ML feature.
+  - No ML model was trained. No .fit() was called.
+  - average_precision_score used sklearn metrics API for score evaluation only.
+
+CAVEAT
+------------------------------------------------------------
+  Rule baselines are not final fraud detection models.
+  They are operational baselines. The trained ML model in Step 8 must
+  substantially outperform these baselines on recall, F1, and fraud amount caught.
+
+Safe to proceed to Step 8 : yes
