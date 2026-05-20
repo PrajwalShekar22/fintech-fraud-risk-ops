@@ -43,6 +43,10 @@ reports/figures/*
 !reports/figures/class_imbalance_overall.png
 !reports/figures/rule_precision_recall_tradeoff.png
 !reports/figures/rule_review_volume_vs_fraud_caught.png
+!reports/figures/baseline_ml_pr_curve.png
+!reports/figures/baseline_ml_roc_curve.png
+!reports/figures/baseline_ml_review_volume_tradeoff.png
+!reports/figures/lightgbm_top_features.png
 reports/screenshots/*
 !reports/screenshots/.gitkeep
 reports/sql_outputs/*
@@ -53,6 +57,11 @@ reports/sql_outputs/*
 !reports/sql_outputs/rule_threshold_sensitivity.csv
 !reports/sql_outputs/rule_review_volume_tradeoff.csv
 !reports/sql_outputs/rule_baseline_report.txt
+!reports/sql_outputs/baseline_ml_metrics.csv
+!reports/sql_outputs/baseline_ml_threshold_sensitivity.csv
+!reports/sql_outputs/baseline_ml_review_volume_tradeoff.csv
+!reports/sql_outputs/baseline_ml_feature_importance.csv
+!reports/sql_outputs/baseline_ml_report.txt
 
 # macOS
 .DS_Store

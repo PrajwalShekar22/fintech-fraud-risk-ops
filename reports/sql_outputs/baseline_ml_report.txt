@@ -1,0 +1,132 @@
+BASELINE ML MODEL TRAINING AND EVALUATION REPORT — Step 8
+================================================================================
+Project : FinTech Fraud Risk Operations Intelligence Platform
+Step    : Baseline ML Model Training (SGD Logistic + LightGBM)
+Dataset : Synthetic PaySim mobile-money fraud dataset (simulation only, not real data)
+Input   : data/processed/fraud_model_features.parquet
+Features: reports/sql_outputs/feature_list_model_baseline.txt  (47 baseline features)
+
+TRAIN/TEST SPLIT SUMMARY
+------------------------------------------------------------
+  Train rows  : 5,113,884  fraud=3,963  (0.0775%)
+  Test rows   : 1,248,736  fraud=4,250  (0.3403%)
+  scale_pos_weight (LightGBM): 1289.41
+
+MODEL CONFIGURATION
+------------------------------------------------------------
+  Model 1: sgd_logistic_balanced
+    Pipeline: StandardScaler + SGDClassifier(loss=log_loss, class_weight=balanced)
+    alpha=0.0001, max_iter=1000, random_state=42
+
+  Model 2: lightgbm_baseline
+    LGBMClassifier: n_estimators=300, learning_rate=0.05, num_leaves=63
+    scale_pos_weight=1289.41, subsample=0.8, colsample_bytree=0.8
+
+TEST SET PERFORMANCE SUMMARY (threshold=0.50)
+------------------------------------------------------------
+  Model                                  AP    ROC-AUC    Recall   Precision       F1     Rev%
+  ------------------------------ ---------- ---------- --------- ----------- -------- --------
+  sgd_logistic_balanced            0.955351   0.997696   61.835%     99.659% 0.763177   0.211%
+  lightgbm_baseline                0.048237   0.963719   94.024%      5.643% 0.106472   5.671%
+
+TRAIN SET PERFORMANCE SUMMARY (threshold=0.50)
+------------------------------------------------------------
+  Model                                  AP    ROC-AUC    Recall   Precision       F1     Rev%
+  ------------------------------ ---------- ---------- --------- ----------- -------- --------
+  sgd_logistic_balanced            0.629642   0.999074   99.142%     19.833% 0.330543   0.387%
+  lightgbm_baseline                0.188447   0.998264   99.849%     20.511% 0.340314   0.377%
+
+FRAUD AMOUNT CAUGHT/MISSED AT THRESHOLD 0.50 (TEST SPLIT)
+------------------------------------------------------------
+  Model                                        Caught $               Missed $   Amt Recall
+  ------------------------------ ---------------------- ---------------------- ------------
+  sgd_logistic_balanced          $    6,324,155,968.60 $      358,725,575.90      94.632%
+  lightgbm_baseline              $    6,286,310,411.70 $      396,571,132.80      94.066%
+
+BEST THRESHOLD BY F1 (TEST SPLIT)
+------------------------------------------------------------
+  sgd_logistic_balanced           thr=0.01  F1=0.773460  R=63.224%  P=99.592%  Rev=0.216%
+  lightgbm_baseline               thr=0.01  F1=0.108562  R=96.071%  P=5.753%  Rev=5.683%
+
+BEST THRESHOLD AT <=5% REVIEW RATE (TEST SPLIT)
+------------------------------------------------------------
+  sgd_logistic_balanced           thr=0.01  R=63.224%  P=99.592%  Rev=0.216%  F1=0.773460
+  lightgbm_baseline               no threshold found at <=5% review rate
+
+REVIEW VOLUME TRADEOFF AT 157,984 REVIEWS (= Step 7 SQL >=90 volume) — TEST SPLIT
+------------------------------------------------------------
+  Step 7 SQL seed >=90 at 157,984 reviews : recall = 45.245%
+  SGD logistic at 157,984 reviews          : recall = 99.647%
+  LightGBM at 157,984 reviews              : recall = 99.365%
+
+COMPARISON AGAINST STEP 7 RULE BASELINES (TEST SPLIT)
+------------------------------------------------------------
+  Existing isFlaggedFraud rule recall  : 0.1948%
+  SQL seed score >= 90 recall          : 45.245%
+  SQL seed score >= 90 AP (overall)    : 0.038143
+
+  SGD logistic test AP                 : 0.955351
+  LightGBM test AP                     : 0.048237
+
+  Best ML test AP > SQL seed AP        : YES
+  ML recall at 157,984 reviews vs SQL  : SGD=99.6% vs LightGBM=99.4% vs SQL=45.2%
+
+CONCLUSION
+------------------------------------------------------------
+  LightGBM test PR-AUC  : 0.048237  vs  SQL seed AP=0.038143
+  LightGBM test ROC-AUC : 0.963719
+  LightGBM beats SQL seed AP on test: YES
+  LightGBM achieves 99.4% recall at the same 157,984 review volume vs SQL rule 45.2% — ML outperforms rule baseline.
+
+TOP 10 LIGHTGBM FEATURES BY GAIN
+------------------------------------------------------------
+    1. origin_balance_error_abs                       gain=563,604,757,460.8
+    2. destination_balance_delta_abs_log1p            gain=473,114,242,557.4
+    3. oldbalanceOrg_log1p                            gain=192,058,016,123.4
+    4. destination_balance_error_abs                  gain=53,451,033,510.2
+    5. origin_balance_delta_abs_log1p                 gain=36,864,971,793.6
+    6. newbalanceOrig                                 gain=13,860,934,665.3
+    7. step_day                                       gain=13,303,170,015.5
+    8. step                                           gain=8,310,077,086.4
+    9. amount_to_oldbalance_org_ratio_capped          gain=5,292,628,022.8
+   10. origin_balance_delta                           gain=3,840,863,073.5
+
+TOP 10 SGD LOGISTIC FEATURES BY ABSOLUTE COEFFICIENT
+------------------------------------------------------------
+    1. is_transfer_or_cashout                         coef=+118.974030  |coef|=118.974030
+    2. origin_balance_error_flag                      coef=-96.631989  |coef|=96.631989
+    3. type_CASH_OUT                                  coef=+89.934570  |coef|=89.934570
+    4. type_PAYMENT                                   coef=-74.958214  |coef|=74.958214
+    5. newbalanceOrig_log1p                           coef=-74.379005  |coef|=74.379005
+    6. origin_balance_drained                         coef=+65.343918  |coef|=65.343918
+    7. type_TRANSFER                                  coef=+57.962940  |coef|=57.962940
+    8. type_CASH_IN                                   coef=-55.398525  |coef|=55.398525
+    9. amount_to_oldbalance_org_ratio_capped          coef=-35.068363  |coef|=35.068363
+   10. origin_balance_delta_abs_log1p                 coef=-31.840504  |coef|=31.840504
+
+MODEL ARTIFACT PATHS (not committed to Git)
+------------------------------------------------------------
+  SGD model   : models/sgd_logistic_baseline.joblib
+  LightGBM    : models/lightgbm_baseline.txt
+
+FIGURES CREATED
+------------------------------------------------------------
+  reports/figures/baseline_ml_pr_curve.png
+  reports/figures/baseline_ml_roc_curve.png
+  reports/figures/baseline_ml_review_volume_tradeoff.png
+  reports/figures/lightgbm_top_features.png
+
+LEAKAGE CONTROLS CONFIRMED
+------------------------------------------------------------
+  - 47 baseline features used only. No labels, rule flags, or identifiers.
+  - fraud_label used only as y_true. Never as a feature.
+  - existing_rule_flag not used as a model feature.
+  - split column used for data partitioning only. Not a feature.
+
+CAVEAT
+------------------------------------------------------------
+  All metrics are derived from the synthetic PaySim dataset.
+  Production deployment would require validation on real historical fraud outcomes.
+  These results are for portfolio demonstration and model benchmarking only.
+
+Safe to proceed to Step 9 : yes
