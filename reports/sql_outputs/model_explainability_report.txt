@@ -1,0 +1,163 @@
+MODEL EXPLAINABILITY REPORT — Step 11
+================================================================================
+Project  : FinTech Fraud Risk Operations Intelligence Platform
+Step     : Conservative Model Explainability
+Dataset  : Synthetic PaySim mobile-money fraud dataset (simulation only, not real data)
+
+CANDIDATE MODEL
+------------------------------------------------------------
+  Model name      : sgd_logistic_conservative
+  Model type      : SGD Logistic Regression with StandardScaler (sklearn Pipeline)
+  Feature set     : pre_transaction_conservative
+  Feature count   : 30
+  Operating threshold : 0.610  (max recall under 5% review rate)
+  Test AP         : 0.345090
+
+WHY COEFFICIENT-BASED EXPLANATION IS APPROPRIATE
+------------------------------------------------------------
+  The model is a logistic regression (SGDClassifier, loss=log_loss) with
+  L2 regularization, preceded by StandardScaler normalization in a sklearn Pipeline.
+  Logistic regression coefficients directly reflect the log-odds contribution of
+  each standardized feature. A positive coefficient means higher feature values
+  increase predicted fraud probability; negative means lower fraud probability.
+  StandardScaling ensures coefficients are comparable across features with
+  different scales. Per-case contribution is approximated as:
+    contribution = standardized_feature_value × coefficient
+  This is the standard linear approximation for logistic regression.
+
+TOP 15 FEATURES INCREASING FRAUD RISK (positive coefficients)
+------------------------------------------------------------
+  Rank  Feature                                 Coefficient
+  ----- -------------------------------------- ------------
+  1     is_transfer_or_cashout                   +53.914326
+  2     type_CASH_OUT                            +37.963375
+  5     type_TRANSFER                            +22.181644
+  6     oldbalanceOrg_log1p                       +6.771124
+  7     oldbalanceOrg                             +5.676310
+  8     zero_oldbalance_org_flag                  +4.551368
+  11    amount_squared_log                        +2.655247
+  15    amount_band_10k_50k                       +0.252967
+  16    is_late_night_step                        +0.245138
+  19    oldbalanceDest                            +0.114987
+  22    amount_band_500k_1m                       +0.094230
+  25    high_value_500k_flag                      +0.071248
+
+TOP 15 FEATURES DECREASING FRAUD RISK (negative coefficients)
+------------------------------------------------------------
+  Rank  Feature                                 Coefficient
+  ----- -------------------------------------- ------------
+  3     type_PAYMENT                             -33.153282
+  4     type_CASH_IN                             -25.390135
+  9     amount_log1p                              -4.419840
+  10    type_DEBIT                                -3.806530
+  12    oldbalanceDest_log1p                      -0.686490
+  13    amount                                    -0.545957
+  14    step_hour                                 -0.306196
+  17    amount_band_0_10k                         -0.159364
+  18    is_weekend_proxy                          -0.140049
+  20    step                                      -0.096960
+  21    step_normalized                           -0.096937
+  23    amount_band_100k_500k                     -0.092534
+  24    step_day                                  -0.084720
+  26    high_value_100k_flag                      -0.057267
+  27    amount_band_50k_100k                      -0.055616
+
+TOP 15 PERMUTATION IMPORTANCE FEATURES
+------------------------------------------------------------
+  Rank  Feature                                 Perm Imp Mean Perm Imp Std
+  ----- -------------------------------------- -------------- ------------
+  1     oldbalanceOrg_log1p                          0.638845     0.001068
+  2     type_TRANSFER                                0.574237     0.002681
+  3     oldbalanceOrg                                0.493643     0.001988
+  4     amount_squared_log                           0.449569     0.001900
+  5     type_CASH_OUT                                0.355380     0.006848
+  6     is_transfer_or_cashout                       0.327984     0.005933
+  7     zero_oldbalance_org_flag                     0.256944     0.005999
+  8     amount_log1p                                 0.204369     0.001767
+  9     type_PAYMENT                                 0.202300     0.006662
+  10    type_CASH_IN                                 0.133530     0.006329
+  11    oldbalanceDest_log1p                         0.064925     0.000697
+  12    is_late_night_step                           0.045192     0.000937
+  13    step_hour                                    0.029589     0.000785
+  14    high_value_500k_flag                         0.009012     0.000059
+  15    amount_band_500k_1m                          0.006576     0.000267
+  (Permutation importance status: completed on 100,000 rows)
+
+THRESHOLD SEGMENT SUMMARY
+------------------------------------------------------------
+  Operating threshold : 0.610
+  Band             Rows  Fraud FraudRate%  AvgScore       AvgAmt  CumRecall%
+  ------------ -------- ------ ---------- --------- ------------ -----------
+  0.00_0.10    1,060,717      1    0.0001%    0.0065 $    165,320     100.00%
+  0.10_0.30      76,730    108    0.1408%    0.1805 $    217,046      99.98%
+  0.30_0.50      34,741    269    0.7743%    0.3927 $    215,675      97.44%
+  0.50_0.61      15,165    164    1.0814%    0.5541 $    196,433      91.11%
+  0.61_0.80      24,898    359    1.4419%    0.7050 $    176,380      87.25%
+  0.80_0.95      22,985  1,052    4.5769%    0.8793 $    150,689      78.80%
+  0.95_1.00      13,500  2,297   17.0148%    0.9796 $    526,518      54.05%
+
+REVIEWED VS NON-REVIEWED AT THRESHOLD 0.610
+------------------------------------------------------------
+  Score >= 0.610 (reviewed)  : 61,383 rows  —  3,708 fraud cases
+  Score <  0.610 (not reviewed): 1,187,353 rows  —  542 fraud cases
+  Fraud caught above threshold : 3,708 of 4,250 (87.25%)
+  Highest-fraud-rate band above thr: 0.95_1.00  (17.015% fraud rate)
+
+SAMPLE CASE EXPLANATION SUMMARY
+------------------------------------------------------------
+  True positives (fraud caught, score >= 0.610):
+    Count : 10
+    Score range : 1.0000 — 1.0000
+    Avg amount  : $10,000,000.00
+    Common top risk feature: type_TRANSFER
+  False positives (non-fraud reviewed, score >= 0.610):
+    Count : 10
+    Score range : 1.0000 — 1.0000
+    Avg amount  : $83,566.00
+    Common top risk feature: is_transfer_or_cashout
+  False negatives (fraud missed, score < 0.610):
+    Count : 10
+    Score range : 0.6030 — 0.6090
+    Avg amount  : $243,005.99
+  True negatives (non-fraud not reviewed, low score):
+    Count : 10
+    Score range : 0.000000 — 0.000000
+
+OPTIONAL SHAP STATUS
+------------------------------------------------------------
+  Status : completed on 2,000 rows
+
+OPERATIONAL INTERPRETATION FOR FRAUD ANALYSTS
+------------------------------------------------------------
+  The model scores each transaction 0–1 before authorization decision.
+  At threshold 0.610, transactions are flagged for analyst review.
+  Key signals analysts should examine in flagged transactions:
+  1. Transaction amount and amount-derived features:
+     Large or unusual transaction amounts are among the strongest signals.
+  2. Transaction type (CASH_OUT, TRANSFER):
+     These types are strongly associated with fraud in PaySim patterns.
+  3. Balance context (oldbalanceOrg, oldbalanceDest):
+     Unusually low or zero pre-transaction balances may indicate
+     accounts being drained before the analyst review fires.
+  4. Time of day / step features:
+     Late-night transactions (is_late_night_step) may signal higher risk.
+  Per-case coefficient contributions help analysts understand:
+  - Why a specific transaction received a high score.
+  - Which observable features most influenced the score.
+  - Whether a false positive looks plausible vs likely legitimate.
+
+CAVEATS
+------------------------------------------------------------
+  1. Synthetic dataset: all patterns reflect PaySim simulation rules,
+     not real bank/payment fraud patterns.
+  2. Pre-transaction features only: this model uses only information
+     observable before transaction authorization (opening balances,
+     amount, type, time). Post-transaction balance changes are excluded.
+  3. Coefficient explanations are linear approximations. For non-linear
+     interactions, SHAP or tree-based models would be more expressive.
+  4. Permutation importance is computed on a stratified test sample.
+     Results may differ on the full population or live data.
+  5. Production deployment requires validation on real historical
+     fraud outcomes, re-calibrated thresholds, and updated cost models.
+
+Safe to proceed to Step 12 : yes

@@ -56,6 +56,11 @@ reports/figures/*
 !reports/figures/threshold_review_volume_vs_recall.png
 !reports/figures/threshold_precision_recall_tradeoff.png
 !reports/figures/cost_sensitivity_heatmap.png
+!reports/figures/model_global_coefficient_importance.png
+!reports/figures/model_permutation_importance.png
+!reports/figures/model_threshold_segment_recall_precision.png
+!reports/figures/model_high_risk_case_examples.png
+!reports/figures/shap_summary_bar.png
 reports/screenshots/*
 !reports/screenshots/.gitkeep
 reports/sql_outputs/*
@@ -89,6 +94,12 @@ reports/sql_outputs/*
 !reports/sql_outputs/threshold_cost_report.txt
 !reports/sql_outputs/step10_verification_report.txt
 !reports/sql_outputs/full_project_verification_report.txt
+!reports/sql_outputs/model_explainability_global_importance.csv
+!reports/sql_outputs/model_explainability_permutation_importance.csv
+!reports/sql_outputs/model_explainability_sample_cases.csv
+!reports/sql_outputs/model_explainability_threshold_segments.csv
+!reports/sql_outputs/model_explainability_report.txt
+!reports/sql_outputs/model_explainability_shap_summary.csv
 
 # macOS
 .DS_Store
