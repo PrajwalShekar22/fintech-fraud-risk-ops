@@ -1,0 +1,31 @@
+source,rank,feature_name,importance_value,direction,interpretation
+coefficient_importance,1,is_transfer_or_cashout,53.914326,increases_fraud_risk,is_transfer_or_cashout is associated with higher fraud risk
+coefficient_importance,2,type_CASH_OUT,37.963375,increases_fraud_risk,type_CASH_OUT is associated with higher fraud risk
+coefficient_importance,3,type_PAYMENT,33.153282,decreases_fraud_risk,type_PAYMENT is associated with lower fraud risk
+coefficient_importance,4,type_CASH_IN,25.390135,decreases_fraud_risk,type_CASH_IN is associated with lower fraud risk
+coefficient_importance,5,type_TRANSFER,22.181644,increases_fraud_risk,type_TRANSFER is associated with higher fraud risk
+coefficient_importance,6,oldbalanceOrg_log1p,6.771124,increases_fraud_risk,oldbalanceOrg_log1p is associated with higher fraud risk
+coefficient_importance,7,oldbalanceOrg,5.67631,increases_fraud_risk,oldbalanceOrg is associated with higher fraud risk
+coefficient_importance,8,zero_oldbalance_org_flag,4.551368,increases_fraud_risk,zero_oldbalance_org_flag is associated with higher fraud risk
+coefficient_importance,9,amount_log1p,4.41984,decreases_fraud_risk,amount_log1p is associated with lower fraud risk
+coefficient_importance,10,type_DEBIT,3.80653,decreases_fraud_risk,type_DEBIT is associated with lower fraud risk
+coefficient_importance,11,amount_squared_log,2.655247,increases_fraud_risk,amount_squared_log is associated with higher fraud risk
+coefficient_importance,12,oldbalanceDest_log1p,0.68649,decreases_fraud_risk,oldbalanceDest_log1p is associated with lower fraud risk
+coefficient_importance,13,amount,0.545957,decreases_fraud_risk,amount is associated with lower fraud risk
+coefficient_importance,14,step_hour,0.306196,decreases_fraud_risk,step_hour is associated with lower fraud risk
+coefficient_importance,15,amount_band_10k_50k,0.252967,increases_fraud_risk,amount_band_10k_50k is associated with higher fraud risk
+permutation_importance,1,oldbalanceOrg_log1p,0.638845,,Removing oldbalanceOrg_log1p reduces AP by 0.639 on average
+permutation_importance,2,type_TRANSFER,0.574237,,Removing type_TRANSFER reduces AP by 0.574 on average
+permutation_importance,3,oldbalanceOrg,0.493643,,Removing oldbalanceOrg reduces AP by 0.494 on average
+permutation_importance,4,amount_squared_log,0.449569,,Removing amount_squared_log reduces AP by 0.450 on average
+permutation_importance,5,type_CASH_OUT,0.35538,,Removing type_CASH_OUT reduces AP by 0.355 on average
+permutation_importance,6,is_transfer_or_cashout,0.327984,,Removing is_transfer_or_cashout reduces AP by 0.328 on average
+permutation_importance,7,zero_oldbalance_org_flag,0.256944,,Removing zero_oldbalance_org_flag reduces AP by 0.257 on average
+permutation_importance,8,amount_log1p,0.204369,,Removing amount_log1p reduces AP by 0.204 on average
+permutation_importance,9,type_PAYMENT,0.2023,,Removing type_PAYMENT reduces AP by 0.202 on average
+permutation_importance,10,type_CASH_IN,0.13353,,Removing type_CASH_IN reduces AP by 0.134 on average
+permutation_importance,11,oldbalanceDest_log1p,0.064925,,Removing oldbalanceDest_log1p reduces AP by 0.065 on average
+permutation_importance,12,is_late_night_step,0.045192,,Removing is_late_night_step reduces AP by 0.045 on average
+permutation_importance,13,step_hour,0.029589,,Removing step_hour reduces AP by 0.030 on average
+permutation_importance,14,high_value_500k_flag,0.009012,,Removing high_value_500k_flag reduces AP by 0.009 on average
+permutation_importance,15,amount_band_500k_1m,0.006576,,Removing amount_band_500k_1m reduces AP by 0.007 on average

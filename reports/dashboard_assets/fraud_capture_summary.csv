@@ -1,0 +1,2 @@
+model_name,threshold,test_fraud_count,fraud_caught_count,fraud_missed_count,fraud_recall_pct,test_fraud_amount,fraud_caught_amount,fraud_missed_amount,fraud_amount_recall_pct
+sgd_logistic_conservative,0.61,4250,3708,542,87.2471,6682881544.5,6603411386.72,79470157.78,98.8108

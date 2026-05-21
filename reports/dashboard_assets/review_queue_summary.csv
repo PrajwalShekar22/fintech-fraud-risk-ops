@@ -1,0 +1,3 @@
+review_status,row_count,row_pct,fraud_count,fraud_rate_pct,avg_risk_score,avg_amount,fraud_amount,precision_or_negative_rate,notes
+reviewed_at_threshold_0_610,61384,4.9157,3708,6.0407,0.830684,243763.82,6603411386.72,6.0407,Flagged for analyst review at threshold 0.61
+not_reviewed_at_threshold_0_610,1187352,95.0843,542,0.0456,0.036022,170533.19,79470157.78,0.0456,Below review threshold 0.61 — cleared by model

@@ -1,0 +1,6 @@
+transaction_type,transaction_count,fraud_count,fraud_rate_pct,reviewed_count,review_rate_pct,reviewed_fraud_count,reviewed_precision_pct,fraud_caught_amount,fraud_missed_amount,avg_risk_score,avg_amount
+CASH_IN,276810,0,0.0,0,0.0,0,0.0,0.0,0.0,0.0,169553.18
+CASH_OUT,423501,2125,0.5018,49062,11.5849,1592,3.2449,3226600217.42,79364532.77,0.17851,175419.29
+DEBIT,8899,0,0.0,0,0.0,0,0.0,0.0,0.0,0.0,5084.86
+PAYMENT,431087,0,0.0,0,0.0,0,0.0,0.0,0.0,0.0,13867.1
+TRANSFER,108439,2125,1.9596,12322,11.3631,2116,17.1725,3376811169.3,105625.01,0.167491,831791.98

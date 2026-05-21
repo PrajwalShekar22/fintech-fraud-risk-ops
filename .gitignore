@@ -110,6 +110,23 @@ reports/sql_outputs/*
 !reports/sql_outputs/calibrated_threshold_comparison.csv
 !reports/sql_outputs/probability_calibration_report.txt
 !reports/sql_outputs/step12_deep_verification_report.txt
+!reports/sql_outputs/dashboard_assets_report.txt
+
+# Dashboard assets
+reports/dashboard_assets/*
+!reports/dashboard_assets/.gitkeep
+!reports/dashboard_assets/executive_kpis.csv
+!reports/dashboard_assets/model_operating_point.csv
+!reports/dashboard_assets/risk_score_distribution.csv
+!reports/dashboard_assets/threshold_tradeoff_curve.csv
+!reports/dashboard_assets/review_queue_summary.csv
+!reports/dashboard_assets/fraud_capture_summary.csv
+!reports/dashboard_assets/transaction_type_risk_summary.csv
+!reports/dashboard_assets/feature_importance_top.csv
+!reports/dashboard_assets/threshold_segment_summary.csv
+!reports/dashboard_assets/investigation_queue_sample.csv
+!reports/dashboard_assets/model_caveats.csv
+!reports/dashboard_assets/dashboard_data_dictionary.csv
 
 # macOS
 .DS_Store

@@ -1,0 +1,8 @@
+score_band,row_count,fraud_count,fraud_rate_pct,avg_score,avg_amount,fraud_amount,dashboard_notes
+0.00_0.10,1060717,1,9.4e-05,0.006484,165319.75,3544.76,Very low risk — cleared by model (bulk of transactions)
+0.10_0.30,76730,108,0.140753,0.180482,217045.55,8919987.38,Low risk — model sees minimal fraud signal
+0.30_0.50,34741,269,0.774301,0.392665,215674.81,39036577.52,"Moderate risk — elevated fraud rate, not flagged at 0.610"
+0.50_0.61,15165,164,1.081438,0.554105,196432.88,31510048.12,Borderline risk — just below review threshold
+0.61_0.80,24898,359,1.441883,0.705034,176379.74,67824860.8,"Flagged — above threshold, medium fraud density"
+0.80_0.95,22985,1052,4.576898,0.879326,150689.27,366154809.55,"High risk — flagged, high fraud density"
+0.95_1.00,13500,2297,17.014815,0.979593,526518.45,6169431716.37,"Critical risk — flagged, very high fraud density"

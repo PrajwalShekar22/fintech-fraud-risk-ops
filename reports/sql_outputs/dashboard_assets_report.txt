@@ -1,0 +1,71 @@
+DASHBOARD DATA ASSETS REPORT — Step 13
+================================================================================
+Project  : FinTech Fraud Risk Operations Intelligence Platform
+Step     : Dashboard Data Asset Generation
+Dataset  : Synthetic PaySim mobile-money fraud dataset (simulation only, not real data)
+
+CANDIDATE MODEL
+------------------------------------------------------------
+  Model name      : sgd_logistic_conservative
+  Feature set     : pre_transaction_conservative
+  Feature count   : 30
+  Operating threshold : 0.61
+  Dashboard score label : fraud risk score
+
+EXECUTIVE KPI SUMMARY
+------------------------------------------------------------
+  Total transactions   : 6,362,620
+  Test transactions    : 1,248,736
+  Total fraud          : 8,213
+  Test fraud           : 4,250
+  Overall fraud rate   : 0.1291%
+  Test fraud rate      : 0.3403%
+
+REVIEW QUEUE SUMMARY (threshold = 0.610)
+------------------------------------------------------------
+  Review count         : 61,384
+  Review rate          : 4.9157%
+  Precision            : 6.0407%
+  Recall               : 87.2471%
+  F1 (raw)             : 0.112990
+
+FRAUD CAPTURE SUMMARY
+------------------------------------------------------------
+  Fraud caught         : 3,708 / 4,250 (87.25% recall)
+  Fraud missed         : 542
+  Fraud caught amount  : $6,603,411,387
+  Fraud missed amount  : $79,470,158
+  Fraud amount recall  : 98.81%
+
+COST SIMULATION (simplified assumptions)
+------------------------------------------------------------
+  Review cost ($5/case) : $306,920
+  FP friction ($1/case)    : $57,676
+  Total operational cost: $364,596
+  Estimated net savings : $6,603,046,791
+
+DASHBOARD ASSETS CREATED
+------------------------------------------------------------
+  executive_kpis.csv  (1 rows)
+  model_operating_point.csv  (6 rows)
+  risk_score_distribution.csv  (7 rows)
+  threshold_tradeoff_curve.csv  (103 rows)
+  review_queue_summary.csv  (2 rows)
+  fraud_capture_summary.csv  (1 rows)
+  transaction_type_risk_summary.csv  (5 rows)
+  feature_importance_top.csv  (30 rows)
+  threshold_segment_summary.csv  (7 rows)
+  investigation_queue_sample.csv  (500 rows)
+  model_caveats.csv  (6 rows)
+  dashboard_data_dictionary.csv  (12 rows)
+
+KEY CAVEATS
+------------------------------------------------------------
+  1. Synthetic PaySim dataset — not real bank or payment data.
+  2. Model scores are fraud risk scores, not calibrated fraud probabilities.
+  3. Cost simulation uses $5/review and $1/FP (illustrative only).
+  4. Conservative 30-feature set excludes post-transaction balance fields.
+  5. Model not validated on real data — for portfolio/research demonstration only.
+  6. Sigmoid calibration available for probability display (Step 12).
+
+Safe to proceed to Step 14 : yes
