@@ -1,0 +1,74 @@
+DASHBOARD PROFESSIONAL UI REPORT — Step 15
+================================================================================
+Project  : FinTech Fraud Risk Operations Intelligence Platform
+Step     : Professional Dash Dashboard Upgrade (app.py)
+Framework: Dash 4.x + Plotly 6.x
+
+UPGRADE SUMMARY
+================================================================================
+Step 15 upgraded the Step 14 Dash dashboard into a recruiter-ready professional
+fraud operations intelligence platform.
+
+DESIGN THEME
+  Background  : #0D1117  (dark navy — GitHub-style dark mode)
+  Card        : #161B22 / #1C2330
+  Borders     : #30363D
+  Primary     : #3B82F6 (blue), #10B981 (green), #F87171 (red)
+  Accents     : #FBBF24 (amber), #22D3EE (cyan), #A78BFA (purple)
+  Typography  : Segoe UI / Inter / system-ui
+
+NAVIGATION — 7 TABS
+  1. Executive Overview     — KPI grid (10 metrics), operating point comparison,
+                              fraud caught vs missed (count + amount)
+  2. Threshold Explorer     — Interactive dropdown, 6 dynamic KPI cards,
+                              threshold tradeoff curve (recall/precision/review rate)
+  3. Review Queue           — Risk score distribution, queue volume/fraud rate
+                              side-by-side charts, detailed metrics table
+  4. Risk Segments          — Dual-axis score band chart (fraud rate + avg score),
+                              transaction type risk profiles, breakdown table
+  5. Explainability         — Coefficient importance (top 15, directional coloring),
+                              permutation importance (top 15, AP-drop metric)
+  6. Investigation Queue    — 500-row filterable queue with type + tier dropdowns,
+                              conditional row formatting (Critical/High tiers),
+                              no PII (nameOrig/nameDest removed)
+  7. Caveats & Docs         — Color-coded caveat cards by category,
+                              full data dictionary table
+
+INTERACTIVE CALLBACKS
+  render_tab             : Input(main-tabs) → build tab content lazily
+  update_threshold_kpis  : Input(threshold-select) → 6 dynamic KPI outputs
+  filter_inv_queue       : Input(inv-type, inv-tier) → filtered investigation table
+
+PLOTLY 6 COMPATIBILITY
+  Dual-axis chart axis title API:
+    OLD (broken): yaxis=dict(titlefont=dict(color=...))
+    NEW (fixed) : yaxis=dict(title=dict(text="...", font=dict(color=...)))
+  Applied to: make_rsd_chart() and tab_risk_segments() dual-axis layouts.
+
+SCORE WORDING
+  All outputs labeled "fraud risk score" (not "fraud probability").
+  Caveat banner: "Model scores are risk-ranking scores for analyst review
+  prioritization, not calibrated probability estimates."
+
+FOOTER & ATTRIBUTION
+  © 2026 Prajwal Gorkhar Chandrashekar
+  Portfolio project using the synthetic PaySim dataset.
+  LinkedIn : https://www.linkedin.com/in/prajwalshekar/
+  GitHub   : https://github.com/PrajwalShekar22
+
+SECURITY
+  No references to: data/raw, data/interim, data/processed, models/,
+                    mlruns, mlartifacts, BigQuery, google.cloud
+  No external assistant attribution in any source file.
+  Investigation queue: no nameOrig/nameDest columns.
+
+VALIDATION
+  Validation script : src/14_dashboard_validation.py  (updated for Step 15)
+  Total checks      : 62
+  Passed            : 62
+  Failed            : 0
+  Syntax check      : PASS (py_compile returncode 0)
+  Smoke test        : PASS (HTTP 200 at http://127.0.0.1:8050/)
+
+OVERALL STATUS: PASS
+Safe to proceed to Step 16: yes

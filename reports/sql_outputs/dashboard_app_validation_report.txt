@@ -1,7 +1,7 @@
-DASHBOARD APP VALIDATION REPORT — Step 14
+DASHBOARD APP VALIDATION REPORT — Steps 14 + 15
 ================================================================================
 Project  : FinTech Fraud Risk Operations Intelligence Platform
-Step     : Local Dash Dashboard (app.py)
+Step     : Local Dash Dashboard (app.py) — Professional UI Upgrade
 Framework: Dash + Plotly
 Asset directory: reports/dashboard_assets
 
@@ -11,6 +11,7 @@ Asset directory: reports/dashboard_assets
 ========================================================================
   PASS  app.py exists
   PASS  app.py imports Dash
+  PASS  app.py imports Plotly
   PASS  app.py references reports/dashboard_assets
 
 ========================================================================
@@ -80,10 +81,36 @@ Asset directory: reports/dashboard_assets
   PASS  executive_kpis.csv: score_label = 'fraud risk score'  [fraud risk score]
 
 ========================================================================
+  8. STEP 15 PROFESSIONAL UI CHECKS
+========================================================================
+  PASS  app.py contains copyright: © 2026 Prajwal Gorkhar Chandrashekar
+  PASS  app.py contains LinkedIn profile link
+  PASS  app.py contains GitHub profile link
+  PASS  app.py contains synthetic PaySim disclosure
+  PASS  app.py uses dcc.Tabs for navigation
+  PASS  app.py has 7 tabs (7 dcc.Tab entries)
+  PASS  app.py has inv-type filter dropdown
+  PASS  app.py has inv-tier filter dropdown
+  PASS  app.py has threshold-select dropdown
+  PASS  app.py uses dark background colour (#0D1117)
+  PASS  app.py uses dark card colour (#161B22)
+  PASS  app.py contains risk-ranking caveat wording
+
+========================================================================
+  9. ATTRIBUTION / ASSISTANT CHECKS
+========================================================================
+  PASS  No 'claude code' attribution in source
+  PASS  No 'chatgpt' attribution in source
+  PASS  No 'ai assistant' attribution in source
+  PASS  No 'coding assistant' attribution in source
+  PASS  No 'anthropic' attribution in source
+
+========================================================================
   SUMMARY
 ========================================================================
   PASS  app.py exists
   PASS  app.py imports Dash
+  PASS  app.py imports Plotly
   PASS  app.py references reports/dashboard_assets
   PASS  app.py does NOT reference: data/raw
   PASS  app.py does NOT reference: data/interim
@@ -126,10 +153,27 @@ Asset directory: reports/dashboard_assets
   PASS  app.py compiles without syntax errors
   PASS  executive_kpis.csv: 1 row
   PASS  executive_kpis.csv: score_label = 'fraud risk score'
+  PASS  app.py contains copyright: © 2026 Prajwal Gorkhar Chandrashekar
+  PASS  app.py contains LinkedIn profile link
+  PASS  app.py contains GitHub profile link
+  PASS  app.py contains synthetic PaySim disclosure
+  PASS  app.py uses dcc.Tabs for navigation
+  PASS  app.py has 7 tabs (7 dcc.Tab entries)
+  PASS  app.py has inv-type filter dropdown
+  PASS  app.py has inv-tier filter dropdown
+  PASS  app.py has threshold-select dropdown
+  PASS  app.py uses dark background colour (#0D1117)
+  PASS  app.py uses dark card colour (#161B22)
+  PASS  app.py contains risk-ranking caveat wording
+  PASS  No 'claude code' attribution in source
+  PASS  No 'chatgpt' attribution in source
+  PASS  No 'ai assistant' attribution in source
+  PASS  No 'coding assistant' attribution in source
+  PASS  No 'anthropic' attribution in source
 
-  Total checks : 44
-  Passed       : 44
+  Total checks : 62
+  Passed       : 62
   Failed       : 0
 
-Safe to proceed to Step 15: yes
+Safe to proceed to Step 16: yes
 OVERALL STATUS: PASS

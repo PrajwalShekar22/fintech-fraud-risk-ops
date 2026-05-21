@@ -1,6 +1,7 @@
 """
-Validation script for the Step 14 Dash fraud operations dashboard.
-Verifies app.py structure, dashboard assets, and security constraints.
+Validation script for the Dash fraud operations dashboard (Steps 14 + 15).
+Verifies app.py structure, dashboard assets, security constraints, and
+Step 15 professional UI requirements.
 """
 
 import subprocess
@@ -54,10 +55,10 @@ def sep(title: str) -> None:
     lines.append(f"\n{'='*72}\n  {title}\n{'='*72}")
 
 
-lines.append("DASHBOARD APP VALIDATION REPORT — Step 14")
+lines.append("DASHBOARD APP VALIDATION REPORT — Steps 14 + 15")
 lines.append("=" * 80)
 lines.append("Project  : FinTech Fraud Risk Operations Intelligence Platform")
-lines.append("Step     : Local Dash Dashboard (app.py)")
+lines.append("Step     : Local Dash Dashboard (app.py) — Professional UI Upgrade")
 lines.append("Framework: Dash + Plotly")
 lines.append(f"Asset directory: {ASSETS_DIR.relative_to(PROJECT_ROOT)}")
 lines.append("")
@@ -74,9 +75,11 @@ if not APP_FILE.exists():
 
 app_src = APP_FILE.read_text(encoding="utf-8")
 
-# ── 2. Dash import ─────────────────────────────────────────────────────────
+# ── 2. Dash/Plotly imports ─────────────────────────────────────────────────
 chk("app.py imports Dash",
     "from dash import" in app_src or "import dash" in app_src)
+chk("app.py imports Plotly",
+    "import plotly" in app_src or "from plotly" in app_src)
 
 # ── 3. References dashboard_assets ────────────────────────────────────────
 chk("app.py references reports/dashboard_assets",
@@ -146,6 +149,71 @@ if kpi_path.exists():
             str(kpi_df["score_label"].iloc[0]).strip().lower() == "fraud risk score",
             kpi_df["score_label"].iloc[0])
 
+# ── 10. Step 15 professional UI checks ────────────────────────────────────
+sep("8. STEP 15 PROFESSIONAL UI CHECKS")
+
+# Copyright and authorship
+chk("app.py contains copyright: © 2026 Prajwal Gorkhar Chandrashekar",
+    "© 2026 Prajwal Gorkhar Chandrashekar" in app_src)
+
+# Profile links
+chk("app.py contains LinkedIn profile link",
+    "https://www.linkedin.com/in/prajwalshekar/" in app_src)
+chk("app.py contains GitHub profile link",
+    "https://github.com/PrajwalShekar22" in app_src)
+
+# Synthetic dataset disclosure
+chk("app.py contains synthetic PaySim disclosure",
+    "synthetic paysis" in app_src.lower() or "synthetic paysim" in app_src.lower()
+    or ("synthetic" in app_src.lower() and "paysim" in app_src.lower()))
+
+# Navigation / tabs
+chk("app.py uses dcc.Tabs for navigation",
+    "dcc.Tabs" in app_src)
+chk("app.py has 7 tabs (7 dcc.Tab entries)",
+    app_src.count("dcc.Tab(") >= 7)
+
+# Investigation queue filters
+chk("app.py has inv-type filter dropdown",
+    '"inv-type"' in app_src or "'inv-type'" in app_src)
+chk("app.py has inv-tier filter dropdown",
+    '"inv-tier"' in app_src or "'inv-tier'" in app_src)
+
+# Threshold dropdown callback
+chk("app.py has threshold-select dropdown",
+    '"threshold-select"' in app_src or "'threshold-select'" in app_src)
+
+# Dark theme colours
+chk("app.py uses dark background colour (#0D1117)",
+    "#0D1117" in app_src)
+chk("app.py uses dark card colour (#161B22)",
+    "#161B22" in app_src)
+
+# Risk-ranking caveat banner
+chk("app.py contains risk-ranking caveat wording",
+    "risk-ranking" in app_src.lower() or "risk ranking" in app_src.lower())
+
+# No attribution to external tools
+sep("9. ATTRIBUTION / ASSISTANT CHECKS")
+FORBIDDEN_ATTRIBUTION = [
+    "claude code",
+    "chatgpt",
+    "ai assistant",
+    "coding assistant",
+    "anthropic",
+]
+# Scan only source files in src/ to avoid self-matching
+import subprocess as _sp
+for term in FORBIDDEN_ATTRIBUTION:
+    result = _sp.run(
+        ["grep", "-ri", term, str(PROJECT_ROOT / "src"), str(APP_FILE)],
+        capture_output=True, text=True,
+    )
+    found_lines = [l for l in result.stdout.splitlines()
+                   if "_verify_" not in l and "14_dashboard_validation" not in l]
+    chk(f"No '{term}' attribution in source", len(found_lines) == 0,
+        f"{len(found_lines)} match(es)" if found_lines else "")
+
 # ── Summary ────────────────────────────────────────────────────────────────
 sep("SUMMARY")
 fails = [r for r in results if r[0] == "FAIL"]
@@ -162,7 +230,7 @@ if fails:
     for _, label in fails:
         lines.append(f"    - {label}")
 lines.append("")
-lines.append(f"Safe to proceed to Step 15: {'yes' if all_passed else 'no'}")
+lines.append(f"Safe to proceed to Step 16: {'yes' if all_passed else 'no'}")
 lines.append(f"OVERALL STATUS: {'PASS' if all_passed else 'FAIL'}")
 
 REPORT_PATH.write_text("\n".join(lines), encoding="utf-8")
