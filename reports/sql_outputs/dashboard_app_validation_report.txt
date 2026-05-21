@@ -1,0 +1,135 @@
+DASHBOARD APP VALIDATION REPORT — Step 14
+================================================================================
+Project  : FinTech Fraud Risk Operations Intelligence Platform
+Step     : Local Dash Dashboard (app.py)
+Framework: Dash + Plotly
+Asset directory: reports/dashboard_assets
+
+
+========================================================================
+  1. FILE EXISTENCE
+========================================================================
+  PASS  app.py exists
+  PASS  app.py imports Dash
+  PASS  app.py references reports/dashboard_assets
+
+========================================================================
+  2. FORBIDDEN REFERENCE CHECKS
+========================================================================
+  PASS  app.py does NOT reference: data/raw
+  PASS  app.py does NOT reference: data/interim
+  PASS  app.py does NOT reference: data/processed
+  PASS  app.py does NOT reference: models/
+  PASS  app.py does NOT reference: mlruns
+  PASS  app.py does NOT reference: mlartifacts
+  PASS  app.py does NOT reference: BigQuery
+  PASS  app.py does NOT reference: google.cloud
+
+========================================================================
+  3. SCORE WORDING CHECKS
+========================================================================
+  PASS  app.py contains 'fraud risk score'
+  PASS  app.py does NOT contain 'fraud probability'
+
+========================================================================
+  4. DASHBOARD ASSET VALIDATION
+========================================================================
+  PASS  asset exists: executive_kpis.csv
+  PASS  asset non-empty: executive_kpis.csv  [1 rows]
+  PASS  asset exists: model_operating_point.csv
+  PASS  asset non-empty: model_operating_point.csv  [6 rows]
+  PASS  asset exists: risk_score_distribution.csv
+  PASS  asset non-empty: risk_score_distribution.csv  [7 rows]
+  PASS  asset exists: threshold_tradeoff_curve.csv
+  PASS  asset non-empty: threshold_tradeoff_curve.csv  [103 rows]
+  PASS  asset exists: review_queue_summary.csv
+  PASS  asset non-empty: review_queue_summary.csv  [2 rows]
+  PASS  asset exists: fraud_capture_summary.csv
+  PASS  asset non-empty: fraud_capture_summary.csv  [1 rows]
+  PASS  asset exists: transaction_type_risk_summary.csv
+  PASS  asset non-empty: transaction_type_risk_summary.csv  [5 rows]
+  PASS  asset exists: feature_importance_top.csv
+  PASS  asset non-empty: feature_importance_top.csv  [30 rows]
+  PASS  asset exists: threshold_segment_summary.csv
+  PASS  asset non-empty: threshold_segment_summary.csv  [7 rows]
+  PASS  asset exists: investigation_queue_sample.csv
+  PASS  asset non-empty: investigation_queue_sample.csv  [500 rows]
+  PASS  asset exists: model_caveats.csv
+  PASS  asset non-empty: model_caveats.csv  [6 rows]
+  PASS  asset exists: dashboard_data_dictionary.csv
+  PASS  asset non-empty: dashboard_data_dictionary.csv  [12 rows]
+
+========================================================================
+  5. INVESTIGATION QUEUE PRIVACY
+========================================================================
+  PASS  investigation_queue: no nameOrig column
+  PASS  investigation_queue: no nameDest column
+  PASS  investigation_queue: 500 rows  [got 500]
+  PASS  investigation_queue: risk_score in [0,1]
+
+========================================================================
+  6. SYNTAX CHECK
+========================================================================
+  PASS  app.py compiles without syntax errors
+  py_compile returncode: 0
+
+========================================================================
+  7. EXECUTIVE KPI SCORE LABEL
+========================================================================
+  PASS  executive_kpis.csv: 1 row  [got 1]
+  PASS  executive_kpis.csv: score_label = 'fraud risk score'  [fraud risk score]
+
+========================================================================
+  SUMMARY
+========================================================================
+  PASS  app.py exists
+  PASS  app.py imports Dash
+  PASS  app.py references reports/dashboard_assets
+  PASS  app.py does NOT reference: data/raw
+  PASS  app.py does NOT reference: data/interim
+  PASS  app.py does NOT reference: data/processed
+  PASS  app.py does NOT reference: models/
+  PASS  app.py does NOT reference: mlruns
+  PASS  app.py does NOT reference: mlartifacts
+  PASS  app.py does NOT reference: BigQuery
+  PASS  app.py does NOT reference: google.cloud
+  PASS  app.py contains 'fraud risk score'
+  PASS  app.py does NOT contain 'fraud probability'
+  PASS  asset exists: executive_kpis.csv
+  PASS  asset non-empty: executive_kpis.csv
+  PASS  asset exists: model_operating_point.csv
+  PASS  asset non-empty: model_operating_point.csv
+  PASS  asset exists: risk_score_distribution.csv
+  PASS  asset non-empty: risk_score_distribution.csv
+  PASS  asset exists: threshold_tradeoff_curve.csv
+  PASS  asset non-empty: threshold_tradeoff_curve.csv
+  PASS  asset exists: review_queue_summary.csv
+  PASS  asset non-empty: review_queue_summary.csv
+  PASS  asset exists: fraud_capture_summary.csv
+  PASS  asset non-empty: fraud_capture_summary.csv
+  PASS  asset exists: transaction_type_risk_summary.csv
+  PASS  asset non-empty: transaction_type_risk_summary.csv
+  PASS  asset exists: feature_importance_top.csv
+  PASS  asset non-empty: feature_importance_top.csv
+  PASS  asset exists: threshold_segment_summary.csv
+  PASS  asset non-empty: threshold_segment_summary.csv
+  PASS  asset exists: investigation_queue_sample.csv
+  PASS  asset non-empty: investigation_queue_sample.csv
+  PASS  asset exists: model_caveats.csv
+  PASS  asset non-empty: model_caveats.csv
+  PASS  asset exists: dashboard_data_dictionary.csv
+  PASS  asset non-empty: dashboard_data_dictionary.csv
+  PASS  investigation_queue: no nameOrig column
+  PASS  investigation_queue: no nameDest column
+  PASS  investigation_queue: 500 rows
+  PASS  investigation_queue: risk_score in [0,1]
+  PASS  app.py compiles without syntax errors
+  PASS  executive_kpis.csv: 1 row
+  PASS  executive_kpis.csv: score_label = 'fraud risk score'
+
+  Total checks : 44
+  Passed       : 44
+  Failed       : 0
+
+Safe to proceed to Step 15: yes
+OVERALL STATUS: PASS
