@@ -1,0 +1,71 @@
+STEP 14 DASHBOARD APP VERIFICATION REPORT
+====================================================================================================
+Project: FinTech Fraud Risk Operations Intelligence Platform
+Purpose: Verify Dash app before screenshot/QA step.
+Dataset note: synthetic PaySim mobile-money fraud dataset.
+
+App checks:
+- app.py exists: True
+- imports Dash: True
+- imports Plotly: True
+- references dashboard assets: True
+- contains 'fraud risk score': True
+- contains forbidden 'fraud probability': False
+- forbidden app references found: []
+- py_compile return code: 0
+
+Asset shapes:
+- executive_kpis.csv: (1, 23)
+- model_operating_point.csv: (6, 12)
+- risk_score_distribution.csv: (7, 8)
+- threshold_tradeoff_curve.csv: (103, 11)
+- review_queue_summary.csv: (2, 10)
+- fraud_capture_summary.csv: (1, 10)
+- transaction_type_risk_summary.csv: (5, 12)
+- feature_importance_top.csv: (30, 6)
+- threshold_segment_summary.csv: (7, 8)
+- investigation_queue_sample.csv: (500, 12)
+- model_caveats.csv: (6, 2)
+- dashboard_data_dictionary.csv: (12, 6)
+- missing assets: []
+- empty assets: []
+
+Git/security:
+- unsafe tracked files: None
+- token scan: CLEAN
+- assistant attribution scan: CLEAN
+- git status: ?? src/_verify_step14.py
+
+Validation checks:
+- app_py_exists: PASS
+- validation_report_exists: PASS
+- imports_dash: PASS
+- imports_plotly: PASS
+- references_dashboard_assets: PASS
+- contains_fraud_risk_score: PASS
+- does_not_contain_fraud_probability: PASS
+- no_forbidden_app_references: PASS
+- all_12_assets_exist: PASS
+- all_12_assets_non_empty: PASS
+- queue_has_500_rows: PASS
+- queue_no_raw_account_ids: PASS
+- queue_risk_scores_valid: PASS
+- executive_kpi_one_row: PASS
+- executive_score_label_correct: PASS
+- py_compile_passed: PASS
+- no_unsafe_tracked_files: PASS
+- token_scan_clean: PASS
+- assistant_scan_clean: PASS
+
+Recent commits:
+bbd42ab feat: build local Dash fraud operations dashboard
+75ecc41 chore: verify dashboard data assets
+dfd30b0 feat: create dashboard data assets
+c887d19 chore: add Step 12 calibration verification
+60a55cd chore: audit fraud score calibration
+fb6ce71 feat: add conservative model explainability
+fc80ea4 chore: add full project verification report
+b90d8ef chore: add Step 10 verification report
+
+OVERALL STATUS: PASS
+Safe to proceed to Step 15: yes

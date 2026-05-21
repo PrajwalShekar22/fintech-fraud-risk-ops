@@ -113,6 +113,7 @@ reports/sql_outputs/*
 !reports/sql_outputs/dashboard_assets_report.txt
 !reports/sql_outputs/step13_dashboard_assets_verification_report.txt
 !reports/sql_outputs/dashboard_app_validation_report.txt
+!reports/sql_outputs/step14_dashboard_app_verification_report.txt
 
 # Dashboard assets
 reports/dashboard_assets/*
