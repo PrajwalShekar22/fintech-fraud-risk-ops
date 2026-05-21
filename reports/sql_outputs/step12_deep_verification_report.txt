@@ -1,0 +1,92 @@
+STEP 12 DEEP VERIFICATION REPORT
+====================================================================================================
+Project: FinTech Fraud Risk Operations Intelligence Platform
+Purpose: Verify probability calibration audit results before proceeding.
+Dataset note: synthetic PaySim mobile-money fraud dataset.
+
+Required files:
+- feature_data: data/processed/fraud_model_features.parquet — FOUND
+- features: reports/sql_outputs/conservative_feature_list.txt — FOUND
+- model: models/sgd_logistic_conservative.joblib — FOUND
+- score_distribution: reports/sql_outputs/probability_score_distribution.csv — FOUND
+- curve: reports/sql_outputs/calibration_curve_summary.csv — FOUND
+- comparison: reports/sql_outputs/calibration_model_comparison.csv — FOUND
+- thresholds: reports/sql_outputs/calibrated_threshold_comparison.csv — FOUND
+- report: reports/sql_outputs/probability_calibration_report.txt — FOUND
+
+Feature safety:
+- Feature count: 30
+- Forbidden exact features: []
+- Forbidden prefix features: []
+
+Test split:
+- Test rows: 1,248,736
+- Test fraud count: 4,250
+
+Regenerated uncalibrated metrics:
+- AP regenerated: 0.345089
+- AP report: 0.345090
+- ROC-AUC regenerated: 0.982749
+- ROC-AUC report: 0.982749
+- Brier regenerated: 0.042703
+- Brier report: 0.042702
+- Log loss regenerated: 0.142591
+- Log loss report: 0.142588
+
+Score saturation:
+- Raw median score: 0.000000000000
+- Raw scores < 0.001: 59.2041%
+- Raw scores > 0.999: 0.1029%
+
+Calibration comparison:
+- Uncalibrated AP: 0.345090
+- Sigmoid AP: 0.282783
+- Isotonic AP: 0.260611
+- Sigmoid AP drop: 0.062306
+- Isotonic AP drop: 0.084478
+- Uncalibrated Brier: 0.042702
+- Sigmoid Brier: 0.003069
+- Isotonic Brier: 0.003072
+- Uncalibrated ECE 10: 0.071681
+- Sigmoid ECE 10: 0.002727
+- Isotonic ECE 10: 0.002775
+
+Git/security:
+- Unsafe tracked files: None
+- Token scan: CLEAN
+- Assistant attribution scan: CLEAN
+
+Checks:
+- required_files_found: PASS
+- conservative_feature_count_is_30: PASS
+- no_forbidden_exact_features: PASS
+- no_forbidden_prefix_features: PASS
+- test_rows_match: PASS
+- test_fraud_count_match: PASS
+- raw_ap_matches_report: PASS
+- raw_auc_matches_report: PASS
+- raw_brier_matches_report: PASS
+- raw_logloss_matches_report: PASS
+- expected_score_versions_present: PASS
+- ap_values_valid: PASS
+- auc_values_valid: PASS
+- brier_values_valid: PASS
+- ece_values_valid: PASS
+- sigmoid_improves_ece: PASS
+- sigmoid_improves_brier: PASS
+- sigmoid_ap_drops_materially: PASS
+- threshold_versions_present: PASS
+- threshold_values_valid: PASS
+- no_unsafe_tracked_files: PASS
+- token_scan_clean: PASS
+- assistant_scan_clean: PASS
+
+CONCLUSION:
+- Step 12 calibration math is verified.
+- Raw scores are valid for ranking and thresholding.
+- Raw scores should not be described as calibrated fraud probabilities.
+- Dashboard/report wording should use 'fraud risk score'.
+- Calibrated probabilities may be shown separately only if probability interpretation is needed.
+
+OVERALL STATUS: PASS
+Safe to proceed: yes

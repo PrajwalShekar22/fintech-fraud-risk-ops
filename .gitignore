@@ -109,6 +109,7 @@ reports/sql_outputs/*
 !reports/sql_outputs/calibration_model_comparison.csv
 !reports/sql_outputs/calibrated_threshold_comparison.csv
 !reports/sql_outputs/probability_calibration_report.txt
+!reports/sql_outputs/step12_deep_verification_report.txt
 
 # macOS
 .DS_Store
