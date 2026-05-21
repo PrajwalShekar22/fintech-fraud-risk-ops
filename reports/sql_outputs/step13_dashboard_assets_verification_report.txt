@@ -1,0 +1,159 @@
+STEP 13 DASHBOARD ASSETS VERIFICATION REPORT
+====================================================================================================
+Project: FinTech Fraud Risk Operations Intelligence Platform
+Dataset note: synthetic PaySim mobile-money fraud dataset.
+Purpose: Verify dashboard-ready CSV assets before building the dashboard app.
+
+Required dashboard asset files:
+- executive_kpis.csv: FOUND, shape=(1, 23)
+- model_operating_point.csv: FOUND, shape=(6, 12)
+- risk_score_distribution.csv: FOUND, shape=(7, 8)
+- threshold_tradeoff_curve.csv: FOUND, shape=(103, 11)
+- review_queue_summary.csv: FOUND, shape=(2, 10)
+- fraud_capture_summary.csv: FOUND, shape=(1, 10)
+- transaction_type_risk_summary.csv: FOUND, shape=(5, 12)
+- feature_importance_top.csv: FOUND, shape=(30, 6)
+- threshold_segment_summary.csv: FOUND, shape=(7, 8)
+- investigation_queue_sample.csv: FOUND, shape=(500, 12)
+- model_caveats.csv: FOUND, shape=(6, 2)
+- dashboard_data_dictionary.csv: FOUND, shape=(12, 6)
+
+Dashboard assets report: FOUND
+
+Executive KPI verification:
+- dataset_name: PaySim Synthetic Mobile Money
+- dataset_type: synthetic PaySim mobile-money fraud dataset
+- total_transactions: 6362620
+- test_transactions: 1248736
+- total_fraud_transactions: 8213
+- test_fraud_transactions: 4250
+- overall_fraud_rate_pct: 0.1291
+- test_fraud_rate_pct: 0.3403
+- candidate_model: sgd_logistic_conservative
+- feature_set: pre_transaction_conservative
+- operating_threshold: 0.61
+- review_count: 61384
+- review_rate_pct: 4.9157
+- precision_pct: 6.0407
+- recall_pct: 87.2471
+- f1_raw: 0.11299
+- fraud_caught_amount: 6603411386.72
+- fraud_missed_amount: 79470157.78
+- fraud_amount_recall_pct: 98.8108
+- estimated_operational_cost: 364596.0
+- estimated_net_savings: 6603046790.72
+- score_label: fraud risk score
+- dashboard_warning: Synthetic dataset only — not real bank data. Cost simulation uses simplified assumptions. Results are for portfolio/research demonstration only.
+
+Asset shape verification:
+- executive_kpis.csv: (1, 23)
+- model_operating_point.csv: (6, 12)
+- risk_score_distribution.csv: (7, 8)
+- threshold_tradeoff_curve.csv: (103, 11)
+- review_queue_summary.csv: (2, 10)
+- fraud_capture_summary.csv: (1, 10)
+- transaction_type_risk_summary.csv: (5, 12)
+- feature_importance_top.csv: (30, 6)
+- threshold_segment_summary.csv: (7, 8)
+- investigation_queue_sample.csv: (500, 12)
+- model_caveats.csv: (6, 2)
+- dashboard_data_dictionary.csv: (12, 6)
+
+Operating point names present:
+  default_threshold_0_50
+  existing_rule_baseline
+  max_f1
+  max_net_savings
+  recommended_constrained_threshold
+  sql_seed_rule_baseline
+
+Review queue statuses present:
+  not_reviewed_at_threshold_0_610
+  reviewed_at_threshold_0_610
+
+Caveat categories present:
+  calibration
+  conservative feature set
+  cost simulation
+  production validation
+  risk score vs probability
+  synthetic dataset
+
+Git/security verification:
+- Unsafe tracked files: None
+- Token scan: CLEAN
+- Assistant attribution scan: CLEAN
+- Git status short: M reports/dashboard_assets/model_operating_point.csv
+?? src/_verify_step13.py
+
+Validation checks:
+- exists_executive_kpis.csv: PASS
+- non_empty_executive_kpis.csv: PASS
+- exists_model_operating_point.csv: PASS
+- non_empty_model_operating_point.csv: PASS
+- exists_risk_score_distribution.csv: PASS
+- non_empty_risk_score_distribution.csv: PASS
+- exists_threshold_tradeoff_curve.csv: PASS
+- non_empty_threshold_tradeoff_curve.csv: PASS
+- exists_review_queue_summary.csv: PASS
+- non_empty_review_queue_summary.csv: PASS
+- exists_fraud_capture_summary.csv: PASS
+- non_empty_fraud_capture_summary.csv: PASS
+- exists_transaction_type_risk_summary.csv: PASS
+- non_empty_transaction_type_risk_summary.csv: PASS
+- exists_feature_importance_top.csv: PASS
+- non_empty_feature_importance_top.csv: PASS
+- exists_threshold_segment_summary.csv: PASS
+- non_empty_threshold_segment_summary.csv: PASS
+- exists_investigation_queue_sample.csv: PASS
+- non_empty_investigation_queue_sample.csv: PASS
+- exists_model_caveats.csv: PASS
+- non_empty_model_caveats.csv: PASS
+- exists_dashboard_data_dictionary.csv: PASS
+- non_empty_dashboard_data_dictionary.csv: PASS
+- dashboard_assets_report_exists: PASS
+- executive_kpis_one_row: PASS
+- score_label_is_fraud_risk_score: PASS
+- no_fraud_probability_label: PASS
+- queue_has_500_rows: PASS
+- queue_excludes_raw_account_ids: PASS
+- queue_risk_scores_valid: PASS
+- threshold_tradeoff_size_ok: PASS
+- model_operating_point_has_6_rows: PASS
+- model_operating_points_complete: PASS
+- review_queue_has_reviewed_and_not_reviewed: PASS
+- fraud_capture_one_row: PASS
+- transaction_type_count_5: PASS
+- feature_importance_rows_30: PASS
+- threshold_segments_rows_7: PASS
+- caveats_at_least_6: PASS
+- data_dictionary_rows_12: PASS
+- kpi_test_transactions_match: PASS
+- kpi_test_fraud_match: PASS
+- kpi_review_count_match: PASS
+- kpi_review_rate_match: PASS
+- kpi_precision_match: PASS
+- kpi_recall_match: PASS
+- kpi_fraud_caught_match: PASS
+- kpi_fraud_missed_match: PASS
+- fraud_amount_accounting_positive: PASS
+- caveat_synthetic_dataset_present: PASS
+- caveat_risk_score_vs_probability_present: PASS
+- caveat_cost_simulation_present: PASS
+- caveat_production_validation_present: PASS
+- no_unsafe_tracked_files: PASS
+- token_scan_clean: PASS
+- assistant_attribution_scan_clean: PASS
+
+Recent commits:
+dfd30b0 feat: create dashboard data assets
+c887d19 chore: add Step 12 calibration verification
+60a55cd chore: audit fraud score calibration
+fb6ce71 feat: add conservative model explainability
+fc80ea4 chore: add full project verification report
+b90d8ef chore: add Step 10 verification report
+0f428fc feat: add threshold tuning and fraud cost simulation
+97f2f6b feat: add MLflow tracking for conservative fraud models
+
+OVERALL STATUS: PASS
+Safe to proceed to Step 14: yes
