@@ -347,43 +347,33 @@ def make_ttc_chart() -> go.Figure:
     return _chart(fig, "Threshold Tradeoff — Recall · Precision · Review Rate", 340)
 
 
-def make_capture_chart() -> go.Figure:
-    fig = go.Figure(go.Bar(
-        x=["Fraud Caught", "Fraud Missed"],
-        y=[int(cap["fraud_caught_count"]), int(cap["fraud_missed_count"])],
-        marker_color=[GREEN, RED_LT],
-        opacity=0.85,
-        text=[fmt_num(int(cap["fraud_caught_count"])), fmt_num(int(cap["fraud_missed_count"]))],
-        textfont=dict(color=TEXT_PRI, size=12),
-        textposition="auto",
-        hovertemplate="<b>%{x}</b><br>Count: <b>%{y:,}</b><extra></extra>",
-    ))
-    fig.update_layout(
-        showlegend=False,
-        yaxis=dict(title=dict(text="Fraud Cases", font=dict(color=TEXT_SEC))),
-    )
-    return _chart(fig, "Fraud Cases: Caught vs Missed", 260)
+def make_fraud_capture_summary() -> html.Div:
+    caught_count  = int(cap["fraud_caught_count"])
+    missed_count  = int(cap["fraud_missed_count"])
+    caught_amount = float(cap["fraud_caught_amount"])
+    missed_amount = float(cap["fraud_missed_amount"])
+    recall_pct    = float(cap["fraud_recall_pct"])
+    amt_recall    = float(cap["fraud_amount_recall_pct"])
 
-
-def make_amount_chart() -> go.Figure:
-    fig = go.Figure(go.Bar(
-        x=["Fraud Caught", "Fraud Missed"],
-        y=[float(cap["fraud_caught_amount"]), float(cap["fraud_missed_amount"])],
-        marker_color=[GREEN, RED_LT],
-        opacity=0.85,
-        text=[fmt_dollar(float(cap["fraud_caught_amount"])),
-              fmt_dollar(float(cap["fraud_missed_amount"]))],
-        textfont=dict(color=TEXT_PRI, size=12),
-        textposition="auto",
-        hovertemplate=(
-            "<b>%{x}</b><br>Amount: <b>$%{y:,.0f}</b><extra></extra>"
-        ),
-    ))
-    fig.update_layout(
-        showlegend=False,
-        yaxis=dict(title=dict(text="Amount (USD)", font=dict(color=TEXT_SEC))),
+    kpis = html.Div(
+        [
+            kpi_card("Fraud Cases Caught",  fmt_num(caught_count),
+                     f"{recall_pct:.2f}% of fraud cases detected",    GREEN, bg=GREEN_BG),
+            kpi_card("Fraud Cases Missed",  fmt_num(missed_count),
+                     "cases below review threshold",                   RED,   bg=RED_BG),
+            kpi_card("Fraud Value Caught",  fmt_dollar(caught_amount),
+                     f"{amt_recall:.2f}% of fraud value intercepted",  GREEN, bg=GREEN_BG),
+            kpi_card("Fraud Value Missed",  fmt_dollar(missed_amount),
+                     "estimated residual exposure*",                   AMBER, bg=AMBER_BG),
+        ],
+        style={"display": "flex", "flexWrap": "wrap", "gap": "14px"},
     )
-    return _chart(fig, "Fraud Value: Caught vs Missed", 260)
+    note = html.P(
+        "* Residual exposure at selected operating threshold (0.610). "
+        "Values are from the synthetic PaySim dataset — not real financial figures.",
+        style={"fontSize": "11px", "color": TEXT_MUT, "marginTop": "12px"},
+    )
+    return html.Div([kpis, note])
 
 
 def make_txn_chart() -> go.Figure:
@@ -484,20 +474,8 @@ def tab_overview() -> html.Div:
         dcc.Graph(figure=make_ops_chart(), config={"displayModeBar": False}),
         title="Operating Point Comparison",
     )
-    cap_row = html.Div(
-        [
-            section_card(
-                dcc.Graph(figure=make_capture_chart(), config={"displayModeBar": False}),
-                title="Fraud Cases",
-            ),
-            section_card(
-                dcc.Graph(figure=make_amount_chart(), config={"displayModeBar": False}),
-                title="Fraud Value",
-            ),
-        ],
-        style={"display": "flex", "gap": "20px"},
-    )
-    return html.Div([section_card(kpis, note, title="Executive KPIs"), ops_sec, cap_row])
+    cap_sec = section_card(make_fraud_capture_summary(), title="Fraud Capture Summary")
+    return html.Div([section_card(kpis, note, title="Executive KPIs"), ops_sec, cap_sec])
 
 
 def tab_threshold() -> html.Div:
