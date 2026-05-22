@@ -98,8 +98,8 @@ THRESHOLD SEGMENT SUMMARY
 
 REVIEWED VS NON-REVIEWED AT THRESHOLD 0.610
 ------------------------------------------------------------
-  Score >= 0.610 (reviewed)  : 61,383 rows  —  3,708 fraud cases
-  Score <  0.610 (not reviewed): 1,187,353 rows  —  542 fraud cases
+  Score >= 0.610 (reviewed)  : 61,384 rows  —  3,708 fraud cases
+  Score <  0.610 (not reviewed): 1,187,352 rows  —  542 fraud cases
   Fraud caught above threshold : 3,708 of 4,250 (87.25%)
   Highest-fraud-rate band above thr: 0.95_1.00  (17.015% fraud rate)
 

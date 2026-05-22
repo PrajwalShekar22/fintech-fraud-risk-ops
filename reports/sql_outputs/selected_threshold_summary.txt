@@ -19,20 +19,20 @@ RECOMMENDED BUSINESS THRESHOLD (max_net_savings)
   fraud_loss_prevented   : $6,682,873,348.31
   net_savings            : $6,681,862,804.31
 
-CONSTRAINED THRESHOLD (max_recall_under_5pct_review)
+CONSTRAINED THRESHOLD (recommended_constrained_threshold)
 ------------------------------------------------------------
   threshold              : 0.610
-  review_count           : 61,383
-  review_rate_pct        : 4.9156%
-  precision_pct          : 6.0408%
+  review_count           : 61,384
+  review_rate_pct        : 4.9157%
+  precision_pct          : 6.0407%
   recall_pct             : 87.2471%
-  f1_raw                 : 0.112992
+  f1_raw                 : 0.112990
   fraud_caught_amount    : $6,603,411,386.72
   fraud_missed_amount    : $79,470,157.78
   fraud_amount_recall_pct: 98.8108%
-  total_operational_cost : $364,590.00
+  total_operational_cost : $364,596.00
   fraud_loss_prevented   : $6,603,411,386.72
-  net_savings            : $6,603,046,796.72
+  net_savings            : $6,603,046,790.72
 
 OPERATIONAL NOTE
 ------------------------------------------------------------
