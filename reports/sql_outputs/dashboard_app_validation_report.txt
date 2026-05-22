@@ -1,7 +1,6 @@
-DASHBOARD APP VALIDATION REPORT — Steps 14 + 15 + 15B
+DASHBOARD APP VALIDATION REPORT — Steps 14 + 15 + 15B + 15C
 ================================================================================
 Project  : FinTech Fraud Risk Operations Intelligence Platform
-Step     : Professional Dashboard + Queue Diversity + UI Repair
 Framework: Dash + Plotly
 Asset directory: reports/dashboard_assets
 
@@ -31,13 +30,42 @@ Asset directory: reports/dashboard_assets
   PASS  app.py does NOT reference: bigquery
 
 ========================================================================
-  4. SCORE WORDING CHECKS
+  4. SCORE WORDING — APP.PY
 ========================================================================
   PASS  app.py contains 'fraud risk score'
   PASS  app.py does NOT contain 'fraud probability'
+  PASS  app.py does NOT contain 'fraud probabilities'
 
 ========================================================================
-  5. DASHBOARD ASSET VALIDATION
+  5. SCORE WORDING — DASHBOARD ASSET CSVs
+========================================================================
+  PASS  CSV clean — no 'fraud probability': executive_kpis.csv
+  PASS  CSV clean — no 'fraud probabilities': executive_kpis.csv
+  PASS  CSV clean — no 'fraud probability': model_operating_point.csv
+  PASS  CSV clean — no 'fraud probabilities': model_operating_point.csv
+  PASS  CSV clean — no 'fraud probability': risk_score_distribution.csv
+  PASS  CSV clean — no 'fraud probabilities': risk_score_distribution.csv
+  PASS  CSV clean — no 'fraud probability': threshold_tradeoff_curve.csv
+  PASS  CSV clean — no 'fraud probabilities': threshold_tradeoff_curve.csv
+  PASS  CSV clean — no 'fraud probability': review_queue_summary.csv
+  PASS  CSV clean — no 'fraud probabilities': review_queue_summary.csv
+  PASS  CSV clean — no 'fraud probability': fraud_capture_summary.csv
+  PASS  CSV clean — no 'fraud probabilities': fraud_capture_summary.csv
+  PASS  CSV clean — no 'fraud probability': transaction_type_risk_summary.csv
+  PASS  CSV clean — no 'fraud probabilities': transaction_type_risk_summary.csv
+  PASS  CSV clean — no 'fraud probability': feature_importance_top.csv
+  PASS  CSV clean — no 'fraud probabilities': feature_importance_top.csv
+  PASS  CSV clean — no 'fraud probability': threshold_segment_summary.csv
+  PASS  CSV clean — no 'fraud probabilities': threshold_segment_summary.csv
+  PASS  CSV clean — no 'fraud probability': investigation_queue_sample.csv
+  PASS  CSV clean — no 'fraud probabilities': investigation_queue_sample.csv
+  PASS  CSV clean — no 'fraud probability': model_caveats.csv
+  PASS  CSV clean — no 'fraud probabilities': model_caveats.csv
+  PASS  CSV clean — no 'fraud probability': dashboard_data_dictionary.csv
+  PASS  CSV clean — no 'fraud probabilities': dashboard_data_dictionary.csv
+
+========================================================================
+  6. DASHBOARD ASSET VALIDATION
 ========================================================================
   PASS  asset exists: executive_kpis.csv
   PASS  asset non-empty: executive_kpis.csv  [1 rows]
@@ -65,29 +93,30 @@ Asset directory: reports/dashboard_assets
   PASS  asset non-empty: dashboard_data_dictionary.csv  [12 rows]
 
 ========================================================================
-  6. INVESTIGATION QUEUE QUALITY
+  7. INVESTIGATION QUEUE QUALITY
 ========================================================================
   PASS  investigation_queue: exactly 500 rows  [got 500]
   PASS  investigation_queue: no nameOrig column
   PASS  investigation_queue: no nameDest column
   PASS  investigation_queue: risk_score in [0,1]
   PASS  investigation_queue: more than 10 unique risk_score values  [got 345 unique values]
-  PASS  investigation_queue: at least 3 distinct risk tiers  [got 5 tiers: ['Critical', 'High', 'Low', 'Medium', 'Watch']]
+  PASS  investigation_queue: at least 3 distinct risk tiers  [got 5 tiers]
+  PASS  investigation_queue: Low rows do not use bare 'High-value transaction'
 
 ========================================================================
-  7. SYNTAX CHECK
+  8. SYNTAX CHECK
 ========================================================================
   PASS  app.py compiles without syntax errors
   py_compile returncode: 0
 
 ========================================================================
-  8. EXECUTIVE KPI SCORE LABEL
+  9. EXECUTIVE KPI SCORE LABEL
 ========================================================================
   PASS  executive_kpis.csv: 1 row  [got 1]
   PASS  executive_kpis.csv: score_label = 'fraud risk score'  [fraud risk score]
 
 ========================================================================
-  9. PROFESSIONAL UI CHECKS (Step 15 + 15B)
+  10. PROFESSIONAL UI CHECKS (Steps 15 + 15B + 15C)
 ========================================================================
   PASS  app.py contains copyright: © 2026 Prajwal Gorkhar Chandrashekar
   PASS  app.py contains LinkedIn profile link
@@ -100,10 +129,10 @@ Asset directory: reports/dashboard_assets
   PASS  app.py has threshold-select dropdown
   PASS  app.py uses professional light background (#F8FAFC)
   PASS  app.py uses white card (#FFFFFF)
-  PASS  app.py contains risk-ranking caveat wording
+  PASS  app.py contains risk-ranking / not calibrated caveat wording
 
 ========================================================================
-  10. ATTRIBUTION AND TOKEN CHECKS
+  11. ATTRIBUTION AND TOKEN CHECKS
 ========================================================================
   PASS  No 'claude code' attribution in source
   PASS  No 'chatgpt' attribution in source
@@ -117,7 +146,7 @@ Asset directory: reports/dashboard_assets
   PASS  No token pattern 'client_secret' in source
 
 ========================================================================
-  11. GIT SAFETY CHECK
+  12. GIT SAFETY CHECK
 ========================================================================
   PASS  No tracked unsafe files matching: data/raw/.*\.csv
   PASS  No tracked unsafe files matching: data/raw/.*\.zip
@@ -147,6 +176,31 @@ Asset directory: reports/dashboard_assets
   PASS  app.py does NOT reference: bigquery
   PASS  app.py contains 'fraud risk score'
   PASS  app.py does NOT contain 'fraud probability'
+  PASS  app.py does NOT contain 'fraud probabilities'
+  PASS  CSV clean — no 'fraud probability': executive_kpis.csv
+  PASS  CSV clean — no 'fraud probabilities': executive_kpis.csv
+  PASS  CSV clean — no 'fraud probability': model_operating_point.csv
+  PASS  CSV clean — no 'fraud probabilities': model_operating_point.csv
+  PASS  CSV clean — no 'fraud probability': risk_score_distribution.csv
+  PASS  CSV clean — no 'fraud probabilities': risk_score_distribution.csv
+  PASS  CSV clean — no 'fraud probability': threshold_tradeoff_curve.csv
+  PASS  CSV clean — no 'fraud probabilities': threshold_tradeoff_curve.csv
+  PASS  CSV clean — no 'fraud probability': review_queue_summary.csv
+  PASS  CSV clean — no 'fraud probabilities': review_queue_summary.csv
+  PASS  CSV clean — no 'fraud probability': fraud_capture_summary.csv
+  PASS  CSV clean — no 'fraud probabilities': fraud_capture_summary.csv
+  PASS  CSV clean — no 'fraud probability': transaction_type_risk_summary.csv
+  PASS  CSV clean — no 'fraud probabilities': transaction_type_risk_summary.csv
+  PASS  CSV clean — no 'fraud probability': feature_importance_top.csv
+  PASS  CSV clean — no 'fraud probabilities': feature_importance_top.csv
+  PASS  CSV clean — no 'fraud probability': threshold_segment_summary.csv
+  PASS  CSV clean — no 'fraud probabilities': threshold_segment_summary.csv
+  PASS  CSV clean — no 'fraud probability': investigation_queue_sample.csv
+  PASS  CSV clean — no 'fraud probabilities': investigation_queue_sample.csv
+  PASS  CSV clean — no 'fraud probability': model_caveats.csv
+  PASS  CSV clean — no 'fraud probabilities': model_caveats.csv
+  PASS  CSV clean — no 'fraud probability': dashboard_data_dictionary.csv
+  PASS  CSV clean — no 'fraud probabilities': dashboard_data_dictionary.csv
   PASS  asset exists: executive_kpis.csv
   PASS  asset non-empty: executive_kpis.csv
   PASS  asset exists: model_operating_point.csv
@@ -177,6 +231,7 @@ Asset directory: reports/dashboard_assets
   PASS  investigation_queue: risk_score in [0,1]
   PASS  investigation_queue: more than 10 unique risk_score values
   PASS  investigation_queue: at least 3 distinct risk tiers
+  PASS  investigation_queue: Low rows do not use bare 'High-value transaction'
   PASS  app.py compiles without syntax errors
   PASS  executive_kpis.csv: 1 row
   PASS  executive_kpis.csv: score_label = 'fraud risk score'
@@ -191,7 +246,7 @@ Asset directory: reports/dashboard_assets
   PASS  app.py has threshold-select dropdown
   PASS  app.py uses professional light background (#F8FAFC)
   PASS  app.py uses white card (#FFFFFF)
-  PASS  app.py contains risk-ranking caveat wording
+  PASS  app.py contains risk-ranking / not calibrated caveat wording
   PASS  No 'claude code' attribution in source
   PASS  No 'chatgpt' attribution in source
   PASS  No 'ai assistant' attribution in source
@@ -213,8 +268,8 @@ Asset directory: reports/dashboard_assets
   PASS  No tracked unsafe files matching: \.key$
   PASS  No tracked unsafe files matching: \.env$
 
-  Total checks : 79
-  Passed       : 79
+  Total checks : 105
+  Passed       : 105
   Failed       : 0
 
 Safe to proceed to screenshot QA: yes

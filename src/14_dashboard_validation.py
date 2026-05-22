@@ -1,9 +1,9 @@
 """
-Validation script for the Dash fraud operations dashboard (Steps 14, 15, 15B).
-Verifies app.py structure, dashboard assets, security constraints, and
-professional UI requirements including queue diversity.
+Validation script for the Dash fraud operations dashboard (Steps 14, 15, 15B, 15C).
+Verifies app.py, dashboard assets, wording, queue diversity, security.
 """
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -55,10 +55,9 @@ def sep(title: str) -> None:
     lines.append(f"\n{'='*72}\n  {title}\n{'='*72}")
 
 
-lines.append("DASHBOARD APP VALIDATION REPORT — Steps 14 + 15 + 15B")
+lines.append("DASHBOARD APP VALIDATION REPORT — Steps 14 + 15 + 15B + 15C")
 lines.append("=" * 80)
 lines.append("Project  : FinTech Fraud Risk Operations Intelligence Platform")
-lines.append("Step     : Professional Dashboard + Queue Diversity + UI Repair")
 lines.append("Framework: Dash + Plotly")
 lines.append(f"Asset directory: {ASSETS_DIR.relative_to(PROJECT_ROOT)}")
 lines.append("")
@@ -81,27 +80,40 @@ chk("app.py imports Dash",
     "from dash import" in app_src or "import dash" in app_src)
 chk("app.py imports Plotly",
     "import plotly" in app_src or "from plotly" in app_src)
-
-# ── 3. References dashboard_assets ─────────────────────────────────────────
 chk("app.py references reports/dashboard_assets",
     "reports/dashboard_assets" in app_src or "dashboard_assets" in app_src)
 
-# ── 4. Forbidden references ─────────────────────────────────────────────────
+# ── 3. Forbidden references ─────────────────────────────────────────────────
 sep("3. FORBIDDEN REFERENCE CHECKS")
 for forbidden in FORBIDDEN_IN_APP:
     in_src = forbidden.lower() in app_src.lower()
     chk(f"app.py does NOT reference: {forbidden}", not in_src,
         "found in source" if in_src else "")
 
-# ── 5. Score wording ────────────────────────────────────────────────────────
-sep("4. SCORE WORDING CHECKS")
+# ── 4. Score wording (app.py) ───────────────────────────────────────────────
+sep("4. SCORE WORDING — APP.PY")
 chk("app.py contains 'fraud risk score'",
     "fraud risk score" in app_src.lower())
 chk("app.py does NOT contain 'fraud probability'",
     "fraud probability" not in app_src.lower())
+chk("app.py does NOT contain 'fraud probabilities'",
+    "fraud probabilities" not in app_src.lower())
+
+# ── 5. Score wording (dashboard asset CSVs) ────────────────────────────────
+sep("5. SCORE WORDING — DASHBOARD ASSET CSVs")
+for fname in REQUIRED_ASSETS:
+    path = ASSETS_DIR / fname
+    if path.exists():
+        csv_text = path.read_text(encoding="utf-8").lower()
+        chk(f"CSV clean — no 'fraud probability': {fname}",
+            "fraud probability" not in csv_text,
+            "found" if "fraud probability" in csv_text else "")
+        chk(f"CSV clean — no 'fraud probabilities': {fname}",
+            "fraud probabilities" not in csv_text,
+            "found" if "fraud probabilities" in csv_text else "")
 
 # ── 6. Dashboard asset files ────────────────────────────────────────────────
-sep("5. DASHBOARD ASSET VALIDATION")
+sep("6. DASHBOARD ASSET VALIDATION")
 for fname in REQUIRED_ASSETS:
     path = ASSETS_DIR / fname
     exists = path.exists()
@@ -111,7 +123,7 @@ for fname in REQUIRED_ASSETS:
         chk(f"asset non-empty: {fname}", len(df) > 0, f"{len(df)} rows")
 
 # ── 7. Investigation queue quality ──────────────────────────────────────────
-sep("6. INVESTIGATION QUEUE QUALITY")
+sep("7. INVESTIGATION QUEUE QUALITY")
 inv_path = ASSETS_DIR / "investigation_queue_sample.csv"
 if inv_path.exists():
     inv_df = pd.read_csv(inv_path)
@@ -130,10 +142,15 @@ if inv_path.exists():
     if "risk_tier" in inv_df.columns:
         n_tiers = inv_df["risk_tier"].nunique()
         chk("investigation_queue: at least 3 distinct risk tiers",
-            n_tiers >= 3, f"got {n_tiers} tiers: {sorted(inv_df['risk_tier'].unique())}")
+            n_tiers >= 3, f"got {n_tiers} tiers")
+    if "top_risk_reason" in inv_df.columns and "risk_tier" in inv_df.columns:
+        low_rows = inv_df[inv_df["risk_tier"] == "Low"]
+        bad_low = low_rows["top_risk_reason"].str.lower().eq("high-value transaction").sum()
+        chk("investigation_queue: Low rows do not use bare 'High-value transaction'",
+            bad_low == 0, f"{bad_low} bad rows" if bad_low > 0 else "")
 
 # ── 8. Syntax check ─────────────────────────────────────────────────────────
-sep("7. SYNTAX CHECK")
+sep("8. SYNTAX CHECK")
 syntax_result = subprocess.run(
     [sys.executable, "-m", "py_compile", str(APP_FILE)],
     capture_output=True, text=True,
@@ -146,7 +163,7 @@ if syntax_result.stderr:
     lines.append(f"  stderr: {syntax_result.stderr.strip()}")
 
 # ── 9. Executive KPI score label ────────────────────────────────────────────
-sep("8. EXECUTIVE KPI SCORE LABEL")
+sep("9. EXECUTIVE KPI SCORE LABEL")
 kpi_path = ASSETS_DIR / "executive_kpis.csv"
 if kpi_path.exists():
     kpi_df = pd.read_csv(kpi_path)
@@ -157,7 +174,7 @@ if kpi_path.exists():
             kpi_df["score_label"].iloc[0])
 
 # ── 10. Professional UI checks ──────────────────────────────────────────────
-sep("9. PROFESSIONAL UI CHECKS (Step 15 + 15B)")
+sep("10. PROFESSIONAL UI CHECKS (Steps 15 + 15B + 15C)")
 chk("app.py contains copyright: © 2026 Prajwal Gorkhar Chandrashekar",
     "© 2026 Prajwal Gorkhar Chandrashekar" in app_src)
 chk("app.py contains LinkedIn profile link",
@@ -180,23 +197,18 @@ chk("app.py uses professional light background (#F8FAFC)",
     "#F8FAFC" in app_src or "#F6F8FB" in app_src)
 chk("app.py uses white card (#FFFFFF)",
     "#FFFFFF" in app_src)
-chk("app.py contains risk-ranking caveat wording",
-    "risk-ranking" in app_src.lower() or "not calibrated" in app_src.lower())
+chk("app.py contains risk-ranking / not calibrated caveat wording",
+    "not calibrated" in app_src.lower() or "risk-ranking" in app_src.lower())
 
 # ── 11. Attribution / token scans ───────────────────────────────────────────
-sep("10. ATTRIBUTION AND TOKEN CHECKS")
+sep("11. ATTRIBUTION AND TOKEN CHECKS")
 FORBIDDEN_ATTRIBUTION = [
-    "claude code",
-    "chatgpt",
-    "ai assistant",
-    "coding assistant",
-    "anthropic",
-    "openai",
+    "claude code", "chatgpt", "ai assistant",
+    "coding assistant", "anthropic", "openai",
 ]
 for term in FORBIDDEN_ATTRIBUTION:
     result = subprocess.run(
-        ["grep", "-ri", term,
-         str(PROJECT_ROOT / "src"), str(APP_FILE)],
+        ["grep", "-ri", term, str(PROJECT_ROOT / "src"), str(APP_FILE)],
         capture_output=True, text=True,
     )
     found_lines = [
@@ -207,14 +219,13 @@ for term in FORBIDDEN_ATTRIBUTION:
         len(found_lines) == 0,
         f"{len(found_lines)} match(es)" if found_lines else "")
 
-TOKEN_PATTERNS = ["ya29", "KGAT_", "private_key", "client_secret"]
 _this_file = Path(__file__).name
+TOKEN_PATTERNS = ["ya29", "KGAT_", "private_key", "client_secret"]
 for tok in TOKEN_PATTERNS:
     result = subprocess.run(
         ["grep", "-r", tok, str(PROJECT_ROOT / "src"), str(APP_FILE)],
         capture_output=True, text=True,
     )
-    # Filter out self-references (this validation script contains the patterns as literals)
     found_lines = [
         l for l in result.stdout.splitlines()
         if _this_file not in l and "_verify_" not in l
@@ -224,14 +235,13 @@ for tok in TOKEN_PATTERNS:
         f"{len(found_lines)} match(es)" if found_lines else "")
 
 # ── 12. Safe tracked files ──────────────────────────────────────────────────
-sep("11. GIT SAFETY CHECK")
+sep("12. GIT SAFETY CHECK")
 unsafe_patterns = [
     r"data/raw/.*\.csv", r"data/raw/.*\.zip",
     r"data/interim/.*\.parquet", r"data/processed/.*\.parquet",
     r"models/.*\.(joblib|pkl)", r"mlruns/", r"mlartifacts/",
     r"\.json$", r"\.key$", r"\.env$",
 ]
-import re
 ls_result = subprocess.run(
     ["git", "ls-files"],
     capture_output=True, text=True,

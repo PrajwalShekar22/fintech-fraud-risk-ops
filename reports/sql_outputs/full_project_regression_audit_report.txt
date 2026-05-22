@@ -1,0 +1,192 @@
+FULL PROJECT REGRESSION AUDIT REPORT — Step 15C
+================================================================================
+Project  : FinTech Fraud Risk Operations Intelligence Platform
+Dataset  : Synthetic PaySim mobile-money fraud dataset
+Audit    : End-to-end regression audit after Step 15C dashboard fixes
+
+================================================================================
+1. PROJECT STRUCTURE
+================================================================================
+  PASS  app.py exists
+  PASS  src/13_dashboard_data_assets.py exists
+  PASS  src/14_dashboard_validation.py exists
+  PASS  src/ pipeline scripts exist (Steps 02–14)
+  PASS  sql/ directory exists (10 SQL files)
+  PASS  reports/dashboard_assets/ exists
+  PASS  reports/sql_outputs/ exists
+  PASS  reports/screenshots/ exists
+  PASS  data/raw/.gitkeep exists
+  PASS  data/interim/.gitkeep exists
+  PASS  data/processed/.gitkeep exists
+  PASS  models/.gitkeep exists
+  PASS  reports/figures/.gitkeep exists
+
+================================================================================
+2. GIT SAFETY
+================================================================================
+  PASS  No raw CSV tracked
+  PASS  No raw ZIP tracked
+  PASS  No interim parquet tracked
+  PASS  No processed parquet tracked
+  PASS  No model artifacts (.joblib/.pkl) tracked
+  PASS  No MLflow artifacts tracked
+  PASS  No .env tracked
+  PASS  No JSON credential files tracked
+  PASS  No .key files tracked
+
+  Verified with: git ls-files | grep -E unsafe patterns
+  Result: zero matches
+
+================================================================================
+3. SECURITY
+================================================================================
+  PASS  Token scan (ya29, KGAT_) — no real tokens in source files
+  PASS  Credential scan (private_key, client_secret) — no hits in source
+  PASS  Attribution scan — no "claude code", "chatgpt", "ai assistant",
+        "coding assistant", "anthropic", "openai" in source files or app.py
+  Note: Pattern strings appear only in the validation script as scan targets,
+        and in validation report output. No actual tokens or credits present.
+
+================================================================================
+4. DATASET TRANSPARENCY
+================================================================================
+  PASS  app.py contains "Synthetic PaySim dataset"
+  PASS  app.py footer: "Portfolio project using the synthetic PaySim dataset."
+  PASS  executive_kpis.csv dataset_type = "synthetic PaySim mobile-money fraud dataset"
+  PASS  model_caveats.csv confirms synthetic PaySim, not real bank data
+  PASS  No claim of real bank or payment data anywhere in dashboard
+
+================================================================================
+5. BIGQUERY / SQL
+================================================================================
+  PASS  sql/ directory contains 10 SQL files
+  PASS  BigQuery validation report exists: bigquery_raw_validation.txt
+  PASS  BigQuery SQL views summary exists: bigquery_sql_views_summary.txt
+  PASS  No BigQuery credentials in project files
+  PASS  app.py does NOT reference BigQuery
+
+================================================================================
+6. FEATURE / MODEL SAFETY
+================================================================================
+  PASS  conservative_feature_list.txt exists
+  PASS  Feature count = 30 (expected 30)
+  PASS  No forbidden leakage features in conservative set:
+        isFraud, fraud_label, isFlaggedFraud, existing_rule_flag,
+        nameOrig, nameDest, newbalanceOrig, newbalanceDest,
+        origin_balance_delta, destination_balance_delta,
+        origin_balance_drained, origin/destination balance error fields,
+        amount_to_oldbalance ratios, log1p balance fields,
+        sql_rule_seed_score, sql_rule_seed_tier
+  PASS  No features starting with orig_, dest_, or sql_seed_tier_
+  PASS  Model: sgd_logistic_conservative (SGD logistic, log_loss, class_weight=balanced)
+  PASS  Feature set: pre_transaction_conservative (30 features)
+  PASS  Operating threshold: 0.610
+
+================================================================================
+7. CALIBRATION DECISION
+================================================================================
+  PASS  probability_calibration_report.txt exists
+  PASS  step12_deep_verification_report.txt exists
+  PASS  app.py uses "fraud risk score" (not "fraud probability")
+  PASS  app.py does NOT contain "fraud probability"
+  PASS  app.py does NOT contain "fraud probabilities"
+  PASS  All 12 dashboard asset CSVs free of "fraud probability"/"fraud probabilities"
+
+  Decision (from Step 12): Raw scores recommended for ranking/thresholding.
+  Sigmoid calibration improves ECE (0.072→0.003) but reduces AP (0.345→0.283).
+  Dashboard labels raw output as "fraud risk score" — not calibrated probabilities.
+
+================================================================================
+8. DASHBOARD ASSETS
+================================================================================
+  PASS  All 12 dashboard asset CSVs exist and are non-empty
+  PASS  executive_kpis.csv: 1 row
+  PASS  executive_kpis.csv: score_label = "fraud risk score"
+  PASS  model_operating_point.csv: 6 rows
+  PASS  risk_score_distribution.csv: 7 rows
+  PASS  threshold_tradeoff_curve.csv: 103 rows
+  PASS  review_queue_summary.csv: 2 rows
+  PASS  fraud_capture_summary.csv: 1 row
+  PASS  transaction_type_risk_summary.csv: 5 rows
+  PASS  feature_importance_top.csv: 30 rows
+  PASS  threshold_segment_summary.csv: 7 rows
+  PASS  investigation_queue_sample.csv: 500 rows
+  PASS  model_caveats.csv: 6 rows
+  PASS  dashboard_data_dictionary.csv: 12 rows
+
+  Investigation queue quality:
+  PASS  No nameOrig column
+  PASS  No nameDest column
+  PASS  5 distinct risk tiers: Critical(125), High(125), Medium(125), Watch(55), Low(70)
+  PASS  345 unique risk_score values (range: 0.0 to 1.0)
+  PASS  risk_score values between 0 and 1
+  PASS  Low rows do not use bare "High-value transaction" label
+  PASS  Types: CASH_OUT(242), TRANSFER(228), CASH_IN(30)
+
+================================================================================
+9. DASHBOARD APP
+================================================================================
+  PASS  app.py compiles (py_compile returncode 0)
+  PASS  app.py uses Dash + Plotly
+  PASS  app.py loads only reports/dashboard_assets/*.csv
+  PASS  app.py does NOT reference data/raw, data/interim, data/processed
+  PASS  app.py does NOT reference models/, mlruns, mlartifacts
+  PASS  app.py does NOT reference BigQuery or google.cloud
+  PASS  Footer: © 2026 Prajwal Gorkhar Chandrashekar
+  PASS  Footer: https://www.linkedin.com/in/prajwalshekar/
+  PASS  Footer: https://github.com/PrajwalShekar22
+  PASS  Synthetic PaySim caveat present
+  PASS  Score wording: "fraud risk score" present
+  PASS  No "fraud probability" or "fraud probabilities"
+  PASS  "not calibrated probability estimates" caveat present
+  PASS  7-tab navigation (dcc.Tabs)
+  PASS  Threshold Explorer callback
+  PASS  Investigation queue type + tier filters
+  PASS  HTTP 200 smoke test confirmed
+
+================================================================================
+10. REPORTS
+================================================================================
+  PASS  dashboard_app_validation_report.txt exists
+  PASS  dashboard_professional_ui_report.txt exists
+  PASS  dashboard_ux_repair_report.txt exists
+  PASS  step15c_final_dashboard_fix_report.txt exists
+  PASS  full_project_regression_audit_report.txt exists (this file)
+  PASS  full_project_verification_report.txt exists (prior Step 10/14 audit)
+
+================================================================================
+RECENT GIT HISTORY
+================================================================================
+  4f5402a  fix: improve dashboard UX and queue diversity
+  2f55326  feat: upgrade dashboard UI to professional recruiter-ready platform
+  af85da7  chore: verify dashboard app implementation
+  bbd42ab  feat: build local Dash fraud operations dashboard
+  75ecc41  chore: verify dashboard data assets
+  dfd30b0  feat: create dashboard data assets
+  c887d19  chore: add Step 12 calibration verification
+  60a55cd  chore: audit fraud score calibration
+  fb6ce71  feat: add conservative model explainability
+  fc80ea4  chore: add full project verification report
+
+================================================================================
+AUDIT SUMMARY
+================================================================================
+  Category              | Result
+  ----------------------|--------
+  Project structure     | PASS
+  Git safety            | PASS
+  Security              | PASS
+  Dataset transparency  | PASS
+  BigQuery/SQL          | PASS
+  Feature/model safety  | PASS
+  Calibration decision  | PASS
+  Dashboard assets      | PASS
+  Dashboard app         | PASS
+  Reports               | PASS
+
+  Total categories : 10
+  Passed           : 10
+  Failed           : 0
+
+OVERALL STATUS: PASS
+Safe to proceed to screenshots: yes

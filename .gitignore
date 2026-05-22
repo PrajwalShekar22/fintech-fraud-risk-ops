@@ -116,6 +116,8 @@ reports/sql_outputs/*
 !reports/sql_outputs/step14_dashboard_app_verification_report.txt
 !reports/sql_outputs/dashboard_professional_ui_report.txt
 !reports/sql_outputs/dashboard_ux_repair_report.txt
+!reports/sql_outputs/step15c_final_dashboard_fix_report.txt
+!reports/sql_outputs/full_project_regression_audit_report.txt
 
 # Dashboard assets
 reports/dashboard_assets/*

@@ -86,26 +86,24 @@ def _top_risk_reason(row: pd.Series) -> str:
     orig  = float(row.get("oldbalanceOrg", 0))
     dest  = float(row.get("oldbalanceDest", 0))
     score = float(row.get("risk_score", 0))
-    if t == "TRANSFER" and score >= 0.80:
-        return "Transfer risk pattern"
-    if t == "CASH_OUT" and score >= 0.80:
-        return "Cash-out risk pattern"
+    is_low = score < 0.30
+
     if t == "TRANSFER":
-        return "Transfer risk pattern"
+        return "Low-risk transfer transaction" if is_low else "Transfer risk pattern"
     if t == "CASH_OUT":
-        return "Cash-out risk pattern"
-    if amt > 5_000_000:
-        return "High-value transaction"
+        return "Low-risk cash-out transaction" if is_low else "Cash-out risk pattern"
+    if t == "CASH_IN":
+        return "Cash-in low-risk pattern"
+    if t == "DEBIT":
+        return "Low-risk non-review transaction"
     if amt > 1_000_000:
-        return "High-value transaction"
+        return "Low-risk high-value transaction" if is_low else "High-value transaction"
     if orig > 500_000 and score >= 0.50:
         return "Origin balance risk signal"
     if dest > 500_000 and score >= 0.50:
         return "Destination balance risk signal"
     if t == "PAYMENT":
-        return "Payment risk signal"
-    if t in ("CASH_IN", "DEBIT"):
-        return "Low-risk non-review transaction"
+        return "Low-risk non-review transaction" if is_low else "Payment risk signal"
     return "Other model risk signal"
 
 
@@ -545,11 +543,10 @@ def main() -> None:
         {
             "caveat_category": "risk score vs probability",
             "caveat_text": (
-                "Model outputs are fraud risk scores, not calibrated fraud probabilities. "
-                "Scores should be used for ranking and prioritising analyst review, "
-                "not as direct estimates of fraud likelihood. "
-                "Calibrated probabilities are available separately if probability "
-                "interpretation is required (see Step 12 calibration audit)."
+                "Model outputs are fraud risk scores for ranking and analyst review "
+                "prioritization. They are not calibrated probability estimates. "
+                "Calibrated probability estimates are available only as a secondary "
+                "interpretation from the Step 12 calibration audit."
             ),
         },
         {
@@ -788,7 +785,7 @@ def main() -> None:
         "KEY CAVEATS",
         "-" * 60,
         "  1. Synthetic PaySim dataset — not real bank or payment data.",
-        "  2. Model scores are fraud risk scores, not calibrated fraud probabilities.",
+        "  2. Model scores are fraud risk scores, not calibrated probability estimates.",
         f"  3. Cost simulation uses ${REVIEW_COST_PER_CASE:.0f}/review and ${FP_FRICTION_COST_PER_CASE:.0f}/FP (illustrative only).",
         "  4. Conservative 30-feature set excludes post-transaction balance fields.",
         "  5. Model not validated on real data — for portfolio/research demonstration only.",

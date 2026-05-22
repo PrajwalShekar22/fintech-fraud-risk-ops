@@ -171,6 +171,26 @@ def fmt_num(v) -> str:
     return f"{int(v):,}"
 
 
+# ── Investigation queue display formatter ──────────────────────────────────
+_INV_DISPLAY_COLS = [
+    "case_id", "step", "type", "amount_display", "risk_score_display",
+    "review_status", "fraud_status", "top_risk_reason", "risk_tier",
+]
+
+def _fmt_inv_display(df: pd.DataFrame) -> pd.DataFrame:
+    d = df.copy()
+    d["amount_display"]    = d["amount"].apply(
+        lambda v: f"${float(v):,.0f}" if pd.notna(v) else "—"
+    )
+    d["risk_score_display"] = d["risk_score"].apply(
+        lambda v: f"{float(v):.4f}" if pd.notna(v) else "—"
+    )
+    d["review_status"] = d["review_flag"].map({1: "Reviewed", 0: "Not Reviewed"}).fillna("—")
+    d["fraud_status"]  = d["fraud_label"].map({1: "Fraud",    0: "Legitimate"}).fillna("—")
+    avail = [c for c in _INV_DISPLAY_COLS if c in d.columns]
+    return d[avail]
+
+
 # ── KPI card ───────────────────────────────────────────────────────────────
 def kpi_card(label: str, value: str, hint: str = "", colour: str = BLUE,
              card_id: str = "", bg: str = "") -> html.Div:
@@ -694,11 +714,6 @@ def tab_explainability() -> html.Div:
 
 
 def tab_investigation() -> html.Div:
-    inv_cols = [c for c in [
-        "case_id", "step", "type", "amount", "risk_score",
-        "review_flag", "fraud_label", "top_risk_reason", "risk_tier",
-    ] if c in inv_df.columns]
-
     avail_types = sorted(inv_df["type"].unique())
     avail_tiers = [t for t in ["Critical", "High", "Medium", "Watch", "Low"]
                    if t in inv_df["risk_tier"].unique()]
@@ -732,45 +747,40 @@ def tab_investigation() -> html.Div:
                "maxWidth": "620px"},
     )
 
-    # Tier badge styling for table
-    tier_colours = {
-        "Critical": RED,
-        "High":     AMBER,
-        "Medium":   BLUE_LT,
-        "Watch":    CYAN,
-        "Low":      GREEN,
-    }
-    tier_bg = {
-        "Critical": "#FEF2F2",
-        "High":     "#FFFBEB",
-        "Medium":   "#EFF6FF",
-        "Watch":    "#F0F9FF",
-        "Low":      "#ECFDF5",
-    }
-
+    display_df = _fmt_inv_display(inv_df).head(200)
     tbl = dash_table.DataTable(
         id="inv-table",
-        data=inv_df[inv_cols].head(200).to_dict("records"),
-        columns=[{"name": c.replace("_", " ").title(), "id": c} for c in inv_cols],
+        data=display_df.to_dict("records"),
+        columns=[
+            {"name": "Case ID",       "id": "case_id"},
+            {"name": "Step",          "id": "step"},
+            {"name": "Type",          "id": "type"},
+            {"name": "Amount",        "id": "amount_display"},
+            {"name": "Risk Score",    "id": "risk_score_display"},
+            {"name": "Review Status", "id": "review_status"},
+            {"name": "Outcome",       "id": "fraud_status"},
+            {"name": "Risk Reason",   "id": "top_risk_reason"},
+            {"name": "Tier",          "id": "risk_tier"},
+        ],
         page_size=25,
         sort_action="native",
         style_data_conditional=[
             {"if": {"filter_query": '{risk_tier} = "Critical"'},
-             "backgroundColor": tier_bg["Critical"], "color": tier_colours["Critical"],
-             "fontWeight": "600"},
+             "backgroundColor": "#FEF2F2", "color": RED, "fontWeight": "600"},
             {"if": {"filter_query": '{risk_tier} = "High"'},
-             "backgroundColor": tier_bg["High"], "color": tier_colours["High"],
-             "fontWeight": "600"},
+             "backgroundColor": "#FFFBEB", "color": AMBER, "fontWeight": "600"},
             {"if": {"filter_query": '{risk_tier} = "Medium"'},
-             "backgroundColor": tier_bg["Medium"]},
+             "backgroundColor": "#EFF6FF"},
             {"if": {"filter_query": '{risk_tier} = "Watch"'},
-             "backgroundColor": tier_bg["Watch"]},
+             "backgroundColor": "#F0F9FF"},
+            {"if": {"filter_query": '{fraud_status} = "Fraud"'},
+             "fontWeight": "700"},
         ],
         **{k: v for k, v in TABLE_S.items() if k != "style_data_conditional"},
     )
     note = html.P(
-        "Showing up to 200 rows. Use filters to narrow by type or tier. "
-        "Sorted by fraud risk score descending by default. "
+        "Showing up to 200 rows. Use filters to narrow by transaction type or risk tier. "
+        "Amount formatted as USD. Risk score shown to 4 decimal places. "
         "Synthetic PaySim dataset — no real account identifiers.",
         style={"fontSize": "11px", "color": TEXT_MUT, "marginTop": "8px"},
     )
@@ -1030,11 +1040,7 @@ def filter_inv_queue(txn_type, risk_tier):
         filtered = filtered[filtered["type"] == txn_type]
     if risk_tier and risk_tier != "ALL":
         filtered = filtered[filtered["risk_tier"] == risk_tier]
-    inv_cols = [c for c in [
-        "case_id", "step", "type", "amount", "risk_score",
-        "review_flag", "fraud_label", "top_risk_reason", "risk_tier",
-    ] if c in filtered.columns]
-    return filtered[inv_cols].head(200).to_dict("records")
+    return _fmt_inv_display(filtered).head(200).to_dict("records")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,94 @@
+STEP 15C — FINAL DASHBOARD FIX AND REGRESSION AUDIT REPORT
+================================================================================
+Project  : FinTech Fraud Risk Operations Intelligence Platform
+Step     : Step 15C — Final Dashboard Fix and Regression Audit
+
+DASHBOARD ISSUES FIXED
+================================================================================
+1. Forbidden wording ("fraud probabilities") removed from model_caveats.csv.
+2. Caveat text rewritten with correct language.
+3. Investigation queue amount displayed as formatted USD ($10,000,000).
+4. risk_score displayed to 4 decimal places (e.g., 1.0000, 0.9487, 0.0000).
+5. review_flag mapped to "Reviewed" / "Not Reviewed".
+6. fraud_label mapped to "Fraud" / "Legitimate".
+7. top_risk_reason fixed for Low-tier rows — no bare "High-value transaction".
+8. Table conditional styling improved — Critical/High use subtle tints only.
+9. Fraud rows use bold text without full-row red coloring.
+10. Table note explains formatting clearly.
+
+WORDING FIXES
+================================================================================
+  BEFORE: "Model outputs are fraud risk scores, not calibrated fraud probabilities."
+  AFTER : "Model outputs are fraud risk scores for ranking and analyst review
+           prioritization. They are not calibrated probability estimates.
+           Calibrated probability estimates are available only as a secondary
+           interpretation from the Step 12 calibration audit."
+
+  Scope: src/13_dashboard_data_assets.py, model_caveats.csv, dashboard_assets_report.txt
+
+  app.py: "not calibrated probability estimates" — PRESENT ✓
+  All 12 dashboard asset CSVs: "fraud probability" / "fraud probabilities" — ABSENT ✓
+
+INVESTIGATION QUEUE DISPLAY FIXES
+================================================================================
+  Column          | Before           | After
+  ----------------|------------------|--------------------------------
+  amount          | 10000000.0       | $10,000,000
+  risk_score      | 1.0              | 1.0000
+  review_flag     | 1 / 0            | Reviewed / Not Reviewed
+  fraud_label     | 1 / 0            | Fraud / Legitimate
+
+  Implementation: _fmt_inv_display(df) helper function added to app.py.
+  Display columns: amount_display, risk_score_display, review_status, fraud_status.
+  Both initial render (tab_investigation) and callback (filter_inv_queue) use formatter.
+
+TOP_RISK_REASON FIXES
+================================================================================
+  Low-risk TRANSFER rows → "Low-risk transfer transaction"
+  Low-risk CASH_OUT rows → "Low-risk cash-out transaction"
+  CASH_IN rows           → "Cash-in low-risk pattern"
+  DEBIT rows             → "Low-risk non-review transaction"
+  High-amount + Low tier → "Low-risk high-value transaction"
+  High-amount + other    → "High-value transaction"
+
+  Validation: 0 Low-tier rows use bare "High-value transaction" ✓
+
+CHART READABILITY
+================================================================================
+  Charts use white backgrounds, light grid lines (#E2E8F0), neutral axis labels.
+  Hover templates show bold formatted values for all metrics.
+  Dual-axis charts use color-matched axis title/tick colors (Plotly 6 API).
+  Bar opacity 0.82-0.85 for clean professional appearance.
+  Legend positioned above charts, neutral color, transparent background.
+
+VALIDATION STATUS
+================================================================================
+  Total checks : 105
+  Passed       : 105
+  Failed       : 0
+  py_compile   : PASS (returncode 0)
+  HTTP 200     : PASS
+  OVERALL      : PASS
+
+FULL REGRESSION AUDIT STATUS
+================================================================================
+  Project structure     : PASS
+  Git safety            : PASS (no unsafe tracked files)
+  Security              : PASS (token scan clean, attribution scan clean)
+  Dataset transparency  : PASS (synthetic PaySim language throughout)
+  BigQuery/SQL          : PASS (SQL files intact, no new credentials)
+  Feature/model safety  : PASS (30 features, no forbidden features)
+  Calibration decision  : PASS (raw scores used, no fraud probability wording)
+  Dashboard assets      : PASS (all 12 CSVs clean)
+  Dashboard app         : PASS (loads only dashboard_assets/*.csv)
+  Reports               : PASS (all required reports exist)
+
+GIT / SECURITY STATUS
+================================================================================
+  Token scan      : PASS
+  Attribution scan: PASS
+  Unsafe tracked  : None
+  Commit hash     : (see git log — committed after this report)
+
+Safe to proceed to screenshots: yes
+OVERALL STATUS: PASS

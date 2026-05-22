@@ -62,7 +62,7 @@ DASHBOARD ASSETS CREATED
 KEY CAVEATS
 ------------------------------------------------------------
   1. Synthetic PaySim dataset — not real bank or payment data.
-  2. Model scores are fraud risk scores, not calibrated fraud probabilities.
+  2. Model scores are fraud risk scores, not calibrated probability estimates.
   3. Cost simulation uses $5/review and $1/FP (illustrative only).
   4. Conservative 30-feature set excludes post-transaction balance fields.
   5. Model not validated on real data — for portfolio/research demonstration only.
