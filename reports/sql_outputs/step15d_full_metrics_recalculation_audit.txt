@@ -1,0 +1,129 @@
+STEP 15D — FULL METRICS RECALCULATION AUDIT
+================================================================================
+Project  : FinTech Fraud Risk Operations Intelligence Platform
+Dataset  : Synthetic PaySim mobile-money fraud dataset
+Sources  : data/processed/fraud_model_features.parquet
+         : models/sgd_logistic_conservative.joblib
+         : reports/sql_outputs/conservative_feature_list.txt
+
+
+========================================================================
+  PART A — FEATURE VALIDATION
+========================================================================
+  PASS  Feature list exists
+  PASS  Feature count = 30  [got 30]
+  PASS  No forbidden exact leakage features
+  PASS  No forbidden prefix leakage features
+  Conservative features: ['step', 'step_normalized', 'step_day', 'step_hour', 'is_late_night_step'] ... (30 total)
+
+========================================================================
+  PART B — DATASET VALIDATION
+========================================================================
+  Loading parquet (may take a moment)...
+  Loaded: 6,362,620 rows × 75 cols
+  PASS  Full row count = 6,362,620  [got 6,362,620]
+  PASS  Full fraud count = 8,213  [got 8,213]
+  PASS  Test row count = 1,248,736  [got 1,248,736]
+  PASS  Test fraud count = 4,250  [got 4,250]
+  PASS  All conservative features exist in parquet
+  PASS  No conservative feature has nulls in test split
+  PASS  All conservative features are numeric
+
+========================================================================
+  PART C — MODEL SCORING
+========================================================================
+  Scoring test split with saved model...
+  PASS  All risk scores in [0, 1]
+  Score range: min=0.000000  max=1.000000
+  Score median: 0.000000
+  Scores < 0.001: 739,303
+  Scores > 0.999: 1,285
+  Average Precision (AP): 0.345089
+  ROC-AUC              : 0.982749
+  Brier Score          : 0.042703
+  Log Loss             : 0.142591
+  PASS  average_precision  recalc=0.3451  dashboard=0.3451  diff=0  tol=0.0001
+  PASS  average_precision_vs_step12  recalc=0.3451  dashboard=0.3451  diff=0  tol=0.0001
+
+========================================================================
+  PART D — THRESHOLD 0.610 OPERATING METRICS RECALCULATION
+========================================================================
+  threshold          : 0.61
+  review_count       : 61,384  (TP=3,708 + FP=57,676)
+  review_rate_pct    : 4.915691%
+  precision_pct      : 6.040662%
+  recall_pct         : 87.247059%
+  f1_raw             : 0.11299022
+  fraud_caught_amount: $6,603,411,386.72
+  fraud_missed_amount: $79,470,157.78
+  test_fraud_amount  : $6,682,881,544.50
+  fraud_amount_recall: 98.810840%
+  total_ops_cost     : $364,596.00
+  net_savings        : $6,603,046,790.72
+
+========================================================================
+  PART E — DASHBOARD ASSET COMPARISON
+========================================================================
+
+  --- executive_kpis.csv ---
+  PASS  kpi.review_count  recalc=61384  dashboard=61384  diff=0  tol=0
+  PASS  kpi.review_rate_pct  recalc=4.9157  dashboard=4.9157  diff=0  tol=0.01
+  PASS  kpi.precision_pct  recalc=6.0407  dashboard=6.0407  diff=0  tol=0.01
+  PASS  kpi.recall_pct  recalc=87.2471  dashboard=87.2471  diff=0  tol=0.01
+  PASS  kpi.fraud_caught_amount  recalc=6603411386.72  dashboard=6603411386.72  diff=0  tol=10000
+  PASS  kpi.fraud_missed_amount  recalc=79470157.78  dashboard=79470157.78  diff=0  tol=10000
+  PASS  kpi.estimated_net_savings  recalc=6603046790.72  dashboard=6603046790.72  diff=0  tol=10000
+
+  --- model_operating_point.csv (recommended) ---
+  PASS  ops.review_count  recalc=61384  dashboard=61384  diff=0  tol=0
+  PASS  ops.recall_pct  recalc=87.2471  dashboard=87.2471  diff=0  tol=0.01
+  PASS  ops.precision_pct  recalc=6.0407  dashboard=6.0407  diff=0  tol=0.01
+
+  --- threshold_tradeoff_curve.csv (threshold=0.610) ---
+  PASS  ttc.review_count  recalc=61384  dashboard=61384  diff=0  tol=0
+  PASS  ttc.review_rate_pct  recalc=4.9157  dashboard=4.9157  diff=0  tol=0.01
+  PASS  ttc.recall_pct  recalc=87.2471  dashboard=87.2471  diff=0  tol=0.01
+  PASS  ttc.precision_pct  recalc=6.0407  dashboard=6.0407  diff=0  tol=0.01
+  PASS  ttc.net_savings  recalc=6603046790.72  dashboard=6603046790.72  diff=0  tol=10000
+
+  --- review_queue_summary.csv (reviewed at 0.610) ---
+  PASS  rqs.row_count  recalc=61384  dashboard=61384  diff=0  tol=0
+  PASS  rqs.fraud_count  recalc=3708  dashboard=3708  diff=0  tol=0
+
+  --- fraud_capture_summary.csv ---
+  PASS  fcs.fraud_caught_count  recalc=3708  dashboard=3708  diff=0  tol=0
+  PASS  fcs.fraud_missed_count  recalc=542  dashboard=542  diff=0  tol=0
+  PASS  fcs.fraud_recall_pct  recalc=87.2471  dashboard=87.2471  diff=0  tol=0.01
+  PASS  fcs.fraud_caught_amount  recalc=6603411386.72  dashboard=6603411386.72  diff=0  tol=10000
+
+  --- risk_score_distribution.csv ---
+  PASS  rsd.total_row_count  recalc=1248736  dashboard=1248736  diff=0  tol=0
+
+  --- app.py hardcoded value check ---
+  PASS  app.py does NOT hardcode review_count (61383)
+  PASS  app.py does NOT hardcode review_count (61384)
+  PASS  app.py hardcodes OPERATING_THRESHOLD = 0.610
+
+========================================================================
+  PART F — MISMATCH DIAGNOSIS
+========================================================================
+
+  No mismatches found — all dashboard assets match recalculation.
+  No fixes required.
+
+========================================================================
+  PART G — SUMMARY
+========================================================================
+  Total comparisons : 24
+  Passed            : 24
+  Failed            : 0
+
+  Recalculated review_count at threshold 0.610: 61,384
+  Recalculated recall_pct                     : 87.247059%
+  Recalculated precision_pct                  : 6.040662%
+  Recalculated net_savings                    : $6,603,046,790.72
+  Average Precision (AP)                      : 0.345089
+  ROC-AUC                                     : 0.982749
+
+  OVERALL STATUS: PASS
+  Safe to proceed to screenshot QA: yes

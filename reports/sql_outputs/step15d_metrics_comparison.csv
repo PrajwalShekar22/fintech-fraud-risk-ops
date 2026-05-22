@@ -1,0 +1,25 @@
+metric_name,recalculated_value,dashboard_or_report_value,source_file,tolerance,status,notes
+average_precision,0.3451,0.3451,mlflow_model_metrics.csv (test split),0.0001,PASS,vs mlflow run
+average_precision_vs_step12,0.3451,0.3451,step12_deep_verification_report.txt,0.0001,PASS,vs Step 12 uncalibrated AP
+kpi.review_count,61384.0,61384.0,executive_kpis.csv,0.0,PASS,exact count
+kpi.review_rate_pct,4.9157,4.9157,executive_kpis.csv,0.01,PASS,
+kpi.precision_pct,6.0407,6.0407,executive_kpis.csv,0.01,PASS,
+kpi.recall_pct,87.2471,87.2471,executive_kpis.csv,0.01,PASS,
+kpi.fraud_caught_amount,6603411386.72,6603411386.72,executive_kpis.csv,10000.0,PASS,
+kpi.fraud_missed_amount,79470157.78,79470157.78,executive_kpis.csv,10000.0,PASS,
+kpi.estimated_net_savings,6603046790.72,6603046790.72,executive_kpis.csv,10000.0,PASS,
+ops.review_count,61384.0,61384.0,model_operating_point.csv,0.0,PASS,
+ops.recall_pct,87.2471,87.2471,model_operating_point.csv,0.01,PASS,
+ops.precision_pct,6.0407,6.0407,model_operating_point.csv,0.01,PASS,
+ttc.review_count,61384.0,61384.0,threshold_tradeoff_curve.csv,0.0,PASS,
+ttc.review_rate_pct,4.9157,4.9157,threshold_tradeoff_curve.csv,0.01,PASS,
+ttc.recall_pct,87.2471,87.2471,threshold_tradeoff_curve.csv,0.01,PASS,
+ttc.precision_pct,6.0407,6.0407,threshold_tradeoff_curve.csv,0.01,PASS,
+ttc.net_savings,6603046790.72,6603046790.72,threshold_tradeoff_curve.csv,10000.0,PASS,
+rqs.row_count,61384.0,61384.0,review_queue_summary.csv,0.0,PASS,
+rqs.fraud_count,3708.0,3708.0,review_queue_summary.csv,0.0,PASS,
+fcs.fraud_caught_count,3708.0,3708.0,fraud_capture_summary.csv,0.0,PASS,
+fcs.fraud_missed_count,542.0,542.0,fraud_capture_summary.csv,0.0,PASS,
+fcs.fraud_recall_pct,87.2471,87.2471,fraud_capture_summary.csv,0.01,PASS,
+fcs.fraud_caught_amount,6603411386.72,6603411386.72,fraud_capture_summary.csv,10000.0,PASS,
+rsd.total_row_count,1248736.0,1248736.0,risk_score_distribution.csv,0.0,PASS,sum of all bands must equal test rows

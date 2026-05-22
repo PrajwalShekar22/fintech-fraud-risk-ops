@@ -118,6 +118,8 @@ reports/sql_outputs/*
 !reports/sql_outputs/dashboard_ux_repair_report.txt
 !reports/sql_outputs/step15c_final_dashboard_fix_report.txt
 !reports/sql_outputs/full_project_regression_audit_report.txt
+!reports/sql_outputs/step15d_full_metrics_recalculation_audit.txt
+!reports/sql_outputs/step15d_metrics_comparison.csv
 
 # Dashboard assets
 reports/dashboard_assets/*
