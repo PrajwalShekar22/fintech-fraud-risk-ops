@@ -1,0 +1,132 @@
+DASHBOARD UX REPAIR REPORT — Step 15B
+================================================================================
+Project  : FinTech Fraud Risk Operations Intelligence Platform
+Step     : Step 15B — Dashboard UX Repair
+
+PROBLEMS FIXED
+================================================================================
+1. Harsh dark/neon theme replaced with professional light fintech SaaS style.
+2. Investigation queue sample was 100% Critical tier, 100% TRANSFER/CASH_OUT,
+   45 unique risk scores (all near 1.0) — regenerated with diversity.
+3. Risk tier filter was non-functional (only Critical rows) — fixed.
+4. Transaction type filter was too limited (only TRANSFER/CASH_OUT) — improved.
+5. Explanatory text for feature importance was awkward colored spans — replaced
+   with clean paragraph description.
+6. KPI card colors were neon/over-saturated — now professional with subtle
+   accent-only top borders.
+7. Hover tooltips now use bold values for clarity.
+8. Chart axis titles are cleanly labeled with neutral text colors.
+9. Dual-axis charts use color-matched axis tick/title colors.
+10. Table rows use subtle background tints instead of full red/black highlighting.
+
+INVESTIGATION QUEUE RESAMPLING METHOD
+================================================================================
+Strategy: Stratified sampling by risk tier with transaction type diversity boost.
+
+Tier definitions:
+  Critical : risk_score >= 0.95
+  High     : 0.80 <= risk_score < 0.95
+  Medium   : 0.610 <= risk_score < 0.80
+  Watch    : 0.30 <= risk_score < 0.610
+  Low      : risk_score < 0.30
+
+Target allocation (500 total):
+  Critical : 125 rows (sort: fraud_label desc, risk_score desc, amount desc)
+  High     : 125 rows (sort: fraud_label desc, risk_score desc, amount desc)
+  Medium   : 125 rows (sort: fraud_label desc, risk_score desc, amount desc)
+  Watch    :  75 rows, reserve 20 slots for non-TRANSFER/CASH_OUT types
+  Low      :  50 rows, reserve 30 slots for non-TRANSFER/CASH_OUT types
+
+Leftover rows from depleted tiers fill subsequent tiers.
+
+NEW RISK TIER DISTRIBUTION
+================================================================================
+  Critical : 125 rows (25.0%)
+  High     : 125 rows (25.0%)
+  Medium   : 125 rows (25.0%)
+  Watch    :  55 rows (11.0%)  [Watch pool < target after diversity reserve]
+  Low      :  70 rows (14.0%)  [absorbed Watch leftover]
+  Total    : 500 rows
+
+NEW TRANSACTION TYPE DISTRIBUTION
+================================================================================
+  CASH_OUT : 242 rows (48.4%)
+  TRANSFER : 228 rows (45.6%)
+  CASH_IN  :  30 rows  (6.0%)  [sourced from Watch/Low diversity reserve]
+  Total    : 500 rows
+
+Notes: PAYMENT and DEBIT do not appear in the test split prediction set because
+those transaction types score near zero and are not selected even in Watch/Low
+tiers. CASH_IN rows from the Low tier provide meaningful type filter diversity.
+
+UNIQUE RISK SCORE COUNT
+================================================================================
+  Unique risk_score values: 345  (was: 45, all near 1.0)
+  Score range: 0.0 to 1.0
+  Score precision: 6 decimal places
+
+UI THEME SUMMARY
+================================================================================
+  Old theme : Dark navy (#0D1117), neon green (#10B981), harsh contrast
+  New theme : Professional light SaaS
+    Background  : #F8FAFC  (off-white blue-gray)
+    Cards       : #FFFFFF  (pure white)
+    Card alt    : #F8FAFC  (subtle off-white)
+    Borders     : #E2E8F0  (light gray)
+    Text primary: #1E293B  (dark blue-gray)
+    Text sec    : #64748B  (medium gray)
+    Text muted  : #94A3B8  (light gray)
+    Blue        : #2563EB  (professional blue)
+    Green       : #059669  (success green)
+    Red         : #DC2626  (risk red)
+    Amber       : #D97706  (warning amber)
+    Cyan        : #0891B2  (info cyan)
+    Shadow      : 0 1px 6px rgba(15,23,42,0.07)
+
+CHART READABILITY IMPROVEMENTS
+================================================================================
+  - Chart backgrounds changed from dark (#161B22) to white (#FFFFFF)
+  - Grid lines changed from dark (#21262D) to light (#E2E8F0)
+  - Legend positioned cleanly above charts with neutral color
+  - Axis tick fonts use secondary text color (#64748B)
+  - Bar opacity set to 0.82-0.85 for clean professional look
+  - Dual-axis charts use color-matched title/tick colors per axis
+  - Bar text labels use primary text color (#1E293B)
+
+HOVER/TEMPLATE IMPROVEMENTS
+================================================================================
+  - All hover labels now use <b>bold</b> values for readability
+  - Dollar amounts formatted as $X.XM/$X.XB/$X.XK
+  - Percentages shown with 2 decimal places
+  - Hover box uses white background with light border (matches light theme)
+  - Font size 12 with Inter/Segoe UI font family
+
+FILTER IMPROVEMENTS
+================================================================================
+  Type filter  : Now shows CASH_OUT, TRANSFER, CASH_IN (was only 2 types)
+  Tier filter  : Now shows all 5 tiers (Critical/High/Medium/Watch/Low)
+               : Was all-Critical making filter useless
+  Table rows   : Tier-conditional formatting uses subtle background tints
+               : Critical = light red (#FEF2F2), High = light amber (#FFFBEB)
+               : Medium = light blue (#EFF6FF), Watch = light cyan (#F0F9FF)
+
+FOOTER / LINK STATUS
+================================================================================
+  Copyright   : © 2026 Prajwal Gorkhar Chandrashekar ✓
+  PaySim note : Portfolio project using the synthetic PaySim dataset. ✓
+  LinkedIn    : https://www.linkedin.com/in/prajwalshekar/ ✓
+  GitHub      : https://github.com/PrajwalShekar22 ✓
+
+VALIDATION STATUS
+================================================================================
+  Total checks : 79
+  Passed       : 79
+  Failed       : 0
+  py_compile   : PASS
+  HTTP 200     : PASS
+  Token scan   : PASS (no real tokens — only literal pattern strings in script)
+  Attribution  : PASS (no Claude Code/ChatGPT/AI assistant references)
+  Unsafe files : PASS (no raw/model/credential files tracked)
+
+Safe to proceed to screenshot QA: yes
+OVERALL STATUS: PASS

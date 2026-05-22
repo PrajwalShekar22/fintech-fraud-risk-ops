@@ -1,5 +1,5 @@
 operating_point,model_or_rule,threshold,review_count,review_rate_pct,precision_pct,recall_pct,f1_raw,fraud_caught_amount,fraud_missed_amount,net_savings,notes
-recommended_constrained_threshold,sgd_logistic_conservative,0.61,61383,4.9156,6.0408,87.2471,0.112992,6603411386.72,79470157.78,6603046796.72,Recommended operational threshold: highest recall within 5% review budget
+max_recall_under_5pct_review,sgd_logistic_conservative,0.61,61383,4.9156,6.0408,87.2471,0.112992,6603411386.72,79470157.78,6603046796.72,Recommended operational threshold: highest recall within 5% review budget
 max_net_savings,sgd_logistic_conservative,0.13,169132,13.5443,2.5116,99.9529,0.049002,6682873348.31,8196.19,6681862804.31,Maximum net savings (exceeds 5% review budget)
 max_f1,sgd_logistic_conservative,0.99,4449,0.3563,36.1879,37.8824,0.370157,5648730820.68,1034150723.82,5648705736.68,Threshold maximising F1
 default_threshold_0_50,sgd_logistic_conservative,0.5,76548,6.13,5.0583,91.1059,0.095844,6634921434.84,47960109.66,6634466018.84,Default 0.50 classification threshold

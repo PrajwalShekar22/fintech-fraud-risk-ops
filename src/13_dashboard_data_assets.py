@@ -75,19 +75,37 @@ def _assign_risk_tier(score: float) -> str:
         return "High"
     if score >= OPERATING_THRESHOLD:
         return "Medium"
+    if score >= 0.30:
+        return "Watch"
     return "Low"
 
 
 def _top_risk_reason(row: pd.Series) -> str:
-    t = str(row.get("type", "")).upper()
-    if t in ("TRANSFER", "CASH_OUT"):
-        return "Transfer/Cash-out risk"
-    if row.get("amount", 0) > 1_000_000:
-        return "High amount risk"
-    if row.get("oldbalanceOrg", 0) > 500_000:
-        return "High origin balance risk"
-    if row.get("oldbalanceOrg", 0) == 0:
-        return "Zero origin balance flag"
+    t     = str(row.get("type", "")).upper()
+    amt   = float(row.get("amount", 0))
+    orig  = float(row.get("oldbalanceOrg", 0))
+    dest  = float(row.get("oldbalanceDest", 0))
+    score = float(row.get("risk_score", 0))
+    if t == "TRANSFER" and score >= 0.80:
+        return "Transfer risk pattern"
+    if t == "CASH_OUT" and score >= 0.80:
+        return "Cash-out risk pattern"
+    if t == "TRANSFER":
+        return "Transfer risk pattern"
+    if t == "CASH_OUT":
+        return "Cash-out risk pattern"
+    if amt > 5_000_000:
+        return "High-value transaction"
+    if amt > 1_000_000:
+        return "High-value transaction"
+    if orig > 500_000 and score >= 0.50:
+        return "Origin balance risk signal"
+    if dest > 500_000 and score >= 0.50:
+        return "Destination balance risk signal"
+    if t == "PAYMENT":
+        return "Payment risk signal"
+    if t in ("CASH_IN", "DEBIT"):
+        return "Low-risk non-review transaction"
     return "Other model risk signal"
 
 
@@ -432,30 +450,85 @@ def main() -> None:
 
     # ── 10. investigation_queue_sample.csv ─────────────────────────────────
     sep("10. investigation_queue_sample.csv")
-    # Top 500 by risk_score desc, then amount desc; no nameOrig/nameDest
-    top_cases = (
-        test_df
-        .sort_values(["risk_score", "amount"], ascending=[False, False])
-        .head(500)
-        .reset_index(drop=True)
-    )
-    top_cases["case_id"]      = top_cases.index + 1
-    top_cases["risk_tier"]    = top_cases["risk_score"].apply(_assign_risk_tier)
-    top_cases["top_risk_reason"] = top_cases.apply(_top_risk_reason, axis=1)
-    top_cases["dashboard_note"]  = (
-        "Synthetic PaySim dataset — for portfolio demonstration only."
-    )
+    # Stratified diverse sample: 5 risk tiers × diverse transaction types
+    all_cases = test_df.copy()
+    all_cases["risk_tier"]       = all_cases["risk_score"].apply(_assign_risk_tier)
+    all_cases["top_risk_reason"] = all_cases.apply(_top_risk_reason, axis=1)
+    all_cases["dashboard_note"]  = "Synthetic PaySim dataset — portfolio demonstration only."
+
+    TIER_TARGETS = {
+        "Critical": 125,
+        "High":     125,
+        "Medium":   125,
+        "Watch":     75,
+        "Low":       50,
+    }
+    TIER_ORDER = ["Critical", "High", "Medium", "Watch", "Low"]
+    # Reserve slots in Watch/Low for non-TRANSFER/CASH_OUT diversity
+    DIVERSITY_TYPES = ["PAYMENT", "CASH_IN", "DEBIT"]
+    DIVERSITY_RESERVE = {"Watch": 20, "Low": 30}  # slots for diverse types
+
+    def _tier_sample(tier_name: str, n: int) -> pd.DataFrame:
+        pool = all_cases[all_cases["risk_tier"] == tier_name].copy()
+        reserve = DIVERSITY_RESERVE.get(tier_name, 0)
+        if reserve > 0 and n > reserve:
+            # Split: (n - reserve) from any type, up to reserve from diverse types
+            main_n = n - reserve
+            main_pool = pool.sort_values(
+                ["fraud_label", "risk_score", "amount"],
+                ascending=[False, False, False],
+            )
+            main_chunk = main_pool.head(main_n)
+            already_idx = set(main_chunk.index)
+            diverse_pool = pool[
+                pool["type"].isin(DIVERSITY_TYPES) &
+                ~pool.index.isin(already_idx)
+            ].sort_values("amount", ascending=False)
+            diverse_chunk = diverse_pool.head(reserve)
+            return pd.concat([main_chunk, diverse_chunk], ignore_index=False)
+        pool = pool.sort_values(
+            ["fraud_label", "risk_score", "amount"],
+            ascending=[False, False, False],
+        )
+        return pool.head(n)
+
+    frames = []
+    leftover = 0
+    for tier in TIER_ORDER:
+        target = TIER_TARGETS[tier] + leftover
+        chunk  = _tier_sample(tier, target)
+        leftover = max(0, target - len(chunk))
+        frames.append(chunk)
+
+    # If still short, pull more from Critical
+    sampled = pd.concat(frames, ignore_index=True)
+    deficit = 500 - len(sampled)
+    if deficit > 0:
+        already_idx = set(sampled.index)
+        extra = all_cases[~all_cases.index.isin(already_idx)]
+        extra = extra.sort_values(["fraud_label", "risk_score"], ascending=[False, False])
+        sampled = pd.concat([sampled, extra.head(deficit)], ignore_index=True)
+
+    sampled = sampled.head(500).reset_index(drop=True)
+    sampled["case_id"] = sampled.index + 1
+
     inc_cols = [c for c in [
         "case_id", "step", "type", "amount", "risk_score", "review_flag",
         "fraud_label", "oldbalanceOrg", "oldbalanceDest",
         "top_risk_reason", "risk_tier", "dashboard_note",
-    ] if c in top_cases.columns]
-    inv_df = top_cases[inc_cols].copy()
+    ] if c in sampled.columns]
+    inv_df = sampled[inc_cols].copy()
     inv_df["risk_score"] = inv_df["risk_score"].round(6)
     inv_df.to_csv(ASSETS_DIR / "investigation_queue_sample.csv", index=False)
     print(f"  Rows: {len(inv_df)} — Saved")
+    print(f"  Risk tier distribution:\n{inv_df['risk_tier'].value_counts().to_string()}")
+    print(f"  Transaction type distribution:\n{inv_df['type'].value_counts().to_string()}")
+    print(f"  Unique risk scores: {inv_df['risk_score'].nunique()}")
+    assert len(inv_df) == 500, f"Queue must have 500 rows, got {len(inv_df)}"
     assert "nameOrig" not in inv_df.columns, "nameOrig must not appear in investigation queue"
     assert "nameDest" not in inv_df.columns, "nameDest must not appear in investigation queue"
+    assert inv_df["risk_tier"].nunique() >= 3, "Queue must have at least 3 risk tiers"
+    assert inv_df["risk_score"].nunique() > 10, "Queue must have more than 10 unique risk scores"
 
     # ── 11. model_caveats.csv ──────────────────────────────────────────────
     sep("11. model_caveats.csv")

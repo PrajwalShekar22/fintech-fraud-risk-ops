@@ -1,7 +1,7 @@
-DASHBOARD APP VALIDATION REPORT — Steps 14 + 15
+DASHBOARD APP VALIDATION REPORT — Steps 14 + 15 + 15B
 ================================================================================
 Project  : FinTech Fraud Risk Operations Intelligence Platform
-Step     : Local Dash Dashboard (app.py) — Professional UI Upgrade
+Step     : Professional Dashboard + Queue Diversity + UI Repair
 Framework: Dash + Plotly
 Asset directory: reports/dashboard_assets
 
@@ -10,12 +10,16 @@ Asset directory: reports/dashboard_assets
   1. FILE EXISTENCE
 ========================================================================
   PASS  app.py exists
+
+========================================================================
+  2. FRAMEWORK IMPORTS
+========================================================================
   PASS  app.py imports Dash
   PASS  app.py imports Plotly
   PASS  app.py references reports/dashboard_assets
 
 ========================================================================
-  2. FORBIDDEN REFERENCE CHECKS
+  3. FORBIDDEN REFERENCE CHECKS
 ========================================================================
   PASS  app.py does NOT reference: data/raw
   PASS  app.py does NOT reference: data/interim
@@ -23,17 +27,17 @@ Asset directory: reports/dashboard_assets
   PASS  app.py does NOT reference: models/
   PASS  app.py does NOT reference: mlruns
   PASS  app.py does NOT reference: mlartifacts
-  PASS  app.py does NOT reference: BigQuery
   PASS  app.py does NOT reference: google.cloud
+  PASS  app.py does NOT reference: bigquery
 
 ========================================================================
-  3. SCORE WORDING CHECKS
+  4. SCORE WORDING CHECKS
 ========================================================================
   PASS  app.py contains 'fraud risk score'
   PASS  app.py does NOT contain 'fraud probability'
 
 ========================================================================
-  4. DASHBOARD ASSET VALIDATION
+  5. DASHBOARD ASSET VALIDATION
 ========================================================================
   PASS  asset exists: executive_kpis.csv
   PASS  asset non-empty: executive_kpis.csv  [1 rows]
@@ -61,49 +65,70 @@ Asset directory: reports/dashboard_assets
   PASS  asset non-empty: dashboard_data_dictionary.csv  [12 rows]
 
 ========================================================================
-  5. INVESTIGATION QUEUE PRIVACY
+  6. INVESTIGATION QUEUE QUALITY
 ========================================================================
+  PASS  investigation_queue: exactly 500 rows  [got 500]
   PASS  investigation_queue: no nameOrig column
   PASS  investigation_queue: no nameDest column
-  PASS  investigation_queue: 500 rows  [got 500]
   PASS  investigation_queue: risk_score in [0,1]
+  PASS  investigation_queue: more than 10 unique risk_score values  [got 345 unique values]
+  PASS  investigation_queue: at least 3 distinct risk tiers  [got 5 tiers: ['Critical', 'High', 'Low', 'Medium', 'Watch']]
 
 ========================================================================
-  6. SYNTAX CHECK
+  7. SYNTAX CHECK
 ========================================================================
   PASS  app.py compiles without syntax errors
   py_compile returncode: 0
 
 ========================================================================
-  7. EXECUTIVE KPI SCORE LABEL
+  8. EXECUTIVE KPI SCORE LABEL
 ========================================================================
   PASS  executive_kpis.csv: 1 row  [got 1]
   PASS  executive_kpis.csv: score_label = 'fraud risk score'  [fraud risk score]
 
 ========================================================================
-  8. STEP 15 PROFESSIONAL UI CHECKS
+  9. PROFESSIONAL UI CHECKS (Step 15 + 15B)
 ========================================================================
   PASS  app.py contains copyright: © 2026 Prajwal Gorkhar Chandrashekar
   PASS  app.py contains LinkedIn profile link
   PASS  app.py contains GitHub profile link
   PASS  app.py contains synthetic PaySim disclosure
   PASS  app.py uses dcc.Tabs for navigation
-  PASS  app.py has 7 tabs (7 dcc.Tab entries)
+  PASS  app.py has 7 tabs
   PASS  app.py has inv-type filter dropdown
   PASS  app.py has inv-tier filter dropdown
   PASS  app.py has threshold-select dropdown
-  PASS  app.py uses dark background colour (#0D1117)
-  PASS  app.py uses dark card colour (#161B22)
+  PASS  app.py uses professional light background (#F8FAFC)
+  PASS  app.py uses white card (#FFFFFF)
   PASS  app.py contains risk-ranking caveat wording
 
 ========================================================================
-  9. ATTRIBUTION / ASSISTANT CHECKS
+  10. ATTRIBUTION AND TOKEN CHECKS
 ========================================================================
   PASS  No 'claude code' attribution in source
   PASS  No 'chatgpt' attribution in source
   PASS  No 'ai assistant' attribution in source
   PASS  No 'coding assistant' attribution in source
   PASS  No 'anthropic' attribution in source
+  PASS  No 'openai' attribution in source
+  PASS  No token pattern 'ya29' in source
+  PASS  No token pattern 'KGAT_' in source
+  PASS  No token pattern 'private_key' in source
+  PASS  No token pattern 'client_secret' in source
+
+========================================================================
+  11. GIT SAFETY CHECK
+========================================================================
+  PASS  No tracked unsafe files matching: data/raw/.*\.csv
+  PASS  No tracked unsafe files matching: data/raw/.*\.zip
+  PASS  No tracked unsafe files matching: data/interim/.*\.parquet
+  PASS  No tracked unsafe files matching: data/processed/.*\.parquet
+  PASS  No tracked unsafe files matching: models/.*\.(joblib|pkl)
+  PASS  No tracked unsafe files matching: mlruns/
+  PASS  No tracked unsafe files matching: mlartifacts/
+  PASS  No tracked unsafe files matching: \.json$
+  PASS  No tracked unsafe files matching: \.key$
+  PASS  No tracked unsafe files matching: \.env$
 
 ========================================================================
   SUMMARY
@@ -118,8 +143,8 @@ Asset directory: reports/dashboard_assets
   PASS  app.py does NOT reference: models/
   PASS  app.py does NOT reference: mlruns
   PASS  app.py does NOT reference: mlartifacts
-  PASS  app.py does NOT reference: BigQuery
   PASS  app.py does NOT reference: google.cloud
+  PASS  app.py does NOT reference: bigquery
   PASS  app.py contains 'fraud risk score'
   PASS  app.py does NOT contain 'fraud probability'
   PASS  asset exists: executive_kpis.csv
@@ -146,10 +171,12 @@ Asset directory: reports/dashboard_assets
   PASS  asset non-empty: model_caveats.csv
   PASS  asset exists: dashboard_data_dictionary.csv
   PASS  asset non-empty: dashboard_data_dictionary.csv
+  PASS  investigation_queue: exactly 500 rows
   PASS  investigation_queue: no nameOrig column
   PASS  investigation_queue: no nameDest column
-  PASS  investigation_queue: 500 rows
   PASS  investigation_queue: risk_score in [0,1]
+  PASS  investigation_queue: more than 10 unique risk_score values
+  PASS  investigation_queue: at least 3 distinct risk tiers
   PASS  app.py compiles without syntax errors
   PASS  executive_kpis.csv: 1 row
   PASS  executive_kpis.csv: score_label = 'fraud risk score'
@@ -158,22 +185,37 @@ Asset directory: reports/dashboard_assets
   PASS  app.py contains GitHub profile link
   PASS  app.py contains synthetic PaySim disclosure
   PASS  app.py uses dcc.Tabs for navigation
-  PASS  app.py has 7 tabs (7 dcc.Tab entries)
+  PASS  app.py has 7 tabs
   PASS  app.py has inv-type filter dropdown
   PASS  app.py has inv-tier filter dropdown
   PASS  app.py has threshold-select dropdown
-  PASS  app.py uses dark background colour (#0D1117)
-  PASS  app.py uses dark card colour (#161B22)
+  PASS  app.py uses professional light background (#F8FAFC)
+  PASS  app.py uses white card (#FFFFFF)
   PASS  app.py contains risk-ranking caveat wording
   PASS  No 'claude code' attribution in source
   PASS  No 'chatgpt' attribution in source
   PASS  No 'ai assistant' attribution in source
   PASS  No 'coding assistant' attribution in source
   PASS  No 'anthropic' attribution in source
+  PASS  No 'openai' attribution in source
+  PASS  No token pattern 'ya29' in source
+  PASS  No token pattern 'KGAT_' in source
+  PASS  No token pattern 'private_key' in source
+  PASS  No token pattern 'client_secret' in source
+  PASS  No tracked unsafe files matching: data/raw/.*\.csv
+  PASS  No tracked unsafe files matching: data/raw/.*\.zip
+  PASS  No tracked unsafe files matching: data/interim/.*\.parquet
+  PASS  No tracked unsafe files matching: data/processed/.*\.parquet
+  PASS  No tracked unsafe files matching: models/.*\.(joblib|pkl)
+  PASS  No tracked unsafe files matching: mlruns/
+  PASS  No tracked unsafe files matching: mlartifacts/
+  PASS  No tracked unsafe files matching: \.json$
+  PASS  No tracked unsafe files matching: \.key$
+  PASS  No tracked unsafe files matching: \.env$
 
-  Total checks : 62
-  Passed       : 62
+  Total checks : 79
+  Passed       : 79
   Failed       : 0
 
-Safe to proceed to Step 16: yes
+Safe to proceed to screenshot QA: yes
 OVERALL STATUS: PASS
