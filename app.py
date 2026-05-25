@@ -3,6 +3,7 @@ FinTech Fraud Risk Operations Intelligence Platform
 Professional Dash dashboard — loads only from reports/dashboard_assets/
 """
 
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -929,6 +930,7 @@ app = Dash(
     title="Fraud Risk Ops  |  Intelligence Platform",
     suppress_callback_exceptions=True,
 )
+server = app.server
 
 app.layout = html.Div(
     [
@@ -1022,4 +1024,4 @@ def filter_inv_queue(txn_type, risk_tier):
 
 
 if __name__ == "__main__":
-    app.run(debug=False, port=8050)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8050)), debug=False)

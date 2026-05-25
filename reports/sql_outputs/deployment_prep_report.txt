@@ -1,0 +1,172 @@
+STEP 20 — DEPLOYMENT PREPARATION REPORT
+================================================================================
+Project  : FinTech Fraud Risk Operations Intelligence Platform
+Step     : Step 20 — Deployment Preparation (Render)
+Dataset  : Synthetic PaySim mobile-money fraud dataset (not real bank data)
+Date     : 2026-05-25
+
+================================================================================
+DEPLOYMENT TARGET
+================================================================================
+  Platform   : Render Web Service (https://render.com)
+  Plan       : Free tier
+  Runtime    : Python 3 (Render selects from available)
+  Repo       : https://github.com/PrajwalShekar22/fintech-fraud-risk-ops (PRIVATE)
+  Branch     : main
+
+================================================================================
+FILES CREATED OR UPDATED
+================================================================================
+  Updated:
+    app.py                                  — added import os, server = app.server,
+                                              updated __main__ block with PORT env var
+    requirements.txt                        — populated (was empty; full pipeline deps)
+  New:
+    requirements-deploy.txt                 — dashboard runtime deps only
+    render.yaml                             — Render Web Service config
+    docs/deployment.md                      — deployment guide
+    reports/sql_outputs/deployment_prep_report.txt (this file)
+
+================================================================================
+APP.PY DEPLOYMENT READINESS
+================================================================================
+  Dash app created             : yes (app = Dash(...) at line 929)
+  server = app.server exposed  : yes (line 935)
+  __main__ run block           : yes
+  HOST binding                 : 0.0.0.0
+  PORT env var                 : os.environ.get("PORT", 8050) ✓
+  debug=False                  : yes
+
+================================================================================
+RUNTIME ASSET SOURCE
+================================================================================
+  Source: reports/dashboard_assets/*.csv (12 files) — all committed
+  No BigQuery queries at runtime      : yes
+  No raw data files needed            : yes
+  No model artifacts needed           : yes
+  No MLflow artifacts needed          : yes
+  No credentials needed               : yes
+
+  Runtime asset source confirmed: reports/dashboard_assets only ✓
+
+================================================================================
+DEPLOYMENT COMMANDS
+================================================================================
+  Build command  : pip install -r requirements-deploy.txt
+  Start command  : gunicorn app:server
+
+================================================================================
+REQUIREMENTS FILES
+================================================================================
+  requirements-deploy.txt (dashboard runtime only):
+    dash>=4.1.0
+    plotly>=6.7.0
+    pandas>=2.0.0
+    numpy>=1.24.0
+    gunicorn>=20.1.0
+
+  requirements.txt (full pipeline, for local development):
+    dash, plotly, pandas, numpy, scikit-learn, lightgbm, mlflow, shap,
+    google-cloud-bigquery, google-cloud-bigquery-storage, db-dtypes,
+    pyarrow, kaggle, python-dotenv, gunicorn, matplotlib
+
+  render.yaml uses: requirements-deploy.txt (lightweight, lower build risk)
+
+================================================================================
+GUNICORN LOCAL SMOKE TEST
+================================================================================
+  Command : gunicorn app:server --bind 127.0.0.1:8051 --timeout 120
+  Run env : fintech-fraud-risk-ops conda environment (gunicorn 25.3.0)
+  Result  : SUCCESS
+  HTTP response: HTTP/1.1 200 OK (Server: gunicorn)
+  Worker  : sync (1 worker, booted cleanly)
+  Errors  : none
+
+================================================================================
+DASHBOARD VALIDATION
+================================================================================
+  Script  : src/14_dashboard_validation.py
+  Result  : 105 / 105 PASS
+  py_compile app.py : PASS
+
+================================================================================
+FORBIDDEN RUNTIME DEPENDENCY SCAN (app.py)
+================================================================================
+  Patterns: google.cloud, bigquery, joblib, mlflow, data/raw, data/interim,
+            data/processed, models/
+  Result  : NO MATCHES — CLEAN
+
+================================================================================
+TOKEN SCAN
+================================================================================
+  Patterns: ya29, KGAT_, private_key, client_secret, refresh_token, access_token
+  Scope   : render.yaml, requirements*.txt, docs/deployment.md, app.py
+  Result  : CLEAN
+
+================================================================================
+ATTRIBUTION SCAN
+================================================================================
+  Patterns: Claude, ChatGPT, AI assistant, coding assistant, generated by,
+            Anthropic, OpenAI
+  Scope   : render.yaml, requirements*.txt, docs/deployment.md, app.py,
+            reports/sql_outputs/
+  Result  : CLEAN
+  Note    : Historical PASS strings in prior validation reports reference
+            these patterns as checked tokens (not actual attributions).
+
+================================================================================
+FORBIDDEN WORDING SCAN
+================================================================================
+  Patterns: fraud probability/probabilities, production-ready,
+            real bank data, real financial savings
+  Scope   : README.md, docs/, app.py, reports/dashboard_assets/
+  Result  : CLEAN
+  Note    : "not real bank data" appears as negative disclaimer in
+            docs/project_methodology.md (limitation), app.py (dataset note),
+            and executive_kpis.csv (caveat field) — all framed as limitations.
+
+================================================================================
+UNSAFE TRACKED FILE CHECK
+================================================================================
+  Command : git ls-files | grep -E unsafe_patterns
+  Result  : NO UNSAFE FILES
+
+  Confirmed NOT tracked:
+    data/raw/*.csv / *.zip     — ignored
+    data/interim/*.parquet     — ignored
+    data/processed/*.parquet   — ignored
+    models/*.joblib / *.pkl    — ignored
+    mlruns/ / mlartifacts/     — ignored
+    .env / *.json / *.key      — ignored
+    access_token / kaggle.json — ignored
+
+================================================================================
+FINAL SUMMARY
+================================================================================
+  Category                               | Result
+  ---------------------------------------|--------
+  server = app.server exposed            | yes ✓
+  PORT env var in run block              | yes ✓
+  Runtime assets: dashboard_assets only  | yes ✓
+  Build command                          | pip install -r requirements-deploy.txt
+  Start command                          | gunicorn app:server
+  requirements-deploy.txt created        | yes ✓
+  render.yaml created                    | yes ✓
+  Gunicorn smoke test                    | HTTP/1.1 200 OK ✓
+  Dashboard validation (105/105)         | PASS ✓
+  Forbidden runtime deps (app.py)        | CLEAN ✓
+  Token scan                             | CLEAN ✓
+  Attribution scan                       | CLEAN ✓
+  Unsafe tracked files                   | NONE ✓
+
+  Safe to proceed to Render deployment   : YES
+
+================================================================================
+NEXT STEP (not executed here)
+================================================================================
+  1. Verify GitHub repo settings (keep PRIVATE for now).
+  2. Connect Render to GitHub repo.
+  3. Create Web Service using settings in render.yaml.
+  4. After confirming successful Render deployment, consider making repo public.
+
+================================================================================

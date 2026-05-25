@@ -135,6 +135,7 @@ reports/sql_outputs/*
 !reports/sql_outputs/github_push_safety_report.txt
 !reports/sql_outputs/github_push_verification_report.txt
 !reports/sql_outputs/readme_documentation_validation_report.txt
+!reports/sql_outputs/deployment_prep_report.txt
 
 # Dashboard assets
 reports/dashboard_assets/*
