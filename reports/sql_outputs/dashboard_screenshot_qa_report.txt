@@ -1,0 +1,161 @@
+STEP 16 — DASHBOARD SCREENSHOT QA AND PORTFOLIO EVIDENCE
+================================================================================
+Project  : FinTech Fraud Risk Operations Intelligence Platform
+Step     : Step 16 — Dashboard Screenshot QA and Portfolio Evidence
+Dataset  : Synthetic PaySim mobile-money fraud dataset (not real bank data)
+Date     : 2026-05-25
+Dashboard URL   : http://127.0.0.1:8050
+Capture method  : Playwright headless Chromium (playwright v1.60.0)
+Viewport        : 1440 × 900px, full-page screenshots
+Script          : src/16_capture_dashboard_screenshots.py
+
+================================================================================
+SCREENSHOTS CREATED
+================================================================================
+  File                                   Size
+  -------------------------------------- --------
+  reports/screenshots/00_dashboard_full_page.png    179,117 bytes
+  reports/screenshots/01_executive_overview.png     179,117 bytes
+  reports/screenshots/02_threshold_explorer.png     134,509 bytes
+  reports/screenshots/03_review_queue.png           135,898 bytes
+  reports/screenshots/04_risk_segments.png          143,078 bytes
+  reports/screenshots/05_explainability.png         149,112 bytes
+  reports/screenshots/06_investigation_queue_all.png 254,499 bytes
+  reports/screenshots/07_investigation_queue_filtered.png 288,527 bytes
+  reports/screenshots/08_caveats_docs_footer.png    406,430 bytes
+
+  Total: 9 screenshots  |  1,870,287 bytes total
+
+================================================================================
+VISUAL QA CHECKLIST
+================================================================================
+
+  01_executive_overview.png
+  ─────────────────────────
+  [PASS] Readable — all KPI cards and charts legible at 1440px width
+  [PASS] No text overlap — badge row, KPI grid, chart, Fraud Capture Summary all clear
+  [PASS] No broken charts — Operating Point Comparison bar chart fully rendered
+  [PASS] Correct review count — Review Queue card shows 61,384 ✓
+  [PASS] Correct score wording — badge reads "Fraud Risk Score" (not fraud probability)
+  [PASS] Dataset caveat visible — "Synthetic PaySim dataset" in header subtitle
+  [PASS] Fraud Capture Summary card — clean 4-column KPI row:
+           Fraud Cases Caught: 3,708 | Fraud Cases Missed: 542
+           Fraud Value Caught: $6.60B | Fraud Value Missed: $79.5M
+  [PASS] No broken mini cards — cramped Fraud Cases / Fraud Value charts removed
+  [PASS] Footer visible — © 2026 Prajwal Gorkhar Chandrashekar, LinkedIn, GitHub
+
+  02_threshold_explorer.png
+  ─────────────────────────
+  [PASS] Readable — dropdown, KPI cards, and tradeoff curve all clear
+  [PASS] No text overlap
+  [PASS] No broken charts — threshold tradeoff curve with "Selected 0.610" annotation
+  [PASS] Correct review count — Review Count card shows 61,384 ✓
+  [PASS] Correct score wording — "Fraud Risk Score" badge visible
+  [PASS] Dataset caveat visible in header
+  [PASS] Interactive dropdown shows threshold 0.610
+  [PASS] Footer with LinkedIn · GitHub links visible
+
+  03_review_queue.png
+  ─────────────────────────
+  [PASS] Readable — score distribution chart, queue summary charts, detail table
+  [PASS] No text overlap
+  [PASS] No broken charts — dual-axis risk score distribution and queue volume charts clean
+  [PASS] Correct review count — table row "Reviewed: 61,384" ✓; chart bar labeled 61,384 ✓
+  [PASS] Correct score wording — "Fraud Risk Score" badge in header
+  [PASS] Dataset caveat visible in header
+  [PASS] Footer visible
+
+  04_risk_segments.png
+  ─────────────────────────
+  [PASS] Readable — score band segment chart, transaction type profile, breakdown table
+  [PASS] No text overlap
+  [PASS] No broken charts — dual-axis band chart and grouped bar chart clean
+  [PASS] Correct score wording — "Fraud Risk Score" badge in header
+  [PASS] Dataset caveat visible in header
+  [PASS] Transaction type breakdown table shows TRANSFER and CASH_OUT fraud correctly
+  [PASS] Footer visible
+
+  05_explainability.png
+  ─────────────────────────
+  [PASS] Readable — coefficient importance (top 15) and permutation importance (top 15)
+  [PASS] No text overlap — two-column chart layout fits within 1440px viewport
+  [PASS] No broken charts — both horizontal bar charts fully rendered
+  [PASS] Feature names legible on y-axes
+  [PASS] Color coding visible — red bars (risk-increasing), blue bars (risk-decreasing)
+  [PASS] Correct score wording in header badges
+  [PASS] Footer visible
+
+  06_investigation_queue_all.png
+  ─────────────────────────
+  [PASS] Readable — full table with 200-row sample visible
+  [PASS] Filters visible — "All Types" and "All Tiers" dropdowns in default state
+  [PASS] No nameOrig/nameDest columns — account IDs excluded ✓
+  [PASS] Formatted amounts visible (e.g., $10,000,000 formatted as USD)
+  [PASS] Risk score displayed to 4 decimal places (e.g., 1.0000)
+  [PASS] Review status and fraud status use readable labels
+  [PASS] Risk tier labels (Critical, High, Medium, Watch, Low) visible
+  [PASS] Footer visible
+
+  07_investigation_queue_filtered.png
+  ─────────────────────────
+  [PASS] Readable — filtered table visible
+  [PASS] Type filter applied — "CASH_OUT" selected in dropdown ✓
+  [PASS] Tier filter applied — risk tier filter active ✓
+  [PASS] Table contents changed from unfiltered view (different row count visible)
+  [PASS] No nameOrig/nameDest columns ✓
+  [PASS] Formatted amounts and scores maintained
+  [PASS] Footer visible
+
+  08_caveats_docs_footer.png
+  ─────────────────────────
+  [PASS] Readable — Model Caveats & Limitations section fully visible
+  [PASS] Caveat text uses "fraud risk scores" language (not "fraud probability") ✓
+  [PASS] "not calibrated probability estimates" caveat present ✓
+  [PASS] Risk Score Feasibility caveat visible
+  [PASS] Conservative Feature Set caveat visible
+  [PASS] Dataset transparency — synthetic PaySim language throughout
+  [PASS] Dashboard Data Dictionary table visible with file names and descriptions
+  [PASS] Footer — © 2026 Prajwal Gorkhar Chandrashekar ✓; LinkedIn · GitHub links ✓
+
+================================================================================
+METRIC CONSISTENCY (verified from dashboard_assets CSVs)
+================================================================================
+  review_count (executive_kpis.csv)               : 61,384 ✓
+  review_count (model_operating_point.csv, recommended) : 61,384 ✓
+  review_count (threshold_tradeoff_curve.csv @ 0.610)   : 61,384 ✓
+  review_count (review_queue_summary.csv)          : 61,384 ✓
+  operating_point label                            : recommended_constrained_threshold ✓
+  score label                                      : fraud risk score ✓
+
+================================================================================
+SECURITY / AUTHORSHIP CHECKS
+================================================================================
+  Token scan (ya29, KGAT_, private_key, client_secret): CLEAN
+  Attribution scan (Claude, ChatGPT, Anthropic, OpenAI): CLEAN
+  Forbidden wording scan (fraud probability/probabilities): CLEAN
+  Forbidden app references (data/raw, models/, mlruns):    CLEAN
+  Unsafe tracked files (CSV/parquet/joblib/json/env):      NONE
+  Dashboard validation (src/14_dashboard_validation.py):   105/105 PASS
+  py_compile app.py:                                       PASS
+
+================================================================================
+ISSUES FOUND
+================================================================================
+  None. All visual QA checks passed.
+
+================================================================================
+FIXES APPLIED
+================================================================================
+  None required in Step 16.
+  Prior steps (15D, 15E, 15F) already resolved all known dashboard issues.
+
+================================================================================
+SUMMARY
+================================================================================
+  Screenshots created           : 9 (8 required + 1 full-page optional)
+  Visual QA checks              : All PASS
+  Metric consistency            : PASS
+  Security / attribution scans  : CLEAN
+  Dashboard validation          : 105/105 PASS
+  Screenshot readiness          : yes
+  Safe to proceed to GitHub/README/deployment prep : yes

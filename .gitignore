@@ -67,6 +67,15 @@ reports/figures/*
 !reports/figures/calibrated_vs_uncalibrated_scores.png
 reports/screenshots/*
 !reports/screenshots/.gitkeep
+!reports/screenshots/00_dashboard_full_page.png
+!reports/screenshots/01_executive_overview.png
+!reports/screenshots/02_threshold_explorer.png
+!reports/screenshots/03_review_queue.png
+!reports/screenshots/04_risk_segments.png
+!reports/screenshots/05_explainability.png
+!reports/screenshots/06_investigation_queue_all.png
+!reports/screenshots/07_investigation_queue_filtered.png
+!reports/screenshots/08_caveats_docs_footer.png
 reports/sql_outputs/*
 !reports/sql_outputs/.gitkeep
 !reports/sql_outputs/step6_verification_report.txt
@@ -120,6 +129,7 @@ reports/sql_outputs/*
 !reports/sql_outputs/full_project_regression_audit_report.txt
 !reports/sql_outputs/step15d_full_metrics_recalculation_audit.txt
 !reports/sql_outputs/step15d_metrics_comparison.csv
+!reports/sql_outputs/dashboard_screenshot_qa_report.txt
 
 # Dashboard assets
 reports/dashboard_assets/*
