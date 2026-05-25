@@ -1,5 +1,11 @@
 # Deployment Guide
 
+## Live Dashboard
+
+**URL:** https://fintech-fraud-risk-ops.onrender.com
+
+> Hosted on Render Free tier. The first request after a period of inactivity may take 30–60 seconds due to cold start. This is expected behavior for free-tier hosting.
+
 ## Target Platform
 
 [Render](https://render.com) — Web Service (free tier).

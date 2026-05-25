@@ -1,0 +1,123 @@
+STEP 21 — RENDER DEPLOYMENT VERIFICATION
+================================================================================
+Project  : FinTech Fraud Risk Operations Intelligence Platform
+Step     : Step 21 — Render Deployment Verification
+Dataset  : Synthetic PaySim mobile-money fraud dataset (not real bank data)
+Date     : 2026-05-25
+
+================================================================================
+SERVICE DETAILS
+================================================================================
+  Project path          : ~/Downloads/fintech-fraud-risk-ops
+  Render service name   : fintech-fraud-risk-ops
+  Live dashboard URL    : https://fintech-fraud-risk-ops.onrender.com
+  GitHub repo           : https://github.com/PrajwalShekar22/fintech-fraud-risk-ops
+  Repo visibility       : PRIVATE
+  Branch deployed       : main
+  Deployment commit     : 7f27221
+  Build command         : pip install -r requirements-deploy.txt
+  Start command         : gunicorn app:server
+  Render plan           : Free
+  Environment variables : none required
+
+================================================================================
+DEPLOYMENT STATUS
+================================================================================
+  Status : Live
+
+================================================================================
+HTTP VERIFICATION
+================================================================================
+  Command : curl -I https://fintech-fraud-risk-ops.onrender.com
+  Result  : HTTP/2 200
+  Headers confirmed:
+    content-type        : text/html; charset=utf-8
+    server              : cloudflare
+    x-render-origin-server: gunicorn
+
+  HTTP check: PASS ✓
+
+================================================================================
+BROWSER / MANUAL VISUAL CHECK
+================================================================================
+  Page loads                          : yes ✓
+  Dashboard title visible             : yes ✓
+    "FinTech Fraud Risk Operations Intelligence Platform"
+  Executive Overview tab loads        : yes ✓
+  Review count 61,384 visible         : yes ✓
+  Threshold Explorer tab loads        : yes ✓
+  Review Queue tab loads              : yes ✓
+  Risk Segments tab loads             : yes ✓
+  Explainability tab loads            : yes ✓
+  Investigation Queue tab loads       : yes ✓
+  Investigation Queue filters work    : yes ✓
+  Caveats & Docs tab loads            : yes ✓
+  Data dictionary loads               : yes ✓
+  Runtime errors visible              : no ✓
+
+  Browser visual check: PASS ✓
+
+================================================================================
+RUNTIME ASSET SOURCE
+================================================================================
+  Source : reports/dashboard_assets/*.csv (12 committed files)
+  BigQuery queries at runtime    : none ✓
+  Raw data files required        : none ✓
+  Model artifact files required  : none ✓
+  MLflow artifacts required      : none ✓
+  Credentials required           : none ✓
+
+  Runtime asset source confirmed: reports/dashboard_assets only ✓
+
+================================================================================
+LOCAL VALIDATION (post-deployment)
+================================================================================
+  python -m py_compile app.py        : PASS ✓
+  src/14_dashboard_validation.py     : 105/105 PASS ✓
+
+================================================================================
+UNSAFE TRACKED FILE CHECK
+================================================================================
+  Command: git ls-files | grep -E unsafe_patterns
+  Result : NO UNSAFE FILES ✓
+
+================================================================================
+TOKEN SCAN
+================================================================================
+  Patterns: ya29, KGAT_, private_key, client_secret, refresh_token, access_token
+  Scope   : README.md, docs/, app.py, render.yaml, requirements*.txt
+  Result  : CLEAN ✓
+
+================================================================================
+KNOWN LIMITATIONS
+================================================================================
+  - Render Free tier spins down services after ~15 minutes of inactivity.
+    The first request after inactivity may take 30–60 seconds (cold start).
+    This is expected behavior for a free-tier deployment.
+  - Dashboard data is static (committed CSVs from last pipeline run).
+    The app does not update automatically when new data becomes available.
+  - All displayed metrics are from the synthetic PaySim dataset under simplified
+    cost assumptions. They are not real financial figures.
+
+================================================================================
+FINAL SUMMARY
+================================================================================
+  Category                            | Result
+  ------------------------------------|--------
+  Render service live                 | YES ✓
+  HTTP/2 200 response                 | YES ✓
+  Dashboard title visible             | YES ✓
+  Review count 61,384 visible         | YES ✓
+  All 7 dashboard tabs verified       | YES ✓
+  Investigation queue filters verified| YES ✓
+  Runtime errors observed             | NO ✓
+  Runtime assets: dashboard_assets    | CONFIRMED ✓
+  Env variables required              | NONE ✓
+  Local validation (105/105)          | PASS ✓
+  Token scan                          | CLEAN ✓
+  Unsafe tracked files                | NONE ✓
+
+  Safe to update README with live link   : YES
+  Safe to make repo public now           : NO — complete final repo review first
+
+================================================================================

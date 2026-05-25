@@ -9,6 +9,10 @@ A fraud risk operations analytics platform built on the synthetic PaySim dataset
 ![MLflow](https://img.shields.io/badge/Tracking-MLflow-0194E2)
 ![Dataset](https://img.shields.io/badge/Data-Synthetic%20PaySim-lightgrey)
 
+**Live dashboard:** https://fintech-fraud-risk-ops.onrender.com
+
+> Hosted on Render Free tier. The first request after a period of inactivity may take 30–60 seconds due to cold start.
+
 ---
 
 ## Overview
