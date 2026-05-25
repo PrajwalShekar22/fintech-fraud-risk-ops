@@ -137,6 +137,7 @@ reports/sql_outputs/*
 !reports/sql_outputs/readme_documentation_validation_report.txt
 !reports/sql_outputs/deployment_prep_report.txt
 !reports/sql_outputs/render_deployment_verification_report.txt
+!reports/sql_outputs/final_public_release_review_report.txt
 
 # Dashboard assets
 reports/dashboard_assets/*
