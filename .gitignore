@@ -133,6 +133,7 @@ reports/sql_outputs/*
 !reports/sql_outputs/step15d_metrics_comparison.csv
 !reports/sql_outputs/dashboard_screenshot_qa_report.txt
 !reports/sql_outputs/github_push_safety_report.txt
+!reports/sql_outputs/github_push_verification_report.txt
 
 # Dashboard assets
 reports/dashboard_assets/*
