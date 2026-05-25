@@ -173,3 +173,34 @@ FINAL VALIDATION SUMMARY
   Overall: READY TO COMMIT AND PUSH
 
 ================================================================================
+STEP 19B — BASELINE CONSISTENCY FIX
+================================================================================
+  Date     : 2026-05-25
+
+  Issues found in README.md post-Step-19 review:
+    1. "Initial ML baseline (Step 7)" — step number inconsistent with pipeline
+    2. "SQL seed score (score ≥ 80): recall ~48.4%" — incorrect threshold/recall
+    3. "SQL seed score (score ≥ 80) improves recall to ~48%" — same issue
+
+  Fixes applied:
+    [FIXED] "Initial ML baseline (Step 7)" → "Initial ML baseline"
+    [FIXED] Architecture diagram: "score ≥ 80): recall ~48.4%" → "score ≥90): recall ~45.2%"
+    [FIXED] Modeling section: replaced score ≥80 / ~48% wording with:
+            "The selected SQL seed operating point was score ≥90, reaching about
+             45.2% recall before ML-based prioritization."
+
+  Post-fix validation:
+    grep -n "Step 7.*ML baseline"  README.md : 0 matches ✓
+    grep -n "score ≥ 80"           README.md : 0 matches ✓
+    grep -n "48.4"                 README.md : 0 matches ✓
+    grep -n "score ≥90.*45.2"      README.md : 2 matches (architecture + modeling) ✓
+
+  Dashboard validation (105/105): PASS
+  py_compile app.py               : PASS
+  Forbidden wording scan          : CLEAN
+  Attribution scan                : CLEAN
+  Unsafe tracked files            : NONE
+
+  Overall Step 19B: PASS
+
+================================================================================

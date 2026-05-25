@@ -112,7 +112,7 @@ Synthetic PaySim CSV (6.3M rows, 8,213 fraud)
   │
   ├─► Rule baseline evaluation
   │     · Existing rule (isFlaggedFraud): recall ~0.19%
-  │     · SQL seed score (score ≥ 80): recall ~48.4%
+  │     · SQL seed score (score ≥90): recall ~45.2%
   │
   ├─► ML model training + MLflow tracking
   │     · Initial baseline (LightGBM): data leakage detected
@@ -217,9 +217,9 @@ The project uses Google BigQuery as the analytical SQL layer for raw data loadin
 ## Modeling Approach
 
 **Baseline evaluation:**
-The existing `isFlaggedFraud` rule catches only ~0.19% of fraud at 100% precision. The SQL seed score (score ≥ 80) improves recall to ~48% at a 4.9% review rate.
+The existing `isFlaggedFraud` rule catches only ~0.19% of fraud at 100% precision. The selected SQL seed operating point was score ≥90, reaching about 45.2% recall before ML-based prioritization.
 
-**Initial ML baseline (Step 7):**
+**Initial ML baseline:**
 Initial LightGBM and logistic regression models showed near-perfect AUC, which prompted a leakage audit.
 
 **Leakage audit (Step 8):**
